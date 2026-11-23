@@ -1,0 +1,351 @@
+import hashlib
+import json
+import math
+from datetime import date, timedelta
+
+from fastapi import (
+    APIRouter,
+    Depends,
+    File,
+    Form,
+    HTTPException,
+    Query,
+    Response,
+    UploadFile,
+    status,
+)
+from sqlalchemy import delete, func, or_, select
+from sqlalchemy.orm import Session
+
+from app.categorization import categorize, normalize_merchant
+from app.database import Database
+from app.imports import CsvMapping, ImportValidationError, parse_csv
+from app.models import ImportBatch, MerchantRule, Transaction
+from app.schemas import TransactionCreate, TransactionPage, TransactionRead, TransactionUpdate
+from app.services.duplicates import detect_duplicates
+from app.services.recurring import detect_recurring
+
+MAX_CSV_BYTES = 5 * 1024 * 1024
+DEFAULT_CATEGORIES = [
+    "Food and dining",
+    "Groceries",
+    "Housing",
+    "Utilities",
+    "Transportation",
+    "Shopping",
+    "Entertainment",
+    "Healthcare",
+    "Education",
+    "Subscriptions",
+    "Income",
+    "Transfers",
+    "Other",
+]
+
+
+def build_router(database: Database) -> APIRouter:
+    router = APIRouter(prefix="/api")
+
+    def session_dependency():
+        with database.session_factory() as session:
+            yield session
+
+    async def read_csv(file: UploadFile) -> bytes:
+        content = await file.read(MAX_CSV_BYTES + 1)
+        if len(content) > MAX_CSV_BYTES:
+            raise HTTPException(status_code=413, detail="CSV files must be 5 MiB or smaller")
+        if not content:
+            raise HTTPException(status_code=422, detail="CSV file is empty")
+        return content
+
+    def read_mapping(raw: str) -> CsvMapping:
+        try:
+            return CsvMapping(**json.loads(raw))
+        except (TypeError, json.JSONDecodeError) as exc:
+            raise HTTPException(status_code=422, detail="Mapping must be valid JSON") from exc
+
+    @router.get("/health")
+    def health():
+        return {"status": "ok", "storage": "local"}
+
+    @router.post("/imports/preview")
+    async def preview_import(
+        file: UploadFile = File(...),
+        mapping: str = Form(...),
+        positive_is: str = Form("credit"),
+    ):
+        try:
+            return parse_csv(await read_csv(file), read_mapping(mapping), positive_is)
+        except ImportValidationError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    @router.post("/imports/commit", status_code=201)
+    async def commit_import(
+        response: Response,
+        file: UploadFile = File(...),
+        mapping: str = Form(...),
+        positive_is: str = Form("credit"),
+        idempotency_key: str = Form(..., min_length=8, max_length=128),
+        session: Session = Depends(session_dependency),
+    ):
+        content = await read_csv(file)
+        source_hash = hashlib.sha256(content).hexdigest()
+        existing = session.scalar(
+            select(ImportBatch).where(
+                or_(
+                    ImportBatch.idempotency_key == idempotency_key,
+                    ImportBatch.source_hash == source_hash,
+                )
+            )
+        )
+        if existing:
+            response.status_code = status.HTTP_200_OK
+            return {"imported_count": existing.imported_count, "already_processed": True}
+        try:
+            preview = parse_csv(content, read_mapping(mapping), positive_is)
+        except ImportValidationError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        if preview.errors:
+            raise HTTPException(
+                status_code=422,
+                detail={
+                    "message": "Correct invalid rows before importing",
+                    "errors": preview.errors,
+                },
+            )
+        batch = ImportBatch(
+            idempotency_key=idempotency_key,
+            source_hash=source_hash,
+            imported_count=len(preview.rows),
+        )
+        session.add(batch)
+        session.flush()
+        for row in preview.rows:
+            category = categorize(row.description, row.amount_cents)
+            kind = "income" if category == "Income" else "expense"
+            session.add(
+                Transaction(
+                    date=row.date,
+                    description=row.description,
+                    merchant_normalized=normalize_merchant(row.description),
+                    amount_cents=row.amount_cents,
+                    category=category,
+                    kind=kind,
+                    account=row.account,
+                    import_batch_id=batch.id,
+                    source_row=row.row_number,
+                )
+            )
+        session.commit()
+        return {"imported_count": len(preview.rows), "already_processed": False}
+
+    @router.get("/transactions", response_model=TransactionPage)
+    def list_transactions(
+        search: str | None = None,
+        category: str | None = None,
+        start_date: date | None = None,
+        end_date: date | None = None,
+        sort: str = Query("date_desc", pattern="^(date_desc|date_asc|amount_desc|amount_asc)$"),
+        page: int = Query(1, ge=1),
+        page_size: int = Query(25, ge=1, le=100),
+        session: Session = Depends(session_dependency),
+    ):
+        conditions = []
+        if search:
+            needle = f"%{search.strip()}%"
+            conditions.append(
+                or_(
+                    Transaction.description.ilike(needle),
+                    Transaction.merchant_normalized.ilike(needle),
+                )
+            )
+        if category:
+            conditions.append(Transaction.category == category)
+        if start_date:
+            conditions.append(Transaction.date >= start_date)
+        if end_date:
+            conditions.append(Transaction.date <= end_date)
+        total = session.scalar(select(func.count(Transaction.id)).where(*conditions)) or 0
+        order = {
+            "date_desc": (Transaction.date.desc(), Transaction.id.desc()),
+            "date_asc": (Transaction.date.asc(), Transaction.id.asc()),
+            "amount_desc": (Transaction.amount_cents.desc(),),
+            "amount_asc": (Transaction.amount_cents.asc(),),
+        }[sort]
+        items = session.scalars(
+            select(Transaction)
+            .where(*conditions)
+            .order_by(*order)
+            .offset((page - 1) * page_size)
+            .limit(page_size)
+        ).all()
+        return TransactionPage(
+            items=items,
+            total=total,
+            page=page,
+            page_size=page_size,
+            pages=max(1, math.ceil(total / page_size)),
+        )
+
+    @router.post("/transactions", response_model=TransactionRead, status_code=201)
+    def create_transaction(
+        payload: TransactionCreate, session: Session = Depends(session_dependency)
+    ):
+        category = payload.category or categorize(payload.description, payload.amount_cents)
+        kind = payload.kind or ("income" if category == "Income" else "expense")
+        transaction = Transaction(
+            **payload.model_dump(exclude={"category", "kind"}),
+            category=category,
+            kind=kind,
+            merchant_normalized=normalize_merchant(payload.description),
+        )
+        session.add(transaction)
+        session.commit()
+        session.refresh(transaction)
+        return transaction
+
+    @router.patch("/transactions/{transaction_id}", response_model=TransactionRead)
+    def update_transaction(
+        transaction_id: int,
+        payload: TransactionUpdate,
+        session: Session = Depends(session_dependency),
+    ):
+        transaction = session.get(Transaction, transaction_id)
+        if not transaction:
+            raise HTTPException(status_code=404, detail="Transaction not found")
+        for key, value in payload.model_dump(exclude_unset=True).items():
+            setattr(transaction, key, value)
+        if payload.description is not None:
+            transaction.merchant_normalized = normalize_merchant(payload.description)
+        session.commit()
+        session.refresh(transaction)
+        return transaction
+
+    @router.delete("/transactions/{transaction_id}", status_code=204)
+    def delete_transaction(transaction_id: int, session: Session = Depends(session_dependency)):
+        transaction = session.get(Transaction, transaction_id)
+        if not transaction:
+            raise HTTPException(status_code=404, detail="Transaction not found")
+        session.delete(transaction)
+        session.commit()
+
+    @router.get("/categories")
+    def categories(session: Session = Depends(session_dependency)):
+        custom = session.scalars(select(Transaction.category).distinct()).all()
+        return sorted(set(DEFAULT_CATEGORIES) | set(custom))
+
+    @router.get("/dashboard")
+    def dashboard(
+        start_date: date | None = None,
+        end_date: date | None = None,
+        session: Session = Depends(session_dependency),
+    ):
+        conditions = []
+        if start_date:
+            conditions.append(Transaction.date >= start_date)
+        if end_date:
+            conditions.append(Transaction.date <= end_date)
+        transactions = session.scalars(
+            select(Transaction).where(*conditions).order_by(Transaction.date)
+        ).all()
+        income = sum(
+            item.amount_cents
+            for item in transactions
+            if item.kind == "income" and item.amount_cents > 0
+        )
+        expenses = -sum(
+            item.amount_cents
+            for item in transactions
+            if item.kind == "expense" and item.amount_cents < 0
+        )
+        refunds = sum(
+            item.amount_cents
+            for item in transactions
+            if item.kind == "refund" and item.amount_cents > 0
+        )
+        expense_total = max(0, expenses - refunds)
+        category_totals = {}
+        monthly = {}
+        for item in transactions:
+            if item.kind in {"expense", "refund"}:
+                signed_spend = -item.amount_cents
+                category_totals[item.category] = (
+                    category_totals.get(item.category, 0) + signed_spend
+                )
+                month = item.date.strftime("%Y-%m")
+                monthly[month] = monthly.get(month, 0) + signed_spend
+        expenses_only = [
+            item for item in transactions if item.kind == "expense" and item.amount_cents < 0
+        ]
+        return {
+            "income_cents": income,
+            "expense_cents": expense_total,
+            "net_cash_flow_cents": income - expense_total,
+            "spending_by_category": [
+                {"category": key, "amount_cents": max(0, value)}
+                for key, value in sorted(
+                    category_totals.items(), key=lambda item: item[1], reverse=True
+                )
+                if value > 0
+            ],
+            "monthly_spending": [
+                {"month": key, "amount_cents": max(0, value)}
+                for key, value in sorted(monthly.items())
+            ],
+            "recent_transactions": list(reversed(transactions[-6:])),
+            "largest_expenses": sorted(expenses_only, key=lambda item: item.amount_cents)[:5],
+        }
+
+    @router.get("/insights/recurring")
+    def recurring(session: Session = Depends(session_dependency)):
+        return detect_recurring(session.scalars(select(Transaction)).all())
+
+    @router.get("/insights/duplicates")
+    def duplicates(session: Session = Depends(session_dependency)):
+        return detect_duplicates(session.scalars(select(Transaction)).all())
+
+    @router.post("/demo", status_code=201)
+    def load_demo(session: Session = Depends(session_dependency)):
+        if session.scalar(select(func.count(Transaction.id))):
+            raise HTTPException(
+                status_code=409, detail="Demo data can only be loaded into an empty ledger"
+            )
+        today = date(2026, 11, 23)
+        demo = [
+            (today - timedelta(days=90), "UCSD PAYROLL", 148500, "Income", "income"),
+            (today - timedelta(days=60), "UCSD PAYROLL", 151200, "Income", "income"),
+            (today - timedelta(days=30), "UCSD PAYROLL", 149800, "Income", "income"),
+            (date(2026, 9, 5), "NETFLIX.COM", -1599, "Subscriptions", "expense"),
+            (date(2026, 10, 5), "NETFLIX.COM", -1599, "Subscriptions", "expense"),
+            (date(2026, 11, 4), "NETFLIX.COM", -1599, "Subscriptions", "expense"),
+            (today - timedelta(days=2), "TRADER JOE'S #123", -6842, "Groceries", "expense"),
+            (today - timedelta(days=5), "BLUE BOTTLE COFFEE", -675, "Food and dining", "expense"),
+            (today - timedelta(days=8), "UCSD BOOKSTORE", -4299, "Education", "expense"),
+            (today - timedelta(days=10), "SDGE UTILITIES", -7840, "Utilities", "expense"),
+            (today - timedelta(days=1), "CAMPUS MARKET", -1275, "Groceries", "expense"),
+            (today - timedelta(days=1), "CAMPUS MARKET", -1275, "Groceries", "expense"),
+            (today, "GROCERY REFUND", 1050, "Groceries", "refund"),
+        ]
+        for transaction_date, description, cents, category, kind in demo:
+            session.add(
+                Transaction(
+                    date=transaction_date,
+                    description=description,
+                    merchant_normalized=normalize_merchant(description),
+                    amount_cents=cents,
+                    category=category,
+                    kind=kind,
+                    account="Demo checking",
+                )
+            )
+        session.commit()
+        return {"created": len(demo), "fictional": True}
+
+    @router.delete("/settings/data", status_code=204)
+    def delete_all_data(session: Session = Depends(session_dependency)):
+        session.execute(delete(MerchantRule))
+        session.execute(delete(Transaction))
+        session.execute(delete(ImportBatch))
+        session.commit()
+
+    return router

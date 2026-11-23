@@ -1,0 +1,123 @@
+import io
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.database import create_database
+from app.main import create_app
+
+
+@pytest.fixture
+def client(tmp_path):
+    database = create_database(f"sqlite:///{tmp_path / 'ledger-test.db'}")
+    app = create_app(database)
+    with TestClient(app) as test_client:
+        yield test_client
+
+
+def mapping_json():
+    return '{"date":"Date","description":"Description","amount":"Amount"}'
+
+
+def test_import_preview_and_commit_are_idempotent(client):
+    csv_bytes = b"Date,Description,Amount\n2026-11-01,CAMPUS CAFE,8.75\n"
+    preview = client.post(
+        "/api/imports/preview",
+        files={"file": ("transactions.csv", io.BytesIO(csv_bytes), "text/csv")},
+        data={"mapping": mapping_json(), "positive_is": "debit"},
+    )
+    assert preview.status_code == 200
+    assert preview.json()["rows"][0]["amount_cents"] == -875
+
+    def commit():
+        return client.post(
+            "/api/imports/commit",
+            files={"file": ("transactions.csv", io.BytesIO(csv_bytes), "text/csv")},
+            data={
+                "mapping": mapping_json(),
+                "positive_is": "debit",
+                "idempotency_key": "bank-export-1",
+            },
+        )
+
+    first = commit()
+    second = commit()
+    assert first.status_code == 201
+    assert first.json()["imported_count"] == 1
+    assert second.status_code == 200
+    assert second.json()["imported_count"] == 1
+    assert second.json()["already_processed"] is True
+    assert client.get("/api/transactions").json()["total"] == 1
+
+
+def test_manual_transaction_can_be_edited_and_filtered(client):
+    created = client.post(
+        "/api/transactions",
+        json={
+            "date": "2026-11-08",
+            "description": "Campus bookstore",
+            "amount_cents": -3250,
+            "category": "Education",
+            "account": "Checking",
+        },
+    )
+    assert created.status_code == 201
+    transaction_id = created.json()["id"]
+
+    updated = client.patch(
+        f"/api/transactions/{transaction_id}",
+        json={"notes": "Course materials", "category": "Shopping"},
+    )
+    assert updated.status_code == 200
+    assert updated.json()["notes"] == "Course materials"
+    assert updated.json()["category"] == "Shopping"
+
+    filtered = client.get(
+        "/api/transactions", params={"search": "bookstore", "category": "Shopping"}
+    )
+    assert filtered.json()["total"] == 1
+
+
+def test_dashboard_excludes_transfers_and_treats_refund_as_expense_reduction(client):
+    records = [
+        ("Paycheck", 100_00, "Income", "income"),
+        ("Groceries", -40_00, "Groceries", "expense"),
+        ("Grocery refund", 10_00, "Groceries", "refund"),
+        ("Move to savings", -25_00, "Transfers", "transfer"),
+    ]
+    for description, cents, category, kind in records:
+        response = client.post(
+            "/api/transactions",
+            json={
+                "date": "2026-11-08",
+                "description": description,
+                "amount_cents": cents,
+                "category": category,
+                "kind": kind,
+            },
+        )
+        assert response.status_code == 201
+
+    dashboard = client.get("/api/dashboard").json()
+    assert dashboard["income_cents"] == 100_00
+    assert dashboard["expense_cents"] == 30_00
+    assert dashboard["net_cash_flow_cents"] == 70_00
+
+
+def test_demo_data_is_real_persisted_data_and_can_be_deleted(client):
+    loaded = client.post("/api/demo")
+    assert loaded.status_code == 201
+    assert loaded.json()["created"] > 8
+    assert client.get("/api/transactions").json()["total"] == loaded.json()["created"]
+
+    deleted = client.delete("/api/settings/data")
+    assert deleted.status_code == 204
+    assert client.get("/api/transactions").json()["total"] == 0
+
+
+def test_api_rejects_zero_value_transaction(client):
+    response = client.post(
+        "/api/transactions",
+        json={"date": "2026-11-08", "description": "Nothing", "amount_cents": 0},
+    )
+    assert response.status_code == 422

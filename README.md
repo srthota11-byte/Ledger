@@ -1,0 +1,102 @@
+# Ledger
+
+Ledger is a local-first personal finance intelligence app. It imports bank CSV files, keeps exact transaction records in SQLite, calculates a real-data dashboard, and surfaces explainable recurring-payment and potential-duplicate suggestions.
+
+The project is designed as both a useful personal tool and a readable full-stack engineering portfolio project. It uses no paid API, bank aggregator, analytics tracker, or cloud service.
+
+## Current features
+
+- Two-step CSV preview and commit with explicit column mapping
+- Common date formats, single amount columns, and separate debit/credit columns in the API
+- Exact integer-cent storage and `Decimal` parsing
+- Idempotent file import without collapsing repeated purchases within a statement
+- Automatic transparent categorization and normalized merchants
+- Searchable, filterable, paginated transaction management
+- Manual transaction creation, editing, notes, and categories
+- Income, expense, refund-aware cash flow, category, and monthly dashboard metrics
+- Explainable recurring-payment and potential-duplicate suggestions
+- Fictional demo dataset stored through the real database
+- Responsive light/dark fintech interface
+- Local data deletion
+
+## Technology
+
+The frontend uses React 19, TypeScript, Vite, Tailwind CSS, Recharts, and Lucide. The backend uses Python 3.12+, FastAPI, SQLAlchemy 2, Pydantic 2, SQLite, pytest, and Ruff.
+
+Read [the architecture guide](docs/ARCHITECTURE.md) for the data flow, financial semantics, algorithm complexity, and trade-offs.
+
+## Run locally
+
+Prerequisites: Python 3.12+, [uv](https://docs.astral.sh/uv/), and Node.js 22+.
+
+Open two terminals from the repository root.
+
+```bash
+cd backend
+uv sync --group dev
+uv run uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open [http://127.0.0.1:5173](http://127.0.0.1:5173). The API documentation is available locally at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
+
+On first launch, choose **Explore demo** to populate clearly fictional data or choose **Import CSV**. The included [`sample-data/demo-transactions.csv`](sample-data/demo-transactions.csv) uses positive amounts for spending and negative amounts for deposits, so select “positive amounts represent money spent.”
+
+## Test and verify
+
+```bash
+cd backend
+uv run pytest
+uv run ruff check .
+```
+
+```bash
+cd frontend
+npm test
+npm run lint
+npm run build
+```
+
+GitHub Actions runs the same checks for pushes and pull requests.
+
+## Repository map
+
+```text
+Ledger/
+├── backend/                  FastAPI service, financial logic, and tests
+├── frontend/                 React interface and tests
+├── sample-data/              Fictional exploration data
+├── docs/ARCHITECTURE.md      Components, flow, semantics, and algorithms
+├── docs/superpowers/         Product design and implementation plan
+└── .github/workflows/ci.yml  Automated checks
+```
+
+## Privacy and security notes
+
+Ledger stores transaction data in `backend/data/ledger.db`, excluded from Git. It binds to localhost in the documented commands and does not transmit financial data to external services. It does not collect bank credentials.
+
+This initial version is **not configured for secure public multi-user hosting**. It has no authentication and does not implement database encryption. Do not expose its port to the public internet. Protect your computer account and back up or delete the local database according to your own needs.
+
+## Known limitations
+
+- The interface maps one signed amount column today; separate debit/credit import is supported by the documented API and covered by tests, with UI mapping planned next.
+- Built-in categorization rules are deterministic but intentionally conservative; a merchant-rule editor is the next persistence feature.
+- Recurring and duplicate decisions are computed live and cannot yet be confirmed, edited, or dismissed.
+- CSV parsing currently expects UTF-8 files and comma delimiters.
+- There is no authentication, encryption, budgeting, bank synchronization, or production deployment configuration.
+
+## Next milestones
+
+1. Add persistent custom categories and merchant-rule editing.
+2. Add review state for recurring and duplicate suggestions.
+3. Add safe CSV export with formula-injection protection.
+4. Split product screens into lazy-loaded bundles after the workflows stabilize.
+5. Add browser-level import and mobile accessibility tests.
+
+All future hosted or multi-user work requires a dedicated authentication, authorization, encryption, migration, and threat-modeling phase.
+

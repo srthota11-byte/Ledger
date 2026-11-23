@@ -1,0 +1,55 @@
+# Ledger architecture
+
+Ledger has two processes on one computer: a FastAPI service and a React web interface. The service is the source of truth. The interface displays and edits service responses, but does not recreate financial rules in the browser.
+
+```text
+Bank CSV ──> preview parser ──> row errors or normalized rows
+                                      │
+                                      v
+React UI <── JSON API <── services <── SQLite
+                           │    │
+                           │    └── duplicate candidates
+                           └─────── recurring candidates
+```
+
+## Backend components
+
+- `app/imports.py` reads mapped CSV columns. It returns valid candidates and row-level errors without writing data.
+- `app/money.py` converts text through Python `Decimal` to integer cents. Binary floating point never participates in stored financial values.
+- `app/categorization.py` contains ordered, visible keyword rules and merchant normalization.
+- `app/models.py` defines SQLAlchemy persistence. The model is compatible with a later PostgreSQL migration because API code uses SQLAlchemy sessions rather than SQLite-specific queries.
+- `app/api/router.py` validates HTTP input and defines transaction boundaries. An import batch and all its rows commit together.
+- `app/services/recurring.py` and `duplicates.py` compute suggestions from stored transactions.
+
+## Frontend components
+
+`src/lib/api.ts` is the only module that knows the API address. `App.tsx` composes the product shell and the current MVP screens. Shared financial shapes live in `types.ts`; money formatting lives in `lib/money.ts`. Tailwind is available for utilities, while the visual system is expressed in `styles.css` so a learner can inspect the palette, spacing, and responsive rules in one place.
+
+## Import flow
+
+1. The user chooses the date, description, amount, and optional account columns.
+2. `/api/imports/preview` parses the bounded file and returns candidates and errors. No database writes happen.
+3. The user reviews the preview.
+4. `/api/imports/commit` repeats validation inside the write request, creates an import batch, categorizes rows, and commits once.
+5. The idempotency key and source-file SHA-256 prevent a retry or identical file from being processed twice. This is import-level deduplication; it does not delete two identical purchases inside one statement.
+
+For `n` CSV rows, parsing and categorization are `O(n)` time and `O(n)` preview memory. Import lookup is indexed. Pagination prevents the transaction interface from loading the full table.
+
+## Insight algorithms
+
+Recurring detection groups expenses by normalized merchant (`O(n)` space), sorts each group (`O(n log n)` worst case), and evaluates amount and interval tolerances. It needs at least three observations and returns its evidence. Calendar-month projections retain the day of month when possible.
+
+Duplicate detection currently checks transactions ordered by date and only compares records in a one-day window. Its worst case is `O(n²)` when every record shares a date, but normal statements prune later dates immediately. A larger hosted version should move the windowing into indexed SQL.
+
+## Financial semantics
+
+- Stored `amount_cents` is signed: positive is money in, negative is money out.
+- `kind` distinguishes income, expense, refund, and transfer.
+- Dashboard income includes only positive `income` records.
+- Dashboard expenses are negative `expense` records reduced by positive `refund` records.
+- Transfers are excluded from income, expense, and net cash flow.
+
+## Privacy and deployment boundary
+
+The default commands bind both processes to `127.0.0.1`. Ledger has no trackers, bank credentials, or outbound financial-data integrations. SQLite is not encrypted by Ledger, and the MVP has no authentication. It must not be exposed as a public multi-user service without a separate security design.
+
