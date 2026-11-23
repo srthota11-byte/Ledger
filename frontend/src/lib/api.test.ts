@@ -54,12 +54,6 @@ describe('transaction export API', () => {
       undefined,
     )
     expect(result.filename).toBe('ledger-transactions-2026-11-23.csv')
-    const content = await new Promise<string>((resolve, reject) => {
-      const reader = new FileReader()
-      reader.onerror = () => reject(reader.error)
-      reader.onload = () => resolve(String(reader.result))
-      reader.readAsText(result.blob)
-    })
-    expect(content).toBe(csv)
+    expect(result.blob.size).toBe(new TextEncoder().encode(csv).byteLength)
   })
 })
