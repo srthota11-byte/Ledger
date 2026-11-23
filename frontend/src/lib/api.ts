@@ -1,6 +1,7 @@
 import type {
   Dashboard,
   Duplicate,
+  DuplicateComparison,
   ImportPreview,
   ImportRowError,
   MerchantRule,
@@ -63,8 +64,21 @@ export const api = {
     method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data),
   }),
   deleteMerchantRule: (id: number) => request<void>(`/merchant-rules/${id}`, { method: 'DELETE' }),
-  recurring: () => request<Recurring[]>('/insights/recurring'),
-  duplicates: () => request<Duplicate[]>('/insights/duplicates'),
+  recurring: (includeDismissed = false) => request<Recurring[]>(`/insights/recurring${includeDismissed ? '?include_dismissed=true' : ''}`),
+  reviewRecurring: (data: { merchant: string; decision: 'recurring' | 'reviewed' | 'dismissed'; expected_amount_cents?: number; cadence?: string }) => request<Recurring>('/insights/recurring/review', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data),
+  }),
+  resetRecurring: (merchant: string) => request<Recurring>('/insights/recurring/reset', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ merchant }),
+  }),
+  duplicates: (includeDismissed = false) => request<Duplicate[]>(`/insights/duplicates${includeDismissed ? '?include_dismissed=true' : ''}`),
+  compareDuplicate: ([leftId, rightId]: [number, number]) => request<DuplicateComparison>(`/insights/duplicates/compare?left_id=${leftId}&right_id=${rightId}`),
+  dismissDuplicate: (transactionIds: [number, number]) => request<Duplicate>('/insights/duplicates/dismiss', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ transaction_ids: transactionIds }),
+  }),
+  restoreDuplicate: (transactionIds: [number, number]) => request<Duplicate>('/insights/duplicates/restore', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ transaction_ids: transactionIds }),
+  }),
   loadDemo: () => request<{ created: number; fictional: boolean }>('/demo', { method: 'POST' }),
   deleteAll: () => request<void>('/settings/data', { method: 'DELETE' }),
   createTransaction: (data: Record<string, unknown>) => request<Transaction>('/transactions', {

@@ -100,3 +100,40 @@ class MerchantRuleRead(BaseModel):
     id: int
     merchant: str
     category: str
+
+
+ReviewDecision = Literal["recurring", "reviewed", "dismissed"]
+ReviewFrequency = Literal["weekly", "monthly", "quarterly", "annual"]
+
+
+class RecurringReviewMutation(BaseModel):
+    merchant: str = Field(min_length=1, max_length=250)
+    decision: ReviewDecision
+    expected_amount_cents: int | None = None
+    cadence: ReviewFrequency | None = None
+
+    @model_validator(mode="after")
+    def validate_override_shape(self):
+        has_override = self.expected_amount_cents is not None or self.cadence is not None
+        if self.decision == "reviewed" and not has_override:
+            raise ValueError("Saving a reviewed pattern requires an amount or cadence override")
+        if self.decision != "reviewed" and has_override:
+            raise ValueError("Overrides can only be saved with a reviewed decision")
+        if self.expected_amount_cents is not None and self.expected_amount_cents >= 0:
+            raise ValueError("Expected recurring charge amount must be negative cents")
+        return self
+
+
+class RecurringReset(BaseModel):
+    merchant: str = Field(min_length=1, max_length=250)
+
+
+class DuplicatePairMutation(BaseModel):
+    transaction_ids: tuple[int, int]
+
+    @field_validator("transaction_ids")
+    @classmethod
+    def pair_must_contain_two_distinct_ids(cls, value: tuple[int, int]):
+        if value[0] == value[1]:
+            raise ValueError("Duplicate comparison requires two different transactions")
+        return value

@@ -20,20 +20,30 @@ from sqlalchemy.orm import Session
 from app.categorization import categorize_with_rules, infer_kind, normalize_merchant
 from app.database import Database
 from app.imports import CsvMapping, ImportValidationError, parse_csv
-from app.models import CustomCategory, ImportBatch, MerchantRule, Transaction
+from app.models import (
+    CustomCategory,
+    DuplicateReview,
+    ImportBatch,
+    MerchantRule,
+    RecurringReview,
+    Transaction,
+)
 from app.schemas import (
     CategoryCreate,
     CategoryRead,
+    DuplicatePairMutation,
     MerchantRuleCreate,
     MerchantRuleRead,
     MerchantRuleUpdate,
+    RecurringReset,
+    RecurringReviewMutation,
     TransactionCreate,
     TransactionPage,
     TransactionRead,
     TransactionUpdate,
 )
 from app.services.duplicates import detect_duplicates
-from app.services.recurring import detect_recurring
+from app.services.recurring import detect_recurring, project_next_date
 
 MAX_CSV_BYTES = 5 * 1024 * 1024
 DEFAULT_CATEGORIES = [
@@ -119,6 +129,133 @@ def build_router(database: Database) -> APIRouter:
                 detail=f"A rule for normalized merchant {normalized} already exists",
             )
         return normalized, target
+
+    def recurring_candidate(session: Session, merchant: str):
+        normalized = normalize_merchant(merchant)
+        candidates = detect_recurring(session.scalars(select(Transaction)).all())
+        return next((item for item in candidates if item.merchant == normalized), None)
+
+    def recurring_payload(candidate, review: RecurringReview | None):
+        effective_amount = (
+            review.override_amount_cents
+            if review and review.override_amount_cents is not None
+            else candidate.typical_amount_cents
+        )
+        effective_frequency = (
+            review.override_frequency
+            if review and review.override_frequency is not None
+            else candidate.frequency
+        )
+        return {
+            "merchant": candidate.merchant,
+            "typical_amount_cents": effective_amount,
+            "frequency": effective_frequency,
+            "detected_amount_cents": candidate.typical_amount_cents,
+            "detected_frequency": candidate.frequency,
+            "amount_overridden": bool(
+                review and review.override_amount_cents is not None
+            ),
+            "cadence_overridden": bool(
+                review and review.override_frequency is not None
+            ),
+            "review_status": review.decision if review else "pending",
+            "last_observed": candidate.last_observed,
+            "next_expected": project_next_date(
+                candidate.last_observed, effective_frequency
+            ),
+            "confidence": candidate.confidence,
+            "occurrences": candidate.occurrences,
+            "evidence": candidate.evidence,
+        }
+
+    def canonical_pair(transaction_ids: tuple[int, int]) -> tuple[int, int]:
+        return tuple(sorted(transaction_ids))
+
+    def transaction_fingerprint(transaction: Transaction) -> str:
+        material = json.dumps(
+            [
+                transaction.description,
+                transaction.date.isoformat(),
+                transaction.merchant_normalized,
+                transaction.amount_cents,
+                transaction.account or "",
+            ],
+            separators=(",", ":"),
+            ensure_ascii=False,
+        )
+        return hashlib.sha256(material.encode("utf-8")).hexdigest()
+
+    def duplicate_candidate_map(transactions):
+        return {
+            canonical_pair(candidate.transaction_ids): candidate
+            for candidate in detect_duplicates(transactions)
+        }
+
+    def duplicate_review_for_pair(
+        session: Session, pair: tuple[int, int]
+    ) -> DuplicateReview | None:
+        return session.scalar(
+            select(DuplicateReview).where(
+                DuplicateReview.left_transaction_id == pair[0],
+                DuplicateReview.right_transaction_id == pair[1],
+            )
+        )
+
+    def load_duplicate_pair(
+        session: Session, transaction_ids: tuple[int, int]
+    ) -> tuple[tuple[int, int], Transaction, Transaction]:
+        pair = canonical_pair(transaction_ids)
+        left = session.get(Transaction, pair[0])
+        right = session.get(Transaction, pair[1])
+        if not left or not right:
+            raise HTTPException(
+                status_code=404,
+                detail="One or both transactions are no longer available",
+            )
+        return pair, left, right
+
+    def current_duplicate_candidate(
+        session: Session, pair: tuple[int, int]
+    ):
+        candidate = duplicate_candidate_map(
+            session.scalars(select(Transaction)).all()
+        ).get(pair)
+        if not candidate:
+            raise HTTPException(
+                status_code=409,
+                detail="These records are no longer a current duplicate candidate",
+            )
+        return candidate
+
+    def duplicate_payload(candidate, dismissed: bool):
+        return {
+            "transaction_ids": list(canonical_pair(candidate.transaction_ids)),
+            "merchant": candidate.merchant,
+            "amount_cents": candidate.amount_cents,
+            "dates": list(candidate.dates),
+            "confidence": candidate.confidence,
+            "evidence": candidate.evidence,
+            "dismissed": dismissed,
+        }
+
+    def transaction_comparison_record(transaction: Transaction):
+        return {
+            "id": transaction.id,
+            "description": transaction.description,
+            "date": transaction.date,
+            "amount_cents": transaction.amount_cents,
+            "account": transaction.account,
+        }
+
+    def invalidate_duplicate_reviews(session: Session, transaction_id: int) -> None:
+        session.execute(
+            delete(DuplicateReview).where(
+                or_(
+                    DuplicateReview.left_transaction_id == transaction_id,
+                    DuplicateReview.right_transaction_id == transaction_id,
+                )
+            )
+        )
 
     @router.get("/health")
     def health():
@@ -285,7 +422,14 @@ def build_router(database: Database) -> APIRouter:
         transaction = session.get(Transaction, transaction_id)
         if not transaction:
             raise HTTPException(status_code=404, detail="Transaction not found")
-        for key, value in payload.model_dump(exclude_unset=True).items():
+        changes = payload.model_dump(exclude_unset=True)
+        duplicate_fields = {"description", "date", "amount_cents", "account"}
+        if any(
+            key in duplicate_fields and getattr(transaction, key) != value
+            for key, value in changes.items()
+        ):
+            invalidate_duplicate_reviews(session, transaction.id)
+        for key, value in changes.items():
             setattr(transaction, key, value)
         if payload.description is not None:
             transaction.merchant_normalized = normalize_merchant(payload.description)
@@ -298,6 +442,7 @@ def build_router(database: Database) -> APIRouter:
         transaction = session.get(Transaction, transaction_id)
         if not transaction:
             raise HTTPException(status_code=404, detail="Transaction not found")
+        invalidate_duplicate_reviews(session, transaction.id)
         session.delete(transaction)
         session.commit()
 
@@ -431,12 +576,164 @@ def build_router(database: Database) -> APIRouter:
         }
 
     @router.get("/insights/recurring")
-    def recurring(session: Session = Depends(session_dependency)):
-        return detect_recurring(session.scalars(select(Transaction)).all())
+    def recurring(
+        include_dismissed: bool = False,
+        session: Session = Depends(session_dependency),
+    ):
+        reviews = {
+            review.merchant: review
+            for review in session.scalars(select(RecurringReview)).all()
+        }
+        results = []
+        for candidate in detect_recurring(session.scalars(select(Transaction)).all()):
+            review = reviews.get(candidate.merchant)
+            if review and review.decision == "dismissed" and not include_dismissed:
+                continue
+            results.append(recurring_payload(candidate, review))
+        return results
+
+    @router.post("/insights/recurring/review")
+    def review_recurring(
+        payload: RecurringReviewMutation,
+        session: Session = Depends(session_dependency),
+    ):
+        candidate = recurring_candidate(session, payload.merchant)
+        if not candidate:
+            raise HTTPException(
+                status_code=409,
+                detail="This pattern is no longer a current recurring candidate",
+            )
+        review = session.scalar(
+            select(RecurringReview).where(
+                RecurringReview.merchant == candidate.merchant
+            )
+        )
+        if not review:
+            review = RecurringReview(
+                merchant=candidate.merchant, decision=payload.decision
+            )
+            session.add(review)
+        review.decision = payload.decision
+        review.override_amount_cents = (
+            payload.expected_amount_cents if payload.decision == "reviewed" else None
+        )
+        review.override_frequency = (
+            payload.cadence if payload.decision == "reviewed" else None
+        )
+        session.commit()
+        session.refresh(review)
+        return recurring_payload(candidate, review)
+
+    @router.post("/insights/recurring/reset")
+    def reset_recurring(
+        payload: RecurringReset,
+        session: Session = Depends(session_dependency),
+    ):
+        candidate = recurring_candidate(session, payload.merchant)
+        if not candidate:
+            raise HTTPException(
+                status_code=409,
+                detail="This pattern is no longer a current recurring candidate",
+            )
+        review = session.scalar(
+            select(RecurringReview).where(
+                RecurringReview.merchant == candidate.merchant
+            )
+        )
+        if review:
+            session.delete(review)
+            session.commit()
+        return recurring_payload(candidate, None)
 
     @router.get("/insights/duplicates")
-    def duplicates(session: Session = Depends(session_dependency)):
-        return detect_duplicates(session.scalars(select(Transaction)).all())
+    def duplicates(
+        include_dismissed: bool = False,
+        session: Session = Depends(session_dependency),
+    ):
+        transactions = session.scalars(select(Transaction)).all()
+        reviews = {
+            (review.left_transaction_id, review.right_transaction_id): review
+            for review in session.scalars(select(DuplicateReview)).all()
+        }
+        results = []
+        changed = False
+        transaction_by_id = {item.id: item for item in transactions}
+        for pair, candidate in duplicate_candidate_map(transactions).items():
+            review = reviews.get(pair)
+            if review:
+                left = transaction_by_id[pair[0]]
+                right = transaction_by_id[pair[1]]
+                valid = (
+                    review.left_fingerprint == transaction_fingerprint(left)
+                    and review.right_fingerprint == transaction_fingerprint(right)
+                )
+                if not valid:
+                    session.delete(review)
+                    review = None
+                    changed = True
+            dismissed = review is not None
+            if dismissed and not include_dismissed:
+                continue
+            results.append(duplicate_payload(candidate, dismissed))
+        if changed:
+            session.commit()
+        return results
+
+    @router.get("/insights/duplicates/compare")
+    def compare_duplicate(
+        left_id: int,
+        right_id: int,
+        session: Session = Depends(session_dependency),
+    ):
+        pair, left, right = load_duplicate_pair(session, (left_id, right_id))
+        candidate = current_duplicate_candidate(session, pair)
+        review = duplicate_review_for_pair(session, pair)
+        dismissed = bool(
+            review
+            and review.left_fingerprint == transaction_fingerprint(left)
+            and review.right_fingerprint == transaction_fingerprint(right)
+        )
+        return {
+            **duplicate_payload(candidate, dismissed),
+            "records": [
+                transaction_comparison_record(left),
+                transaction_comparison_record(right),
+            ],
+        }
+
+    @router.post("/insights/duplicates/dismiss")
+    def dismiss_duplicate(
+        payload: DuplicatePairMutation,
+        session: Session = Depends(session_dependency),
+    ):
+        pair, left, right = load_duplicate_pair(session, payload.transaction_ids)
+        candidate = current_duplicate_candidate(session, pair)
+        review = duplicate_review_for_pair(session, pair)
+        if not review:
+            review = DuplicateReview(
+                left_transaction_id=pair[0],
+                right_transaction_id=pair[1],
+                left_fingerprint="",
+                right_fingerprint="",
+            )
+            session.add(review)
+        review.left_fingerprint = transaction_fingerprint(left)
+        review.right_fingerprint = transaction_fingerprint(right)
+        session.commit()
+        return duplicate_payload(candidate, True)
+
+    @router.post("/insights/duplicates/restore")
+    def restore_duplicate(
+        payload: DuplicatePairMutation,
+        session: Session = Depends(session_dependency),
+    ):
+        pair, _left, _right = load_duplicate_pair(session, payload.transaction_ids)
+        candidate = current_duplicate_candidate(session, pair)
+        review = duplicate_review_for_pair(session, pair)
+        if review:
+            session.delete(review)
+            session.commit()
+        return duplicate_payload(candidate, False)
 
     @router.post("/demo", status_code=201)
     def load_demo(session: Session = Depends(session_dependency)):
@@ -477,6 +774,8 @@ def build_router(database: Database) -> APIRouter:
 
     @router.delete("/settings/data", status_code=204)
     def delete_all_data(session: Session = Depends(session_dependency)):
+        session.execute(delete(DuplicateReview))
+        session.execute(delete(RecurringReview))
         session.execute(delete(MerchantRule))
         session.execute(delete(Transaction))
         session.execute(delete(ImportBatch))

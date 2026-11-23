@@ -32,7 +32,12 @@ export type TransactionPage = {
 export type Recurring = {
   merchant: string
   typical_amount_cents: number
+  detected_amount_cents: number
   frequency: string
+  detected_frequency: string
+  amount_overridden: boolean
+  cadence_overridden: boolean
+  review_status: 'pending' | 'recurring' | 'reviewed' | 'dismissed'
   last_observed: string
   next_expected: string
   confidence: string
@@ -47,6 +52,14 @@ export type Duplicate = {
   dates: [string, string]
   confidence: string
   evidence: string
+  dismissed: boolean
+}
+
+export type DuplicateComparison = Duplicate & {
+  records: [
+    { id: number; description: string; date: string; amount_cents: number; account: string | null },
+    { id: number; description: string; date: string; amount_cents: number; account: string | null },
+  ]
 }
 
 export type MerchantRule = {

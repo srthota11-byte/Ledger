@@ -7,7 +7,7 @@ Bank CSV ──> preview parser ──> row errors or normalized rows
                                       │
                                       v
 React UI <── JSON API <── services <── SQLite
-                           │    │
+                           │    │         └── user review decisions
                            │    └── duplicate candidates
                            └─────── recurring candidates
 ```
@@ -23,7 +23,7 @@ React UI <── JSON API <── services <── SQLite
 
 ## Frontend components
 
-`src/lib/api.ts` is the only module that knows the API address. `App.tsx` composes the product shell and the current MVP screens. Shared financial shapes live in `types.ts`; money formatting lives in `lib/money.ts`. Tailwind is available for utilities, while the visual system is expressed in `styles.css` so a learner can inspect the palette, spacing, and responsive rules in one place.
+`src/lib/api.ts` is the only module that knows the API address. `App.tsx` composes the product shell, while `insights/InsightsPage.tsx` owns the recurring and duplicate review dialogs. Shared financial shapes live in `types.ts`; money formatting lives in `lib/money.ts`. Tailwind is available for utilities, while the visual system is expressed in `styles.css` so a learner can inspect the palette, spacing, and responsive rules in one place.
 
 ## Import flow
 
@@ -53,13 +53,23 @@ Category assignment does not determine transaction `kind`. An explicit kind wins
 
 ### SQLite upgrade path
 
-Application startup still calls SQLAlchemy `create_all`. On a database from the prior release, existing tables are left intact and the missing `custom_categories` table and its unique index are created. No transaction or merchant-rule table is rebuilt, copied, or dropped. Deleting all local data clears transactions, imports, merchant rules, and custom categories; built-in category constants remain available after the reset.
+Application startup still calls SQLAlchemy `create_all`. On a database from the prior release, existing tables are left intact and missing additive tables and indexes are created. The current upgrade adds `recurring_reviews` and `duplicate_reviews`; no transaction, import, category, or merchant-rule table is rebuilt, copied, or dropped. Deleting all local data clears transactions, imports, merchant rules, custom categories, and both review tables; built-in category constants remain available after the reset.
 
 ## Insight algorithms
 
 Recurring detection groups expenses by normalized merchant (`O(n)` space), sorts each group (`O(n log n)` worst case), and evaluates amount and interval tolerances. It needs at least three observations and returns its evidence. Calendar-month projections retain the day of month when possible.
 
 Duplicate detection currently checks transactions ordered by date and only compares records in a one-day window. Its worst case is `O(n²)` when every record shares a date, but normal statements prune later dates immediately. A larger hosted version should move the windowing into indexed SQL.
+
+## Insight review state
+
+Detectors remain responsible only for current evidence. User decisions are stored separately and merged into detector output by the insight routes, so reviewing a suggestion never mutates a transaction.
+
+Recurring review identity is the normalized merchant because the detector emits at most one pattern per merchant. A saved decision survives temporary detector disqualification. When the pattern reappears, its new observations, evidence, and last-observed date are combined with the stored decision. Amount overrides remain integer cents, cadence overrides use the detector's supported cadence vocabulary, and the shared calendar-aware projection function computes the effective estimated next date.
+
+Duplicate review identity is a canonical unordered pair of transaction IDs. The row also stores a SHA-256 fingerprint of each record's duplicate-relevant description, normalized merchant, date, amount, and account. Pair ordering therefore cannot create two decisions, while another pair involving the same merchant remains independently reviewable. Editing a relevant field or deleting either transaction removes the decision immediately; fingerprint validation on reads and mutations also prevents a changed record or reused SQLite ID from inheriting an old dismissal.
+
+All review mutations revalidate that the current detector still emits the candidate. Unique constraints and upserts make repeating a decision safe. The interface fetches current records before showing a duplicate comparison, disables actions while saving, reports stale/missing-record errors, and refreshes active insight lists and the Alerts badge after successful reviews or transaction changes. The badge counts only active duplicate pairs.
 
 ## Financial semantics
 

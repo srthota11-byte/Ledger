@@ -23,9 +23,10 @@ FREQUENCIES = (
     ("quarterly", 91, 8),
     ("annual", 365, 20),
 )
+FREQUENCY_DAYS = {name: days for name, days, _tolerance in FREQUENCIES}
 
 
-def _next_date(last_observed: date, frequency: str, expected_days: int) -> date:
+def project_next_date(last_observed: date, frequency: str) -> date:
     if frequency == "monthly":
         year = last_observed.year + (1 if last_observed.month == 12 else 0)
         month = 1 if last_observed.month == 12 else last_observed.month + 1
@@ -42,7 +43,7 @@ def _next_date(last_observed: date, frequency: str, expected_days: int) -> date:
             last_observed.month,
             min(last_observed.day, monthrange(year, last_observed.month)[1]),
         )
-    return last_observed + timedelta(days=expected_days)
+    return last_observed + timedelta(days=FREQUENCY_DAYS[frequency])
 
 
 def detect_recurring(transactions) -> list[RecurringCandidate]:
@@ -74,7 +75,7 @@ def detect_recurring(transactions) -> list[RecurringCandidate]:
                 typical_amount_cents=-typical,
                 frequency=frequency,
                 last_observed=items[-1].date,
-                next_expected=_next_date(items[-1].date, frequency, expected_days),
+                next_expected=project_next_date(items[-1].date, frequency),
                 confidence="high" if len(items) >= 4 else "medium",
                 occurrences=len(items),
                 evidence=(

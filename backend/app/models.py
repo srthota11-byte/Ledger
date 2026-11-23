@@ -56,3 +56,36 @@ class CustomCategory(Base):
     name: Mapped[str] = mapped_column(String(80))
     normalized_name: Mapped[str] = mapped_column(String(80), unique=True, index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+
+
+class RecurringReview(Base):
+    __tablename__ = "recurring_reviews"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    merchant: Mapped[str] = mapped_column(String(250), unique=True, index=True)
+    decision: Mapped[str] = mapped_column(String(20))
+    override_amount_cents: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    override_frequency: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime, server_default=func.now(), onupdate=func.now()
+    )
+
+
+class DuplicateReview(Base):
+    __tablename__ = "duplicate_reviews"
+    __table_args__ = (
+        UniqueConstraint(
+            "left_transaction_id", "right_transaction_id", name="uq_duplicate_review_pair"
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    left_transaction_id: Mapped[int] = mapped_column(Integer, index=True)
+    right_transaction_id: Mapped[int] = mapped_column(Integer, index=True)
+    left_fingerprint: Mapped[str] = mapped_column(String(64))
+    right_fingerprint: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime, server_default=func.now(), onupdate=func.now()
+    )

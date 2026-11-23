@@ -16,7 +16,7 @@ The project is designed as both a useful personal tool and a readable full-stack
 - Searchable, filterable, paginated transaction management
 - Manual transaction creation, editing, notes, and categories
 - Income, expense, refund-aware cash flow, category, and monthly dashboard metrics
-- Explainable recurring-payment and potential-duplicate suggestions
+- Explainable recurring-payment and potential-duplicate suggestions with persistent review decisions
 - Fictional demo dataset stored through the real database
 - Responsive light/dark fintech interface
 - Local data deletion
@@ -54,6 +54,10 @@ The import preview is tied to the selected file, mapping mode, mapped columns, a
 Settings can create persistent custom categories and manage merchant rules. A rule maps one exact normalized merchant to an existing category and affects only future automatic assignments. Categorization precedence is: an explicit category on a manual transaction, a matching merchant rule, the built-in categorizer, then **Other**. Manual entries can choose automatic category and type inference; editing a stored transaction preserves its category and type unless the user explicitly changes them.
 
 Transaction type is independent from category. An explicitly selected type wins. Otherwise Ledger infers the same type from description and signed amount that it used before merchant rules existed, so changing a rule does not turn income into an expense, include transfers in cash flow, or rewrite historical transactions.
+
+Recurring suggestions can be confirmed, dismissed, or saved with an expected-amount and cadence override. The review is keyed by normalized merchant, while newly detected observations continue to update the evidence and last-seen date. Effective values and user overrides are labeled, projected dates remain estimates, and dismissed patterns can be reviewed and reset to detected values.
+
+Potential duplicate alerts compare the two current records side by side. Dismissal is keyed by the canonical unordered transaction-ID pair, so reversing the records finds the same decision while another pair remains independent. A delete or material change to either record's description, date, amount, or account invalidates that pair's dismissal. Dismissal never changes the underlying transactions, and dismissed pairs can be viewed and restored.
 
 ## Test and verify
 
@@ -93,16 +97,14 @@ This initial version is **not configured for secure public multi-user hosting**.
 ## Known limitations
 
 - Custom category rename and deletion are deferred until their effects on stored transactions and merchant rules are designed.
-- Recurring and duplicate decisions are computed live and cannot yet be confirmed, edited, or dismissed.
 - CSV parsing currently expects UTF-8 files and comma delimiters.
 - There is no authentication, encryption, budgeting, bank synchronization, or production deployment configuration.
 
 ## Next milestones
 
-1. Add review state for recurring and duplicate suggestions.
-2. Add safe CSV export with formula-injection protection.
-3. Split product screens into lazy-loaded bundles after the workflows stabilize.
-4. Expand browser-level accessibility coverage.
+1. Add safe CSV export with formula-injection protection.
+2. Split product screens into lazy-loaded bundles after the workflows stabilize.
+3. Expand browser-level accessibility coverage.
 
 All future hosted or multi-user work requires a dedicated authentication, authorization, encryption, migration, and threat-modeling phase.
 

@@ -120,4 +120,63 @@ describe('Ledger shell', () => {
     })).toBeInTheDocument()
     expect(screen.getByLabelText('Type')).toHaveValue('')
   })
+
+  it('opens the recurring pattern review with detected evidence', async () => {
+    mockAppData()
+    vi.mocked(api.recurring).mockResolvedValue([{
+      merchant: 'FICTIONAL STREAM',
+      typical_amount_cents: -1599,
+      detected_amount_cents: -1599,
+      frequency: 'monthly',
+      detected_frequency: 'monthly',
+      amount_overridden: false,
+      cadence_overridden: false,
+      review_status: 'pending',
+      last_observed: '2026-10-05',
+      next_expected: '2026-11-05',
+      confidence: 'medium',
+      occurrences: 3,
+      evidence: '3 similar charges spaced 31 and 30 days apart',
+    }])
+    render(<App />)
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Recurring' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Review pattern' }))
+
+    expect(screen.getByRole('dialog', { name: 'Review recurring pattern' })).toBeInTheDocument()
+    const dialog = screen.getByRole('dialog', { name: 'Review recurring pattern' })
+    expect(within(dialog).getByText('3 similar charges spaced 31 and 30 days apart')).toBeInTheDocument()
+    expect(within(dialog).getByText('Nov 5, 2026')).toBeInTheDocument()
+  })
+
+  it('counts active duplicate alerts and opens a side-by-side comparison', async () => {
+    mockAppData()
+    vi.mocked(api.duplicates).mockResolvedValue([{
+      transaction_ids: [11, 12],
+      merchant: 'FICTIONAL CAFE',
+      amount_cents: -875,
+      dates: ['2026-11-20', '2026-11-20'],
+      confidence: 'high',
+      evidence: 'Same merchant, amount, account, and same day',
+      dismissed: false,
+    }])
+    vi.spyOn(api, 'compareDuplicate').mockResolvedValue({
+      transaction_ids: [11, 12], merchant: 'FICTIONAL CAFE', amount_cents: -875,
+      dates: ['2026-11-20', '2026-11-20'], confidence: 'high',
+      evidence: 'Same merchant, amount, account, and same day', dismissed: false,
+      records: [
+        { id: 11, description: 'Fictional Cafe', date: '2026-11-20', amount_cents: -875, account: 'Checking' },
+        { id: 12, description: 'Fictional Cafe', date: '2026-11-20', amount_cents: -875, account: 'Checking' },
+      ],
+    })
+    render(<App />)
+
+    const alerts = await screen.findByRole('button', { name: 'Alerts' })
+    await waitFor(() => expect(alerts).toHaveTextContent('1'))
+    fireEvent.click(alerts)
+    fireEvent.click(screen.getByRole('button', { name: 'Compare records' }))
+
+    expect(await screen.findByRole('dialog', { name: 'Compare potential duplicate' })).toBeInTheDocument()
+    expect(screen.getAllByText('Fictional Cafe')).toHaveLength(2)
+  })
 })
