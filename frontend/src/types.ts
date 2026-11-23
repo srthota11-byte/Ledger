@@ -49,6 +49,12 @@ export type Duplicate = {
   evidence: string
 }
 
+export type MerchantRule = {
+  id: number
+  merchant: string
+  category: string
+}
+
 export type ImportRowError = { row_number: number; field: string; message: string }
 
 export type ImportPreview = {

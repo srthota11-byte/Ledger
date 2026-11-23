@@ -2,7 +2,7 @@ from datetime import date as Date
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 TransactionKind = Literal["expense", "income", "transfer", "refund"]
 
@@ -62,3 +62,41 @@ class TransactionPage(BaseModel):
     page: int
     page_size: int
     pages: int
+
+
+class CategoryCreate(BaseModel):
+    name: str = Field(max_length=80)
+
+    @field_validator("name")
+    @classmethod
+    def name_must_not_be_blank(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Category name cannot be blank")
+        return value
+
+
+class CategoryRead(BaseModel):
+    name: str
+
+
+class MerchantRuleCreate(BaseModel):
+    merchant: str = Field(min_length=1, max_length=500)
+    category: str = Field(min_length=1, max_length=80)
+
+
+class MerchantRuleUpdate(BaseModel):
+    merchant: str | None = Field(default=None, min_length=1, max_length=500)
+    category: str | None = Field(default=None, min_length=1, max_length=80)
+
+    @model_validator(mode="after")
+    def at_least_one_field(self):
+        if self.merchant is None and self.category is None:
+            raise ValueError("Provide a merchant or category to update")
+        return self
+
+
+class MerchantRuleRead(BaseModel):
+    id: int
+    merchant: str
+    category: str

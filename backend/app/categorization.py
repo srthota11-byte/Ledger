@@ -1,4 +1,5 @@
 import re
+from collections.abc import Mapping
 
 CATEGORY_RULES: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("Subscriptions", ("NETFLIX", "SPOTIFY", "HULU", "APPLE.COM/BILL", "ADOBE")),
@@ -22,6 +23,16 @@ def categorize(description: str, amount_cents: int) -> str:
         if any(needle in normalized for needle in needles):
             return category
     return "Other"
+
+
+def infer_kind(description: str, amount_cents: int) -> str:
+    return "income" if categorize(description, amount_cents) == "Income" else "expense"
+
+
+def categorize_with_rules(
+    description: str, amount_cents: int, rules: Mapping[str, str]
+) -> str:
+    return rules.get(normalize_merchant(description), categorize(description, amount_cents))
 
 
 def normalize_merchant(description: str) -> str:

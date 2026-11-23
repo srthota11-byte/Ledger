@@ -47,3 +47,12 @@ class MerchantRule(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     pattern: Mapped[str] = mapped_column(String(200), unique=True)
     category: Mapped[str] = mapped_column(String(80))
+
+
+class CustomCategory(Base):
+    __tablename__ = "custom_categories"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(80))
+    normalized_name: Mapped[str] = mapped_column(String(80), unique=True, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())

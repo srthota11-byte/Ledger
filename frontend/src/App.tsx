@@ -1,16 +1,17 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react'
 import {
   AlertTriangle, ArrowDownRight, ArrowRight, ArrowUpRight, BarChart3, CalendarClock,
-  CheckCircle2, ChevronLeft, ChevronRight, CircleDollarSign, Download, LayoutDashboard,
+  CheckCircle2, ChevronLeft, ChevronRight, CircleDollarSign, LayoutDashboard,
   Menu, Moon, MoreHorizontal, Plus, RefreshCw, Search, Settings, ShieldCheck, Sparkles,
-  Sun, Trash2, TrendingUp, Upload, WalletCards, X,
+  Sun, TrendingUp, Upload, WalletCards, X,
 } from 'lucide-react'
 import { Area, AreaChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 
 import { ImportModal as CsvImportModal } from './import/ImportModal'
 import { api } from './lib/api'
 import { formatCents } from './lib/money'
-import type { Dashboard, Duplicate, Recurring, Transaction, TransactionPage } from './types'
+import { SettingsPage } from './settings/SettingsPage'
+import type { Dashboard, Duplicate, MerchantRule, Recurring, Transaction, TransactionPage } from './types'
 
 type PageName = 'overview' | 'transactions' | 'analytics' | 'recurring' | 'alerts' | 'settings'
 type Notice = { tone: 'success' | 'error'; message: string } | null
@@ -105,9 +106,9 @@ function Overview({ data, onNavigate }: { data: Dashboard; onNavigate: (page: Pa
   </div>
 }
 
-function TransactionsPage({ page, categories, onRefresh }: { page: TransactionPage; categories: string[]; onRefresh: (query?: string) => Promise<void> }) {
+function TransactionsPage({ page, categories, initialCategory = '', onRefresh }: { page: TransactionPage; categories: string[]; initialCategory?: string; onRefresh: (query?: string) => Promise<void> }) {
   const [search, setSearch] = useState('')
-  const [category, setCategory] = useState('')
+  const [category, setCategory] = useState(initialCategory)
   const [editing, setEditing] = useState<Transaction | null>(null)
   const [adding, setAdding] = useState(false)
   const apply = (event: FormEvent) => { event.preventDefault(); void onRefresh(new URLSearchParams({ ...(search && { search }), ...(category && { category }) }).toString()) }
@@ -126,10 +127,12 @@ function TransactionEditor({ transaction, categories, onClose, onSaved }: { tran
     event.preventDefault(); setSaving(true); setError('')
     const values = Object.fromEntries(new FormData(event.currentTarget))
     const { amount, ...fields } = values
-    const payload = { ...fields, amount_cents: Math.round(Number(amount) * 100) }
+    const payload: Record<string, FormDataEntryValue | number> = { ...fields, amount_cents: Math.round(Number(amount) * 100) }
+    if (!payload.category) delete payload.category
+    if (!payload.kind) delete payload.kind
     try { if (transaction) await api.updateTransaction(transaction.id, payload); else await api.createTransaction(payload); onSaved() } catch (cause) { setError(cause instanceof Error ? cause.message : 'Could not save') } finally { setSaving(false) }
   }
-  return <div className="modal-backdrop" role="presentation"><div className="modal" role="dialog" aria-modal="true" aria-label={transaction ? 'Edit transaction' : 'Add transaction'}><div className="modal-heading"><div><p className="eyebrow">{transaction ? 'Update record' : 'Manual entry'}</p><h2>{transaction ? 'Edit transaction' : 'Add transaction'}</h2></div><button className="icon-button" onClick={onClose} aria-label="Close"><X size={19}/></button></div><form className="form-grid" onSubmit={submit}><label className="full">Description<input name="description" required defaultValue={transaction?.description}/></label><label>Date<input name="date" type="date" required defaultValue={transaction?.date ?? new Date().toISOString().slice(0, 10)}/></label><label>Amount in dollars<input name="amount" type="number" step="0.01" required defaultValue={transaction ? transaction.amount_cents / 100 : ''} placeholder="-24.50"/></label><label>Category<select name="category" defaultValue={transaction?.category ?? 'Other'}>{categories.map(item => <option key={item}>{item}</option>)}</select></label><label>Type<select name="kind" defaultValue={transaction?.kind ?? 'expense'}><option value="expense">Expense</option><option value="income">Income</option><option value="refund">Refund</option><option value="transfer">Transfer</option></select></label><label className="full">Account<input name="account" defaultValue={transaction?.account ?? ''} placeholder="Checking"/></label><label className="full">Notes<textarea name="notes" defaultValue={transaction?.notes ?? ''} rows={3}/></label>{error && <p className="form-error full">{error}</p>}<div className="modal-actions full"><button type="button" className="button secondary" onClick={onClose}>Cancel</button><button className="button primary" disabled={saving}>{saving ? 'Saving…' : 'Save transaction'}</button></div></form></div></div>
+  return <div className="modal-backdrop" role="presentation"><div className="modal" role="dialog" aria-modal="true" aria-label={transaction ? 'Edit transaction' : 'Add transaction'}><div className="modal-heading"><div><p className="eyebrow">{transaction ? 'Update record' : 'Manual entry'}</p><h2>{transaction ? 'Edit transaction' : 'Add transaction'}</h2></div><button className="icon-button" onClick={onClose} aria-label="Close"><X size={19}/></button></div><form className="form-grid" onSubmit={submit}><label className="full">Description<input name="description" required defaultValue={transaction?.description}/></label><label>Date<input name="date" type="date" required defaultValue={transaction?.date ?? new Date().toISOString().slice(0, 10)}/></label><label>Amount in dollars<input name="amount" type="number" step="0.01" required defaultValue={transaction ? transaction.amount_cents / 100 : ''} placeholder="-24.50"/></label><label>Category<select name="category" defaultValue={transaction?.category ?? ''}>{!transaction && <option value="">Automatic — use merchant rules</option>}{categories.map(item => <option key={item}>{item}</option>)}</select></label><label>Type<select name="kind" defaultValue={transaction?.kind ?? ''}>{!transaction && <option value="">Automatic — infer from description and amount</option>}<option value="expense">Expense</option><option value="income">Income</option><option value="refund">Refund</option><option value="transfer">Transfer</option></select></label><label className="full">Account<input name="account" defaultValue={transaction?.account ?? ''} placeholder="Checking"/></label><label className="full">Notes<textarea name="notes" defaultValue={transaction?.notes ?? ''} rows={3}/></label>{error && <p className="form-error full">{error}</p>}<div className="modal-actions full"><button type="button" className="button secondary" onClick={onClose}>Cancel</button><button className="button primary" disabled={saving}>{saving ? 'Saving…' : 'Save transaction'}</button></div></form></div></div>
 }
 
 function InsightsPage({ title, eyebrow, description, recurring, duplicates }: { title: string; eyebrow: string; description: string; recurring?: Recurring[]; duplicates?: Duplicate[] }) {
@@ -145,15 +148,12 @@ function AnalyticsPage({ data }: { data: Dashboard }) {
   return <div className="page-stack"><header className="page-heading"><div><p className="eyebrow">Patterns, not predictions</p><h1>Analytics</h1><p>A clear breakdown calculated only from your stored records.</p></div></header><section className="analytics-list panel"><div className="panel-heading"><div><p className="eyebrow">Category detail</p><h3>Spending distribution</h3></div></div>{data.spending_by_category.map((item, index) => { const max = data.spending_by_category[0]?.amount_cents || 1; return <div className="analytics-row" key={item.category}><span className="rank">{String(index + 1).padStart(2, '0')}</span><div><strong>{item.category}</strong><span className="progress"><i style={{ width: `${(item.amount_cents / max) * 100}%`, background: COLORS[index % COLORS.length] }}/></span></div><strong>{formatCents(item.amount_cents)}</strong></div>})}</section></div>
 }
 
-function SettingsPage({ onDelete }: { onDelete: () => Promise<void> }) {
-  return <div className="page-stack"><header className="page-heading"><div><p className="eyebrow">Local by design</p><h1>Settings</h1><p>Understand and control exactly where your financial data lives.</p></div></header><section className="settings-grid"><article className="panel setting-card"><div className="setting-icon"><ShieldCheck size={22}/></div><h3>Privacy boundary</h3><p>Ledger sends no transaction data to outside services. The API listens on your computer only.</p><span className="status-pill"><i/> Local storage active</span></article><article className="panel setting-card"><div className="setting-icon"><Download size={22}/></div><h3>Data ownership</h3><p>Your SQLite database lives in the backend data folder. Back it up like any other personal file.</p><button className="button secondary" disabled>Export coming next</button></article><article className="panel setting-card danger"><div className="setting-icon"><Trash2 size={22}/></div><h3>Delete financial data</h3><p>Remove all transactions, import history, and merchant rules from this local database.</p><button className="button danger-button" onClick={() => void onDelete()}><Trash2 size={16}/> Delete all data</button></article></section><div className="hosting-warning"><AlertTriangle size={18}/><p><strong>Not configured for public hosting.</strong> This MVP has no user authentication or at-rest encryption. Keep the service bound to localhost.</p></div></div>
-}
-
 export default function App() {
   const [page, setPage] = useState<PageName>('overview')
   const [dashboard, setDashboard] = useState<Dashboard | null>(null)
   const [transactions, setTransactions] = useState<TransactionPage | null>(null)
   const [categories, setCategories] = useState<string[]>([])
+  const [merchantRules, setMerchantRules] = useState<MerchantRule[]>([])
   const [recurring, setRecurring] = useState<Recurring[]>([])
   const [duplicates, setDuplicates] = useState<Duplicate[]>([])
   const [loading, setLoading] = useState(true)
@@ -161,13 +161,14 @@ export default function App() {
   const [importing, setImporting] = useState(false)
   const [dark, setDark] = useState(savedThemeIsDark)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [transactionCategory, setTransactionCategory] = useState('')
 
   const refreshTransactions = useCallback(async (query = '') => setTransactions(await api.transactions(query)), [])
   const refresh = useCallback(async () => {
     setLoading(true)
     try {
-      const [dashboardData, transactionData, categoryData, recurringData, duplicateData] = await Promise.all([api.dashboard(), api.transactions(), api.categories(), api.recurring(), api.duplicates()])
-      setDashboard(dashboardData); setTransactions(transactionData); setCategories(categoryData); setRecurring(recurringData); setDuplicates(duplicateData)
+      const [dashboardData, transactionData, categoryData, ruleData, recurringData, duplicateData] = await Promise.all([api.dashboard(), api.transactions(), api.categories(), api.merchantRules(), api.recurring(), api.duplicates()])
+      setDashboard(dashboardData); setTransactions(transactionData); setCategories(categoryData); setMerchantRules(ruleData); setRecurring(recurringData); setDuplicates(duplicateData)
     } catch (cause) { setNotice({ tone: 'error', message: cause instanceof Error ? `${cause.message} Is the local API running?` : 'Could not reach the local API.' }) } finally { setLoading(false) }
   }, [])
   useEffect(() => {
@@ -180,13 +181,18 @@ export default function App() {
   }, [dark])
   const activeLabel = useMemo(() => NAV_ITEMS.find(item => item.id === page)?.label, [page])
   const loadDemo = async () => { try { await api.loadDemo(); setNotice({ tone: 'success', message: 'Fictional demo data loaded.' }); await refresh() } catch (cause) { setNotice({ tone: 'error', message: cause instanceof Error ? cause.message : 'Could not load demo data.' }) } }
-  const deleteAll = async () => { if (!window.confirm('Delete every local transaction and import record? This cannot be undone.')) return; await api.deleteAll(); setNotice({ tone: 'success', message: 'All local financial data was deleted.' }); await refresh(); setPage('overview') }
-  const navigate = (target: PageName) => { setPage(target); setMobileOpen(false) }
+  const deleteAll = async () => { if (!window.confirm('Delete all transactions, import history, custom categories, and merchant rules? Built-in categories will remain. This cannot be undone.')) return; await api.deleteAll(); setNotice({ tone: 'success', message: 'All local data was deleted; built-in categories remain.' }); await refresh(); setPage('overview') }
+  const createCategory = async (name: string) => { const created = await api.createCategory(name); setCategories(current => [...current, created.name].sort((left, right) => left.localeCompare(right))); setNotice({ tone: 'success', message: `${created.name} is ready to use.` }) }
+  const createMerchantRule = async (input: { merchant: string; category: string }) => { const created = await api.createMerchantRule(input); setMerchantRules(current => [...current, created].sort((left, right) => left.merchant.localeCompare(right.merchant))); setNotice({ tone: 'success', message: `Future ${created.merchant} transactions will use ${created.category}.` }) }
+  const updateMerchantRule = async (id: number, input: { merchant: string; category: string }) => { const updated = await api.updateMerchantRule(id, input); setMerchantRules(current => current.map(rule => rule.id === id ? updated : rule).sort((left, right) => left.merchant.localeCompare(right.merchant))); setNotice({ tone: 'success', message: `The ${updated.merchant} rule now applies to future transactions.` }) }
+  const deleteMerchantRule = async (id: number) => { await api.deleteMerchantRule(id); setMerchantRules(current => current.filter(rule => rule.id !== id)); setNotice({ tone: 'success', message: 'Merchant rule deleted. Existing transactions were unchanged.' }) }
+  const reviewOther = () => { setTransactionCategory('Other'); setPage('transactions'); void refreshTransactions('category=Other') }
+  const navigate = (target: PageName) => { setTransactionCategory(''); setPage(target); setMobileOpen(false) }
 
   return <div className="app-shell">
     <aside className={`sidebar ${mobileOpen ? 'open' : ''}`}><div className="brand"><div className="brand-mark"><span>L</span></div><div><strong>Ledger</strong><small>Private finance</small></div><button className="icon-button close-mobile" onClick={() => setMobileOpen(false)} aria-label="Close menu"><X size={18}/></button></div><nav aria-label="Primary navigation">{NAV_ITEMS.map(item => <button key={item.id} className={page === item.id ? 'active' : ''} onClick={() => navigate(item.id)}><item.icon size={18}/><span>{item.label}</span>{item.id === 'alerts' && duplicates.length > 0 && <b>{duplicates.length}</b>}</button>)}</nav><div className="sidebar-foot"><div className="local-badge"><span className="pulse"/><div><strong>Local mode</strong><small>Data stays here</small></div></div><p>Ledger MVP · v0.1</p></div></aside>{mobileOpen && <button className="mobile-scrim" onClick={() => setMobileOpen(false)} aria-label="Close navigation"/>}
     <main className="main"><header className="topbar"><div className="topbar-left"><button className="icon-button menu-button" onClick={() => setMobileOpen(true)} aria-label="Open menu"><Menu size={20}/></button><div><span>Workspace</span><strong>{activeLabel}</strong></div></div><div className="topbar-actions"><button className="icon-button theme-toggle" onClick={() => setDark(!dark)} aria-label={dark ? 'Use light theme' : 'Use dark theme'}>{dark ? <Sun size={18}/> : <Moon size={18}/>}</button><button className="button primary import-button" onClick={() => setImporting(true)}><Upload size={16}/><span>Import CSV</span></button><div className="avatar">ST</div></div></header>
       {notice && <div className={`notice ${notice.tone}`}><span>{notice.tone === 'success' ? <CheckCircle2 size={17}/> : <AlertTriangle size={17}/>} {notice.message}</span><button onClick={() => setNotice(null)} aria-label="Dismiss"><X size={15}/></button></div>}
-      <div className="page-content">{loading ? <div className="loading-state"><CircleDollarSign size={28}/><strong>Opening your ledger…</strong><span>Reading local records</span></div> : dashboard && transactions ? (transactions.total === 0 && page === 'overview' ? <EmptyLedger onDemo={() => void loadDemo()} onImport={() => setImporting(true)}/> : <>{page === 'overview' && <Overview data={dashboard} onNavigate={navigate}/>} {page === 'transactions' && <TransactionsPage page={transactions} categories={categories} onRefresh={refreshTransactions}/>} {page === 'analytics' && <AnalyticsPage data={dashboard}/>} {page === 'recurring' && <InsightsPage title="Recurring payments" eyebrow="Patterns worth noticing" description="Likely repeating charges based on timing, merchant, and amount similarity." recurring={recurring}/>} {page === 'alerts' && <InsightsPage title="Potential duplicates" eyebrow="A second look" description="Highly similar charges close together in time, ready for your review." duplicates={duplicates}/>} {page === 'settings' && <SettingsPage onDelete={deleteAll}/>}</>) : <div className="loading-state error"><AlertTriangle size={28}/><strong>Ledger couldn’t open</strong><span>Start the FastAPI service at 127.0.0.1:8000, then try again.</span><button className="button secondary" onClick={() => void refresh()}>Try again</button></div>}</div>
+      <div className="page-content">{loading ? <div className="loading-state"><CircleDollarSign size={28}/><strong>Opening your ledger…</strong><span>Reading local records</span></div> : dashboard && transactions ? (transactions.total === 0 && page === 'overview' ? <EmptyLedger onDemo={() => void loadDemo()} onImport={() => setImporting(true)}/> : <>{page === 'overview' && <Overview data={dashboard} onNavigate={navigate}/>} {page === 'transactions' && <TransactionsPage page={transactions} categories={categories} initialCategory={transactionCategory} onRefresh={refreshTransactions}/>} {page === 'analytics' && <AnalyticsPage data={dashboard}/>} {page === 'recurring' && <InsightsPage title="Recurring payments" eyebrow="Patterns worth noticing" description="Likely repeating charges based on timing, merchant, and amount similarity." recurring={recurring}/>} {page === 'alerts' && <InsightsPage title="Potential duplicates" eyebrow="A second look" description="Highly similar charges close together in time, ready for your review." duplicates={duplicates}/>} {page === 'settings' && <SettingsPage categories={categories} rules={merchantRules} onCreateCategory={createCategory} onCreateRule={createMerchantRule} onUpdateRule={updateMerchantRule} onDeleteRule={deleteMerchantRule} onReviewOther={reviewOther} onDeleteAll={deleteAll}/>}</>) : <div className="loading-state error"><AlertTriangle size={28}/><strong>Ledger couldn’t open</strong><span>Start the FastAPI service at 127.0.0.1:8000, then try again.</span><button className="button secondary" onClick={() => void refresh()}>Try again</button></div>}</div>
     </main>{importing && <CsvImportModal onClose={() => setImporting(false)} onImported={result => { setImporting(false); setNotice({ tone: 'success', message: result.already_processed ? `This file was already imported; Ledger added no duplicate rows.` : `${result.imported_count} ${result.imported_count === 1 ? 'transaction' : 'transactions'} imported into your local ledger.` }); void refresh() }}/>}</div>
 }

@@ -36,6 +36,25 @@ React UI <── JSON API <── services <── SQLite
 
 For `n` CSV rows, parsing and categorization are `O(n)` time and `O(n)` preview memory. Header discovery is `O(h)` for the bounded first record. Import lookup is indexed. Pagination prevents the transaction interface from loading the full table.
 
+## Categories and merchant rules
+
+Built-in category names remain constants. User-created names live in the additive `custom_categories` table with both their preserved display spelling and a unique case-folded key. `GET /api/categories` remains a string array built from built-in names, custom rows, and distinct category strings already stored on transactions, so categories from older databases remain selectable.
+
+`merchant_rules` maps one exact normalized merchant to one existing category. Creation and editing reuse the same merchant normalizer stored on transactions. Assignment precedence is:
+
+1. An explicit category supplied for a manual transaction.
+2. An exact merchant-rule match.
+3. The deterministic built-in categorizer.
+4. `Other`.
+
+CSV commits load the complete rule map once and apply it in memory to every validated row. Rule edits and deletes are prospective: they never rewrite existing transactions. Custom category management is creation-only until rename/delete behavior for dependent transactions and rules has a separate design.
+
+Category assignment does not determine transaction `kind`. An explicit kind wins; otherwise the original description-and-amount inference determines income versus expense. Dashboard calculations continue to use `kind`, not category, so recategorization cannot change income, expenses, refund treatment, transfers, or net cash flow.
+
+### SQLite upgrade path
+
+Application startup still calls SQLAlchemy `create_all`. On a database from the prior release, existing tables are left intact and the missing `custom_categories` table and its unique index are created. No transaction or merchant-rule table is rebuilt, copied, or dropped. Deleting all local data clears transactions, imports, merchant rules, and custom categories; built-in category constants remain available after the reset.
+
 ## Insight algorithms
 
 Recurring detection groups expenses by normalized merchant (`O(n)` space), sorts each group (`O(n log n)` worst case), and evaluates amount and interval tolerances. It needs at least three observations and returns its evidence. Calendar-month projections retain the day of month when possible.

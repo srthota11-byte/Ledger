@@ -3,6 +3,7 @@ import type {
   Duplicate,
   ImportPreview,
   ImportRowError,
+  MerchantRule,
   Recurring,
   Transaction,
   TransactionPage,
@@ -51,6 +52,17 @@ export const api = {
   dashboard: () => request<Dashboard>('/dashboard'),
   transactions: (query = '') => request<TransactionPage>(`/transactions${query ? `?${query}` : ''}`),
   categories: () => request<string[]>('/categories'),
+  createCategory: (name: string) => request<{ name: string }>('/categories', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name }),
+  }),
+  merchantRules: () => request<MerchantRule[]>('/merchant-rules'),
+  createMerchantRule: (data: { merchant: string; category: string }) => request<MerchantRule>('/merchant-rules', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data),
+  }),
+  updateMerchantRule: (id: number, data: { merchant: string; category: string }) => request<MerchantRule>(`/merchant-rules/${id}`, {
+    method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data),
+  }),
+  deleteMerchantRule: (id: number) => request<void>(`/merchant-rules/${id}`, { method: 'DELETE' }),
   recurring: () => request<Recurring[]>('/insights/recurring'),
   duplicates: () => request<Duplicate[]>('/insights/duplicates'),
   loadDemo: () => request<{ created: number; fictional: boolean }>('/demo', { method: 'POST' }),

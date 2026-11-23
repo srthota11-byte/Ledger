@@ -17,11 +17,21 @@ from fastapi import (
 from sqlalchemy import delete, func, or_, select
 from sqlalchemy.orm import Session
 
-from app.categorization import categorize, normalize_merchant
+from app.categorization import categorize_with_rules, infer_kind, normalize_merchant
 from app.database import Database
 from app.imports import CsvMapping, ImportValidationError, parse_csv
-from app.models import ImportBatch, MerchantRule, Transaction
-from app.schemas import TransactionCreate, TransactionPage, TransactionRead, TransactionUpdate
+from app.models import CustomCategory, ImportBatch, MerchantRule, Transaction
+from app.schemas import (
+    CategoryCreate,
+    CategoryRead,
+    MerchantRuleCreate,
+    MerchantRuleRead,
+    MerchantRuleUpdate,
+    TransactionCreate,
+    TransactionPage,
+    TransactionRead,
+    TransactionUpdate,
+)
 from app.services.duplicates import detect_duplicates
 from app.services.recurring import detect_recurring
 
@@ -63,6 +73,52 @@ def build_router(database: Database) -> APIRouter:
             return CsvMapping(**json.loads(raw))
         except (TypeError, json.JSONDecodeError) as exc:
             raise HTTPException(status_code=422, detail="Mapping must be valid JSON") from exc
+
+    def all_category_names(session: Session) -> list[str]:
+        custom = session.scalars(select(CustomCategory.name)).all()
+        legacy = session.scalars(select(Transaction.category).distinct()).all()
+        return sorted(set(DEFAULT_CATEGORIES) | set(custom) | set(legacy), key=str.casefold)
+
+    def category_lookup(session: Session) -> dict[str, str]:
+        names = [
+            *DEFAULT_CATEGORIES,
+            *session.scalars(select(CustomCategory.name)).all(),
+            *session.scalars(select(Transaction.category).distinct()).all(),
+        ]
+        lookup: dict[str, str] = {}
+        for name in names:
+            lookup.setdefault(name.casefold(), name)
+        return lookup
+
+    def merchant_rule_payload(rule: MerchantRule) -> MerchantRuleRead:
+        return MerchantRuleRead(id=rule.id, merchant=rule.pattern, category=rule.category)
+
+    def validate_rule(
+        session: Session,
+        merchant: str,
+        category: str,
+        excluding_id: int | None = None,
+    ) -> tuple[str, str]:
+        normalized = normalize_merchant(merchant)
+        if not normalized:
+            raise HTTPException(
+                status_code=422,
+                detail="Merchant must produce a non-empty normalized merchant key",
+            )
+        if len(normalized) > 200:
+            raise HTTPException(
+                status_code=422, detail="Normalized merchant keys are limited to 200 characters"
+            )
+        target = category_lookup(session).get(category.strip().casefold())
+        if not target:
+            raise HTTPException(status_code=422, detail=f"Unknown category: {category}")
+        duplicate = session.scalar(select(MerchantRule).where(MerchantRule.pattern == normalized))
+        if duplicate and duplicate.id != excluding_id:
+            raise HTTPException(
+                status_code=409,
+                detail=f"A rule for normalized merchant {normalized} already exists",
+            )
+        return normalized, target
 
     @router.get("/health")
     def health():
@@ -122,9 +178,13 @@ def build_router(database: Database) -> APIRouter:
         )
         session.add(batch)
         session.flush()
+        rules = {
+            rule.pattern: rule.category
+            for rule in session.scalars(select(MerchantRule)).all()
+        }
         for row in preview.rows:
-            category = categorize(row.description, row.amount_cents)
-            kind = "income" if category == "Income" else "expense"
+            category = categorize_with_rules(row.description, row.amount_cents, rules)
+            kind = infer_kind(row.description, row.amount_cents)
             session.add(
                 Transaction(
                     date=row.date,
@@ -193,13 +253,23 @@ def build_router(database: Database) -> APIRouter:
     def create_transaction(
         payload: TransactionCreate, session: Session = Depends(session_dependency)
     ):
-        category = payload.category or categorize(payload.description, payload.amount_cents)
-        kind = payload.kind or ("income" if category == "Income" else "expense")
+        normalized_merchant = normalize_merchant(payload.description)
+        rule = None
+        if payload.category is None:
+            rule = session.scalar(
+                select(MerchantRule).where(MerchantRule.pattern == normalized_merchant)
+            )
+        category = payload.category or (
+            rule.category
+            if rule
+            else categorize_with_rules(payload.description, payload.amount_cents, {})
+        )
+        kind = payload.kind or infer_kind(payload.description, payload.amount_cents)
         transaction = Transaction(
             **payload.model_dump(exclude={"category", "kind"}),
             category=category,
             kind=kind,
-            merchant_normalized=normalize_merchant(payload.description),
+            merchant_normalized=normalized_merchant,
         )
         session.add(transaction)
         session.commit()
@@ -233,8 +303,70 @@ def build_router(database: Database) -> APIRouter:
 
     @router.get("/categories")
     def categories(session: Session = Depends(session_dependency)):
-        custom = session.scalars(select(Transaction.category).distinct()).all()
-        return sorted(set(DEFAULT_CATEGORIES) | set(custom))
+        return all_category_names(session)
+
+    @router.post("/categories", response_model=CategoryRead, status_code=201)
+    def create_category(
+        payload: CategoryCreate, session: Session = Depends(session_dependency)
+    ):
+        normalized = payload.name.casefold()
+        if normalized in category_lookup(session):
+            raise HTTPException(
+                status_code=409, detail=f"Category {payload.name} already exists"
+            )
+        category = CustomCategory(name=payload.name, normalized_name=normalized)
+        session.add(category)
+        session.commit()
+        return CategoryRead(name=category.name)
+
+    @router.get("/merchant-rules", response_model=list[MerchantRuleRead])
+    def merchant_rules(session: Session = Depends(session_dependency)):
+        rules = session.scalars(select(MerchantRule).order_by(MerchantRule.pattern)).all()
+        return [merchant_rule_payload(rule) for rule in rules]
+
+    @router.post("/merchant-rules", response_model=MerchantRuleRead, status_code=201)
+    def create_merchant_rule(
+        payload: MerchantRuleCreate, session: Session = Depends(session_dependency)
+    ):
+        merchant, category = validate_rule(
+            session, payload.merchant, payload.category
+        )
+        rule = MerchantRule(pattern=merchant, category=category)
+        session.add(rule)
+        session.commit()
+        session.refresh(rule)
+        return merchant_rule_payload(rule)
+
+    @router.patch("/merchant-rules/{rule_id}", response_model=MerchantRuleRead)
+    def update_merchant_rule(
+        rule_id: int,
+        payload: MerchantRuleUpdate,
+        session: Session = Depends(session_dependency),
+    ):
+        rule = session.get(MerchantRule, rule_id)
+        if not rule:
+            raise HTTPException(status_code=404, detail="Merchant rule not found")
+        merchant, category = validate_rule(
+            session,
+            payload.merchant if payload.merchant is not None else rule.pattern,
+            payload.category if payload.category is not None else rule.category,
+            excluding_id=rule.id,
+        )
+        rule.pattern = merchant
+        rule.category = category
+        session.commit()
+        session.refresh(rule)
+        return merchant_rule_payload(rule)
+
+    @router.delete("/merchant-rules/{rule_id}", status_code=204)
+    def delete_merchant_rule(
+        rule_id: int, session: Session = Depends(session_dependency)
+    ):
+        rule = session.get(MerchantRule, rule_id)
+        if not rule:
+            raise HTTPException(status_code=404, detail="Merchant rule not found")
+        session.delete(rule)
+        session.commit()
 
     @router.get("/dashboard")
     def dashboard(
@@ -348,6 +480,7 @@ def build_router(database: Database) -> APIRouter:
         session.execute(delete(MerchantRule))
         session.execute(delete(Transaction))
         session.execute(delete(ImportBatch))
+        session.execute(delete(CustomCategory))
         session.commit()
 
     return router
