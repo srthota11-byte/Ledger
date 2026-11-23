@@ -53,6 +53,19 @@ def test_csv_parser_applies_explicit_positive_is_debit_convention():
     assert result.rows[0].amount_cents == -425
 
 
+def test_csv_parser_accepts_bom_and_quoted_header_containing_comma():
+    content = (
+        b'\xef\xbb\xbf"Posted, date",Description,Amount\n'
+        b'2026-11-03,Coffee,4.25\n'
+    )
+    mapping = CsvMapping(date="Posted, date", description="Description", amount="Amount")
+
+    result = parse_csv(content, mapping, positive_is="debit")
+
+    assert result.columns == ["Posted, date", "Description", "Amount"]
+    assert result.rows[0].amount_cents == -425
+
+
 def test_csv_parser_reports_invalid_rows_without_hiding_them():
     content = (
         b"Date,Description,Amount\n"

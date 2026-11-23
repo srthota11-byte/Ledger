@@ -27,13 +27,14 @@ React UI <── JSON API <── services <── SQLite
 
 ## Import flow
 
-1. The user chooses the date, description, amount, and optional account columns.
-2. `/api/imports/preview` parses the bounded file and returns candidates and errors. No database writes happen.
-3. The user reviews the preview.
-4. `/api/imports/commit` repeats validation inside the write request, creates an import batch, categorizes rows, and commits once.
-5. The idempotency key and source-file SHA-256 prevent a retry or identical file from being processed twice. This is import-level deduplication; it does not delete two identical purchases inside one statement.
+1. The browser reads only the first CSV record to offer exact backend-compatible header names. Its small parser handles a UTF-8 BOM, quoted fields, embedded commas, and escaped quotes.
+2. The user chooses date, description, optional account, and one explicit amount mode: a signed amount column with a positive-value convention, or separate debit and credit columns.
+3. `/api/imports/preview` parses the bounded file and returns candidates and row-level errors. No database writes happen.
+4. The browser associates the preview with a monotonically increasing configuration version. Changing the file, mode, mapped columns, or signed convention invalidates that version; a slow response for an older version is discarded.
+5. The user can commit only a current preview with at least one valid row and no invalid rows. `/api/imports/commit` repeats the same validation inside the write request, creates an import batch, categorizes rows, and commits once.
+6. The idempotency key and source-file SHA-256 prevent a retry or identical file from being processed twice. The response identifies an already-processed file so the interface can distinguish it from a new import. This is import-level deduplication; it does not delete two identical purchases inside one statement.
 
-For `n` CSV rows, parsing and categorization are `O(n)` time and `O(n)` preview memory. Import lookup is indexed. Pagination prevents the transaction interface from loading the full table.
+For `n` CSV rows, parsing and categorization are `O(n)` time and `O(n)` preview memory. Header discovery is `O(h)` for the bounded first record. Import lookup is indexed. Pagination prevents the transaction interface from loading the full table.
 
 ## Insight algorithms
 

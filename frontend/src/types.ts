@@ -49,6 +49,8 @@ export type Duplicate = {
   evidence: string
 }
 
+export type ImportRowError = { row_number: number; field: string; message: string }
+
 export type ImportPreview = {
   rows: Array<{
     row_number: number
@@ -57,6 +59,6 @@ export type ImportPreview = {
     amount_cents: number
     account: string | null
   }>
-  errors: Array<{ row_number: number; field: string; message: string }>
+  errors: ImportRowError[]
   columns: string[]
 }

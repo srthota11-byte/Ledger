@@ -50,6 +50,24 @@ def test_import_preview_and_commit_are_idempotent(client):
     assert client.get("/api/transactions").json()["total"] == 1
 
 
+def test_import_commit_rejects_a_file_with_zero_importable_rows(client):
+    csv_bytes = b"Date,Description,Amount\n"
+
+    response = client.post(
+        "/api/imports/commit",
+        files={"file": ("empty-export.csv", io.BytesIO(csv_bytes), "text/csv")},
+        data={
+            "mapping": mapping_json(),
+            "positive_is": "debit",
+            "idempotency_key": "empty-export-1",
+        },
+    )
+
+    assert response.status_code == 422
+    assert response.json()["detail"] == "The CSV contains no importable rows"
+    assert client.get("/api/transactions").json()["total"] == 0
+
+
 def test_manual_transaction_can_be_edited_and_filtered(client):
     created = client.post(
         "/api/transactions",

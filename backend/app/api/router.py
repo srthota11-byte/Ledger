@@ -113,6 +113,8 @@ def build_router(database: Database) -> APIRouter:
                     "errors": preview.errors,
                 },
             )
+        if not preview.rows:
+            raise HTTPException(status_code=422, detail="The CSV contains no importable rows")
         batch = ImportBatch(
             idempotency_key=idempotency_key,
             source_hash=source_hash,

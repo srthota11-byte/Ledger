@@ -1,15 +1,16 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react'
 import {
   AlertTriangle, ArrowDownRight, ArrowRight, ArrowUpRight, BarChart3, CalendarClock,
-  CheckCircle2, ChevronLeft, ChevronRight, CircleDollarSign, Download, FileUp, LayoutDashboard,
+  CheckCircle2, ChevronLeft, ChevronRight, CircleDollarSign, Download, LayoutDashboard,
   Menu, Moon, MoreHorizontal, Plus, RefreshCw, Search, Settings, ShieldCheck, Sparkles,
   Sun, Trash2, TrendingUp, Upload, WalletCards, X,
 } from 'lucide-react'
 import { Area, AreaChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 
+import { ImportModal as CsvImportModal } from './import/ImportModal'
 import { api } from './lib/api'
 import { formatCents } from './lib/money'
-import type { Dashboard, Duplicate, ImportPreview, Recurring, Transaction, TransactionPage } from './types'
+import type { Dashboard, Duplicate, Recurring, Transaction, TransactionPage } from './types'
 
 type PageName = 'overview' | 'transactions' | 'analytics' | 'recurring' | 'alerts' | 'settings'
 type Notice = { tone: 'success' | 'error'; message: string } | null
@@ -148,31 +149,6 @@ function SettingsPage({ onDelete }: { onDelete: () => Promise<void> }) {
   return <div className="page-stack"><header className="page-heading"><div><p className="eyebrow">Local by design</p><h1>Settings</h1><p>Understand and control exactly where your financial data lives.</p></div></header><section className="settings-grid"><article className="panel setting-card"><div className="setting-icon"><ShieldCheck size={22}/></div><h3>Privacy boundary</h3><p>Ledger sends no transaction data to outside services. The API listens on your computer only.</p><span className="status-pill"><i/> Local storage active</span></article><article className="panel setting-card"><div className="setting-icon"><Download size={22}/></div><h3>Data ownership</h3><p>Your SQLite database lives in the backend data folder. Back it up like any other personal file.</p><button className="button secondary" disabled>Export coming next</button></article><article className="panel setting-card danger"><div className="setting-icon"><Trash2 size={22}/></div><h3>Delete financial data</h3><p>Remove all transactions, import history, and merchant rules from this local database.</p><button className="button danger-button" onClick={() => void onDelete()}><Trash2 size={16}/> Delete all data</button></article></section><div className="hosting-warning"><AlertTriangle size={18}/><p><strong>Not configured for public hosting.</strong> This MVP has no user authentication or at-rest encryption. Keep the service bound to localhost.</p></div></div>
 }
 
-function ImportModal({ onClose, onImported }: { onClose: () => void; onImported: () => void }) {
-  const [file, setFile] = useState<File | null>(null)
-  const [columns, setColumns] = useState<string[]>([])
-  const [mapping, setMapping] = useState({ date: '', description: '', amount: '', account: '' })
-  const [positiveIs, setPositiveIs] = useState('debit')
-  const [preview, setPreview] = useState<ImportPreview | null>(null)
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
-  const chooseFile = async (selected: File | null) => {
-    setFile(selected); setPreview(null); setError('')
-    if (!selected) return
-    const header = (await selected.slice(0, 4096).text()).split(/\r?\n/)[0]
-    const found = header.split(',').map(value => value.replace(/^"|"$/g, '').trim())
-    setColumns(found)
-    const find = (words: string[]) => found.find(col => words.some(word => col.toLowerCase().includes(word))) ?? ''
-    setMapping({ date: find(['date', 'posted']), description: find(['description', 'details', 'merchant']), amount: find(['amount']), account: find(['account']) })
-  }
-  const formData = (commit = false) => {
-    const data = new FormData(); data.append('file', file!); data.append('mapping', JSON.stringify({ ...mapping, account: mapping.account || null })); data.append('positive_is', positiveIs); if (commit) data.append('idempotency_key', `${file!.name}-${file!.size}-${file!.lastModified}`); return data
-  }
-  const runPreview = async () => { if (!file) return; setBusy(true); setError(''); try { setPreview(await api.previewImport(formData())) } catch (cause) { setError(cause instanceof Error ? cause.message : 'Could not preview') } finally { setBusy(false) } }
-  const commit = async () => { if (!file) return; setBusy(true); setError(''); try { await api.commitImport(formData(true)); onImported() } catch (cause) { setError(cause instanceof Error ? cause.message : 'Could not import') } finally { setBusy(false) } }
-  return <div className="modal-backdrop"><div className="modal import-modal" role="dialog" aria-modal="true" aria-label="Import transactions"><div className="modal-heading"><div><p className="eyebrow">Explicit, reviewable import</p><h2>Import a bank CSV</h2></div><button className="icon-button" onClick={onClose} aria-label="Close"><X size={19}/></button></div>{!file ? <label className="drop-zone"><input type="file" accept=".csv,text/csv" onChange={event => void chooseFile(event.target.files?.[0] ?? null)}/><FileUp size={30}/><strong>Choose a CSV export</strong><span>Maximum 5 MiB · nothing is saved before review</span></label> : <><div className="selected-file"><FileUp size={20}/><div><strong>{file.name}</strong><span>{Math.ceil(file.size / 1024)} KB</span></div><button className="text-button" onClick={() => void chooseFile(null)}>Change</button></div><div className="mapping-grid"><label>Date column<select value={mapping.date} onChange={e => setMapping({ ...mapping, date: e.target.value })}><option value="">Select…</option>{columns.map(col => <option key={col}>{col}</option>)}</select></label><label>Description column<select value={mapping.description} onChange={e => setMapping({ ...mapping, description: e.target.value })}><option value="">Select…</option>{columns.map(col => <option key={col}>{col}</option>)}</select></label><label>Amount column<select value={mapping.amount} onChange={e => setMapping({ ...mapping, amount: e.target.value })}><option value="">Select…</option>{columns.map(col => <option key={col}>{col}</option>)}</select></label><label>Account column <span>optional</span><select value={mapping.account} onChange={e => setMapping({ ...mapping, account: e.target.value })}><option value="">None</option>{columns.map(col => <option key={col}>{col}</option>)}</select></label><label className="full">In this file, positive amounts represent<select value={positiveIs} onChange={e => setPositiveIs(e.target.value)}><option value="debit">Money spent (debits)</option><option value="credit">Money received (credits)</option></select></label></div>{preview && <div className="preview-box"><div><strong>{preview.rows.length} valid rows</strong><span>{preview.errors.length ? `${preview.errors.length} rows need correction` : 'Ready to import'}</span></div>{preview.rows.slice(0, 3).map(row => <div className="preview-row" key={row.row_number}><span>{row.date}</span><strong>{row.description}</strong><span>{formatCents(row.amount_cents)}</span></div>)}</div>}</>}{error && <p className="form-error">{error}</p>}<div className="modal-actions"><button className="button secondary" onClick={onClose}>Cancel</button>{file && (!preview ? <button className="button primary" disabled={busy || !mapping.date || !mapping.description || !mapping.amount} onClick={() => void runPreview()}>{busy ? 'Reading…' : 'Preview import'}</button> : <button className="button primary" disabled={busy || preview.errors.length > 0} onClick={() => void commit()}>{busy ? 'Importing…' : `Import ${preview.rows.length} rows`}</button>)}</div></div></div>
-}
-
 export default function App() {
   const [page, setPage] = useState<PageName>('overview')
   const [dashboard, setDashboard] = useState<Dashboard | null>(null)
@@ -191,7 +167,7 @@ export default function App() {
     setLoading(true)
     try {
       const [dashboardData, transactionData, categoryData, recurringData, duplicateData] = await Promise.all([api.dashboard(), api.transactions(), api.categories(), api.recurring(), api.duplicates()])
-      setDashboard(dashboardData); setTransactions(transactionData); setCategories(categoryData); setRecurring(recurringData); setDuplicates(duplicateData); setNotice(null)
+      setDashboard(dashboardData); setTransactions(transactionData); setCategories(categoryData); setRecurring(recurringData); setDuplicates(duplicateData)
     } catch (cause) { setNotice({ tone: 'error', message: cause instanceof Error ? `${cause.message} Is the local API running?` : 'Could not reach the local API.' }) } finally { setLoading(false) }
   }, [])
   useEffect(() => {
@@ -212,5 +188,5 @@ export default function App() {
     <main className="main"><header className="topbar"><div className="topbar-left"><button className="icon-button menu-button" onClick={() => setMobileOpen(true)} aria-label="Open menu"><Menu size={20}/></button><div><span>Workspace</span><strong>{activeLabel}</strong></div></div><div className="topbar-actions"><button className="icon-button theme-toggle" onClick={() => setDark(!dark)} aria-label={dark ? 'Use light theme' : 'Use dark theme'}>{dark ? <Sun size={18}/> : <Moon size={18}/>}</button><button className="button primary import-button" onClick={() => setImporting(true)}><Upload size={16}/><span>Import CSV</span></button><div className="avatar">ST</div></div></header>
       {notice && <div className={`notice ${notice.tone}`}><span>{notice.tone === 'success' ? <CheckCircle2 size={17}/> : <AlertTriangle size={17}/>} {notice.message}</span><button onClick={() => setNotice(null)} aria-label="Dismiss"><X size={15}/></button></div>}
       <div className="page-content">{loading ? <div className="loading-state"><CircleDollarSign size={28}/><strong>Opening your ledger…</strong><span>Reading local records</span></div> : dashboard && transactions ? (transactions.total === 0 && page === 'overview' ? <EmptyLedger onDemo={() => void loadDemo()} onImport={() => setImporting(true)}/> : <>{page === 'overview' && <Overview data={dashboard} onNavigate={navigate}/>} {page === 'transactions' && <TransactionsPage page={transactions} categories={categories} onRefresh={refreshTransactions}/>} {page === 'analytics' && <AnalyticsPage data={dashboard}/>} {page === 'recurring' && <InsightsPage title="Recurring payments" eyebrow="Patterns worth noticing" description="Likely repeating charges based on timing, merchant, and amount similarity." recurring={recurring}/>} {page === 'alerts' && <InsightsPage title="Potential duplicates" eyebrow="A second look" description="Highly similar charges close together in time, ready for your review." duplicates={duplicates}/>} {page === 'settings' && <SettingsPage onDelete={deleteAll}/>}</>) : <div className="loading-state error"><AlertTriangle size={28}/><strong>Ledger couldn’t open</strong><span>Start the FastAPI service at 127.0.0.1:8000, then try again.</span><button className="button secondary" onClick={() => void refresh()}>Try again</button></div>}</div>
-    </main>{importing && <ImportModal onClose={() => setImporting(false)} onImported={() => { setImporting(false); setNotice({ tone: 'success', message: 'Transactions imported into your local ledger.' }); void refresh() }}/>}</div>
+    </main>{importing && <CsvImportModal onClose={() => setImporting(false)} onImported={result => { setImporting(false); setNotice({ tone: 'success', message: result.already_processed ? `This file was already imported; Ledger added no duplicate rows.` : `${result.imported_count} ${result.imported_count === 1 ? 'transaction' : 'transactions'} imported into your local ledger.` }); void refresh() }}/>}</div>
 }

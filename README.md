@@ -6,8 +6,9 @@ The project is designed as both a useful personal tool and a readable full-stack
 
 ## Current features
 
-- Two-step CSV preview and commit with explicit column mapping
-- Common date formats, single amount columns, and separate debit/credit columns in the API
+- Two-step CSV preview and commit with explicit, synchronized column mapping
+- Signed amount or separate debit/credit mapping in both the interface and API
+- UTF-8 BOM and quoted CSV headers, including headers that contain commas
 - Exact integer-cent storage and `Decimal` parsing
 - Idempotent file import without collapsing repeated purchases within a statement
 - Automatic transparent categorization and normalized merchants
@@ -45,7 +46,9 @@ npm run dev
 
 Open [http://127.0.0.1:5173](http://127.0.0.1:5173). The API documentation is available locally at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
 
-On first launch, choose **Explore demo** to populate clearly fictional data or choose **Import CSV**. The included [`sample-data/demo-transactions.csv`](sample-data/demo-transactions.csv) uses positive amounts for spending and negative amounts for deposits, so select “positive amounts represent money spent.”
+On first launch, choose **Explore demo** to populate clearly fictional data or choose **Import CSV**. For a signed amount column, explicitly choose whether positive values mean money spent or money received. For statements with separate debit and credit columns, select both columns; Ledger stores debits as negative cents and credits as positive cents. The included [`sample-data/demo-transactions.csv`](sample-data/demo-transactions.csv) uses positive amounts for spending and negative amounts for deposits, so select “positive amounts represent money spent.”
+
+The import preview is tied to the selected file, mapping mode, mapped columns, and sign convention. Changing any input invalidates the preview. Rows with invalid dates or amounts remain visible with their row number and reason, and no records are written until every row is valid and the reviewed preview is committed.
 
 ## Test and verify
 
@@ -84,7 +87,6 @@ This initial version is **not configured for secure public multi-user hosting**.
 
 ## Known limitations
 
-- The interface maps one signed amount column today; separate debit/credit import is supported by the documented API and covered by tests, with UI mapping planned next.
 - Built-in categorization rules are deterministic but intentionally conservative; a merchant-rule editor is the next persistence feature.
 - Recurring and duplicate decisions are computed live and cannot yet be confirmed, edited, or dismissed.
 - CSV parsing currently expects UTF-8 files and comma delimiters.
@@ -96,7 +98,7 @@ This initial version is **not configured for secure public multi-user hosting**.
 2. Add review state for recurring and duplicate suggestions.
 3. Add safe CSV export with formula-injection protection.
 4. Split product screens into lazy-loaded bundles after the workflows stabilize.
-5. Add browser-level import and mobile accessibility tests.
+5. Expand browser-level accessibility coverage.
 
 All future hosted or multi-user work requires a dedicated authentication, authorization, encryption, migration, and threat-modeling phase.
 
