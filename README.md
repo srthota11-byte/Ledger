@@ -17,6 +17,7 @@ The project is designed as both a useful personal tool and a readable full-stack
 - Manual transaction creation, editing, notes, and categories
 - Income, expense, refund-aware cash flow, category, and monthly dashboard metrics
 - Explainable recurring-payment and potential-duplicate suggestions with persistent review decisions
+- Local UTF-8 transaction CSV export with spreadsheet-formula protection
 - Fictional demo dataset stored through the real database
 - Responsive light/dark fintech interface
 - Local data deletion
@@ -58,6 +59,10 @@ Transaction type is independent from category. An explicitly selected type wins.
 Recurring suggestions can be confirmed, dismissed, or saved with an expected-amount and cadence override. The review is keyed by normalized merchant, while newly detected observations continue to update the evidence and last-seen date. Effective values and user overrides are labeled, projected dates remain estimates, and dismissed patterns can be reviewed and reset to detected values.
 
 Potential duplicate alerts compare the two current records side by side. Dismissal is keyed by the canonical unordered transaction-ID pair, so reversing the records finds the same decision while another pair remains independent. A delete or material change to either record's description, date, amount, or account invalidates that pair's dismissal. Dismissal never changes the underlying transactions, and dismissed pairs can be viewed and restored.
+
+Settings → **Export all transactions** downloads every stored transaction, independent of the Transactions page's current filters and pagination. The UTF-8 CSV contains ISO date, description, signed decimal amount, category, kind, account, and notes. Amounts are formatted directly from integer cents with exactly two decimal places.
+
+For spreadsheet safety, Ledger prefixes a risky description, category, account, or notes cell with the visible text `Text: `. Detection looks past leading whitespace and invisible controls and recognizes formula starters such as `=`, `+`, `-`, `@`, and their full-width forms. Ordinary text is unchanged, and numeric amount cells remain numeric. Re-importing an exported CSV preserves that visible prefix; this export is intended for viewing and analysis rather than a byte-for-byte restore. A complete Ledger restore would also need custom categories, merchant rules, import history, and saved review decisions, which are not included.
 
 ## Test and verify
 
@@ -102,9 +107,8 @@ This initial version is **not configured for secure public multi-user hosting**.
 
 ## Next milestones
 
-1. Add safe CSV export with formula-injection protection.
-2. Split product screens into lazy-loaded bundles after the workflows stabilize.
-3. Expand browser-level accessibility coverage.
+1. Split product screens into lazy-loaded bundles after the workflows stabilize.
+2. Expand browser-level accessibility coverage.
 
 All future hosted or multi-user work requires a dedicated authentication, authorization, encryption, migration, and threat-modeling phase.
 

@@ -33,20 +33,24 @@ function isRowError(value: unknown): value is ImportRowError {
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API_URL}${path}`, init)
   if (!response.ok) {
-    const payload = await response.json().catch(() => null) as {
-      detail?: string | { message?: string; errors?: unknown[] }
-    } | null
-    const detail = payload?.detail
-    const message = typeof detail === 'string'
-      ? detail
-      : detail?.message ?? 'Something went wrong. Your data was not changed.'
-    const rowErrors = typeof detail === 'object' && Array.isArray(detail?.errors)
-      ? detail.errors.filter(isRowError)
-      : []
-    throw new ApiError(message, rowErrors)
+    throw await apiError(response)
   }
   if (response.status === 204) return undefined as T
   return response.json() as Promise<T>
+}
+
+async function apiError(response: Response) {
+  const payload = await response.json().catch(() => null) as {
+    detail?: string | { message?: string; errors?: unknown[] }
+  } | null
+  const detail = payload?.detail
+  const message = typeof detail === 'string'
+    ? detail
+    : detail?.message ?? 'Something went wrong. Your data was not changed.'
+  const rowErrors = typeof detail === 'object' && Array.isArray(detail?.errors)
+    ? detail.errors.filter(isRowError)
+    : []
+  return new ApiError(message, rowErrors)
 }
 
 export const api = {
@@ -87,6 +91,14 @@ export const api = {
   updateTransaction: (id: number, data: Record<string, unknown>) => request<Transaction>(`/transactions/${id}`, {
     method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data),
   }),
+  exportTransactions: async () => {
+    const response = await fetch(`${API_URL}/transactions/export`, undefined)
+    if (!response.ok) throw await apiError(response)
+    const disposition = response.headers.get('Content-Disposition') ?? ''
+    const filename = disposition.match(/filename="?([^";]+)"?/i)?.[1]
+      ?? 'ledger-transactions.csv'
+    return { blob: await response.blob(), filename }
+  },
   previewImport: (data: FormData) => request<ImportPreview>('/imports/preview', { method: 'POST', body: data }),
   commitImport: (data: FormData) => request<{
     imported_count: number

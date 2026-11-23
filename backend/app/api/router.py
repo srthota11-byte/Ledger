@@ -19,6 +19,7 @@ from sqlalchemy.orm import Session
 
 from app.categorization import categorize_with_rules, infer_kind, normalize_merchant
 from app.database import Database
+from app.export import build_transaction_csv
 from app.imports import CsvMapping, ImportValidationError, parse_csv
 from app.models import (
     CustomCategory,
@@ -384,6 +385,21 @@ def build_router(database: Database) -> APIRouter:
             page=page,
             page_size=page_size,
             pages=max(1, math.ceil(total / page_size)),
+        )
+
+    @router.get("/transactions/export")
+    def export_transactions(session: Session = Depends(session_dependency)):
+        transactions = session.scalars(
+            select(Transaction).order_by(Transaction.date.asc(), Transaction.id.asc())
+        ).all()
+        filename = f"ledger-transactions-{date.today().isoformat()}.csv"
+        return Response(
+            content=build_transaction_csv(list(transactions)),
+            media_type="text/csv; charset=utf-8",
+            headers={
+                "Content-Disposition": f'attachment; filename="{filename}"',
+                "Cache-Control": "no-store",
+            },
         )
 
     @router.post("/transactions", response_model=TransactionRead, status_code=201)

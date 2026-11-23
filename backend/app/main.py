@@ -22,6 +22,7 @@ def create_app(database: Database | None = None) -> FastAPI:
         allow_credentials=False,
         allow_methods=["*"],
         allow_headers=["*"],
+        expose_headers=["Content-Disposition"],
     )
     application.include_router(build_router(database))
     return application

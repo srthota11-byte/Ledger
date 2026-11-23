@@ -13,6 +13,7 @@ export function SettingsPage({
   onUpdateRule,
   onDeleteRule,
   onReviewOther,
+  onExport,
   onDeleteAll,
 }: {
   categories: string[]
@@ -22,6 +23,7 @@ export function SettingsPage({
   onUpdateRule: (id: number, input: RuleInput) => Promise<void>
   onDeleteRule: (id: number) => Promise<void>
   onReviewOther: () => void
+  onExport: () => Promise<{ blob: Blob; filename: string }>
   onDeleteAll: () => Promise<void>
 }) {
   const [categoryName, setCategoryName] = useState('')
@@ -30,6 +32,9 @@ export function SettingsPage({
   const [editing, setEditing] = useState<MerchantRule | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [exporting, setExporting] = useState(false)
+  const [exportError, setExportError] = useState('')
+  const [exportComplete, setExportComplete] = useState(false)
 
   const effectiveRuleCategory = categories.includes(ruleCategory)
     ? ruleCategory
@@ -73,6 +78,29 @@ export function SettingsPage({
     } finally { setBusy(false) }
   }
 
+  const exportTransactions = async () => {
+    if (exporting) return
+    setExporting(true); setExportError(''); setExportComplete(false)
+    try {
+      const { blob, filename } = await onExport()
+      const url = URL.createObjectURL(blob)
+      try {
+        const link = document.createElement('a')
+        link.href = url
+        link.download = filename
+        link.style.display = 'none'
+        document.body.appendChild(link)
+        link.click()
+        link.remove()
+      } finally {
+        URL.revokeObjectURL(url)
+      }
+      setExportComplete(true)
+    } catch (cause) {
+      setExportError(cause instanceof Error ? cause.message : 'Could not export transactions.')
+    } finally { setExporting(false) }
+  }
+
   return <div className="page-stack">
     <header className="page-heading"><div><p className="eyebrow">Local by design</p><h1>Settings</h1><p>Shape future categorization while keeping every stored transaction intact.</p></div></header>
     <section className="settings-management">
@@ -101,7 +129,7 @@ export function SettingsPage({
     {error && <p className="form-error" role="alert">{error}</p>}
     <section className="settings-grid">
       <article className="panel setting-card"><div className="setting-icon"><ShieldCheck size={22}/></div><h3>Privacy boundary</h3><p>Ledger sends no transaction data to outside services. The API listens on your computer only.</p><span className="status-pill"><i/> Local storage active</span></article>
-      <article className="panel setting-card"><div className="setting-icon"><Download size={22}/></div><h3>Data ownership</h3><p>Your SQLite database lives in the backend data folder. Back it up like any other personal file.</p><button className="button secondary" disabled>Export coming next</button></article>
+      <article className="panel setting-card"><div className="setting-icon"><Download size={22}/></div><h3>Data ownership</h3><p>Download every transaction as a spreadsheet-safe CSV for viewing and analysis.</p><button className="button secondary" disabled={exporting} onClick={() => void exportTransactions()}><Download size={16}/>{exporting ? 'Exporting…' : exportError ? 'Try export again' : 'Export all transactions'}</button>{exportError && <span className="export-message error" role="alert">{exportError}</span>}{exportComplete && <span className="export-message" role="status">Download started.</span>}</article>
       <article className="panel setting-card danger"><div className="setting-icon"><Trash2 size={22}/></div><h3>Delete all local data</h3><p>Remove transactions, import history, custom categories, and merchant rules. Built-in categories remain available.</p><button className="button danger-button" onClick={() => void onDeleteAll()}><Trash2 size={16}/> Delete all data</button></article>
     </section>
     <div className="hosting-warning"><AlertTriangle size={18}/><p><strong>Not configured for public hosting.</strong> This MVP has no user authentication or at-rest encryption. Keep the service bound to localhost.</p></div>

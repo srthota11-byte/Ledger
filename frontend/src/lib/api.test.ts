@@ -34,3 +34,32 @@ describe('import API errors', () => {
     })
   })
 })
+
+describe('transaction export API', () => {
+  it('returns the CSV blob and Ledger attachment filename', async () => {
+    const csv = 'date,description,amount,category,kind,account,notes\r\n'
+    const fetchMock = vi.fn().mockResolvedValue(new Response(csv, {
+      status: 200,
+      headers: {
+        'Content-Type': 'text/csv; charset=utf-8',
+        'Content-Disposition': 'attachment; filename="ledger-transactions-2026-11-23.csv"',
+      },
+    }))
+    vi.stubGlobal('fetch', fetchMock)
+
+    const result = await api.exportTransactions()
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      'http://127.0.0.1:8000/api/transactions/export',
+      undefined,
+    )
+    expect(result.filename).toBe('ledger-transactions-2026-11-23.csv')
+    const content = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader()
+      reader.onerror = () => reject(reader.error)
+      reader.onload = () => resolve(String(reader.result))
+      reader.readAsText(result.blob)
+    })
+    expect(content).toBe(csv)
+  })
+})

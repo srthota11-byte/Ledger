@@ -15,6 +15,7 @@ React UI <── JSON API <── services <── SQLite
 ## Backend components
 
 - `app/imports.py` reads mapped CSV columns. It returns valid candidates and row-level errors without writing data.
+- `app/export.py` serializes transaction rows with Python's CSV writer, exact integer-cent amount formatting, and spreadsheet-formula neutralization.
 - `app/money.py` converts text through Python `Decimal` to integer cents. Binary floating point never participates in stored financial values.
 - `app/categorization.py` contains ordered, visible keyword rules and merchant normalization.
 - `app/models.py` defines SQLAlchemy persistence. The model is compatible with a later PostgreSQL migration because API code uses SQLAlchemy sessions rather than SQLite-specific queries.
@@ -35,6 +36,16 @@ React UI <── JSON API <── services <── SQLite
 6. The idempotency key and source-file SHA-256 prevent a retry or identical file from being processed twice. The response identifies an already-processed file so the interface can distinguish it from a new import. This is import-level deduplication; it does not delete two identical purchases inside one statement.
 
 For `n` CSV rows, parsing and categorization are `O(n)` time and `O(n)` preview memory. Header discovery is `O(h)` for the bounded first record. Import lookup is indexed. Pagination prevents the transaction interface from loading the full table.
+
+## Transaction export
+
+`GET /api/transactions/export` is a read-only local endpoint. It selects the complete transaction table in ascending date order with transaction ID as the deterministic tie-breaker; UI filters and listing pagination do not participate. The response is a UTF-8 `text/csv` attachment named `ledger-transactions-YYYY-MM-DD.csv` with `Cache-Control: no-store`. An empty database produces the same header and no data rows.
+
+The columns are `date`, `description`, `amount`, `category`, `kind`, `account`, and `notes`. Dates use ISO format. Signed amounts are formatted from integer cents using integer quotient and remainder operations, never binary floating point, and always contain exactly two decimal places. Null account and notes values serialize as empty cells. Python's `csv.DictWriter` handles commas, quotes, Unicode, and multiline values.
+
+Description, category, account, and notes are treated as untrusted spreadsheet text. Before serialization, the exporter scans past leading Unicode whitespace and control/format characters. If the first visible character is `=`, `+`, `-`, `@`, or a full-width equivalent, it prepends the visible `Text: ` marker to the original cell. Stored values are never changed. Generated date, kind, and numeric amount cells are not prefixed.
+
+This file is a transaction export for viewing and analysis, not a complete backup. The safety prefix becomes part of the text if the CSV is imported elsewhere or re-imported into Ledger. Full restore would additionally require custom categories, merchant rules, import metadata, and recurring/duplicate review decisions; backup and restore remain outside this milestone.
 
 ## Categories and merchant rules
 
