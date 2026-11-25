@@ -6,6 +6,7 @@ import type { TransactionPage } from '../types'
 export type TransactionQuery = {
   search: string
   category: string
+  needs_review: string
   start_date: string
   end_date: string
   sort: string
@@ -13,13 +14,14 @@ export type TransactionQuery = {
 }
 
 export const defaultQuery: TransactionQuery = {
-  search: '', category: '', start_date: '', end_date: '', sort: 'date_desc', page: 1,
+  search: '', category: '', needs_review: '', start_date: '', end_date: '', sort: 'date_desc', page: 1,
 }
 
-export function useTransactions(initialPage: TransactionPage, initialCategory: string) {
-  const initialQuery = { ...defaultQuery, category: initialCategory }
+export function useTransactions(initialPage: TransactionPage, initialCategory: string, initialFilters: Partial<TransactionQuery> = {}) {
+  const { needs_review = '', start_date = '', end_date = '' } = initialFilters
+  const initialQuery = { ...defaultQuery, category: initialCategory, needs_review, start_date, end_date }
   const [result, setResult] = useState({
-    data: initialCategory ? { ...initialPage, items: [], total: 0, page: 1, pages: 1 } : initialPage,
+    data: initialCategory || needs_review || start_date || end_date ? { ...initialPage, items: [], total: 0, page: 1, pages: 1 } : initialPage,
     query: initialQuery,
   })
   const [pending, setPending] = useState(true)
@@ -54,9 +56,9 @@ export function useTransactions(initialPage: TransactionPage, initialCategory: s
 
   useEffect(() => {
     const generation = version
-    const task = window.setTimeout(() => void load({ ...defaultQuery, category: initialCategory }), 0)
+    const task = window.setTimeout(() => void load({ ...defaultQuery, category: initialCategory, needs_review, start_date, end_date }), 0)
     return () => { window.clearTimeout(task); generation.current++ }
-  }, [initialCategory, load])
+  }, [initialCategory, needs_review, start_date, end_date, load])
 
   return { ...result, pending, error, load, retry: () => load(requested.current) }
 }

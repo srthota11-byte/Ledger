@@ -60,7 +60,11 @@ Built-in category names remain constants. User-created names live in the additiv
 
 CSV commits load the complete rule map once and apply it in memory to every validated row. Rule edits and deletes are prospective: they never rewrite existing transactions. Custom category management is creation-only until rename/delete behavior for dependent transactions and rules has a separate design.
 
-Category assignment does not determine transaction `kind`. An explicit kind wins; otherwise the original description-and-amount inference determines income versus expense. Dashboard calculations continue to use `kind`, not category, so recategorization cannot change income, expenses, refund treatment, transfers, or net cash flow.
+Category assignment does not determine transaction `kind`. An explicit kind wins. Automatic inference preserves negative expenses and uses whole-word PAYROLL/SALARY cues for positive income only when no conflicting refund, return, reversal, reimbursement, transfer, savings, peer-payment, negation, correction, or adjustment cue is present. Other positive credits persist as `needs_review`. `Salary deposit` is clear payroll; `Deposit` or `Fictional Pay` alone is unresolved. `PAYROLL REFUND` and `Salary transfer` are unresolved despite payroll cues. CSV signed-amount and separate debit/credit commits and automatic manual creation all call the same backend `infer_kind`. Merchant rules affect category only.
+
+The transaction table gains a non-null `kind_confirmed` boolean with default false. Startup runs `create_all`, inspects the existing table, and adds that column with `ALTER TABLE ... ADD COLUMN ... DEFAULT 0` when missing. Existing rows are not rewritten or reconstructed. Explicit creation/update type choices set the flag; omitted type on an unrelated PATCH preserves it. `Transaction.needs_review` is one shared Python/SQL predicate: positive `needs_review`, or positive `expense` without a confirmed type. Thus legacy positive expense guesses remain stored as expense but are discoverable without falsely treating a new explicit Expense choice as an old guess. The upgrade is additive and repeatable, including on a prior-version file-backed database.
+
+`GET /api/transactions?needs_review=true` combines this predicate with the existing search, category, inclusive dates, sorting, and pagination. Responses include `needs_review` independently of stored kind. The editor initializes unresolved records with a keep-unresolved option and omits kind from unrelated saves. Selecting Income, Refund, or Transfer persists that classification. `GET /api/dashboard` adds `unresolved_credit_count` and `unresolved_credit_cents` for its applied range; unresolved legacy expenses are excluded from category/monthly spending as well as the classified headline totals. Recent activity still shows them with a review label. The dashboard review action initializes the transaction query with Needs review plus the successful dashboard date bounds, not unsaved date drafts. Classification refreshes the existing applied transaction query and dashboard range with the existing stale-response guards. Export remains unfiltered and emits exact amounts and stored kinds, including `needs_review` and unmodified legacy `expense` values.
 
 ### SQLite upgrade path
 
@@ -85,7 +89,8 @@ All review mutations revalidate that the current detector still emits the candid
 ## Financial semantics
 
 - Stored `amount_cents` is signed: positive is money in, negative is money out.
-- `kind` distinguishes income, expense, refund, and transfer.
+- `kind` distinguishes income, expense, refund, transfer, and needs_review.
+- Unresolved positive credits are totaled separately and excluded from classified income, expense, category/monthly spending, and net cash flow until the user classifies them.
 - Dashboard income includes only positive `income` records.
 - Dashboard expenses are negative `expense` records reduced by positive `refund` records.
 - Transfers are excluded from income, expense, and net cash flow.

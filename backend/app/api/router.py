@@ -343,6 +343,7 @@ def build_router(database: Database) -> APIRouter:
     def list_transactions(
         search: str | None = None,
         category: str | None = None,
+        needs_review: bool = False,
         start_date: date | None = None,
         end_date: date | None = None,
         sort: str = Query("date_desc", pattern="^(date_desc|date_asc|amount_desc|amount_asc)$"),
@@ -361,6 +362,8 @@ def build_router(database: Database) -> APIRouter:
             )
         if category:
             conditions.append(Transaction.category == category)
+        if needs_review:
+            conditions.append(Transaction.needs_review)
         if start_date:
             conditions.append(Transaction.date >= start_date)
         if end_date:
@@ -422,6 +425,7 @@ def build_router(database: Database) -> APIRouter:
             **payload.model_dump(exclude={"category", "kind"}),
             category=category,
             kind=kind,
+            kind_confirmed=payload.kind is not None and payload.kind != "needs_review",
             merchant_normalized=normalized_merchant,
         )
         session.add(transaction)
@@ -439,6 +443,19 @@ def build_router(database: Database) -> APIRouter:
         if not transaction:
             raise HTTPException(status_code=404, detail="Transaction not found")
         changes = payload.model_dump(exclude_unset=True)
+        if (
+            changes.get("kind", transaction.kind) == "needs_review"
+            and changes.get("amount_cents", transaction.amount_cents) <= 0
+        ):
+            raise HTTPException(
+                status_code=422,
+                detail=(
+                    "Needs review applies only to positive credits. Choose a type for this amount."
+                ),
+            )
+        # Omitting kind on an unrelated edit preserves both legacy and new unresolved credits.
+        if payload.kind is not None:
+            transaction.kind_confirmed = payload.kind != "needs_review"
         duplicate_fields = {"description", "date", "amount_cents", "account"}
         if any(
             key in duplicate_fields and getattr(transaction, key) != value
@@ -562,7 +579,7 @@ def build_router(database: Database) -> APIRouter:
         category_totals = {}
         monthly = {}
         for item in transactions:
-            if item.kind in {"expense", "refund"}:
+            if item.kind in {"expense", "refund"} and not item.needs_review:
                 signed_spend = -item.amount_cents
                 category_totals[item.category] = (
                     category_totals.get(item.category, 0) + signed_spend
@@ -574,6 +591,10 @@ def build_router(database: Database) -> APIRouter:
         ]
         return {
             "income_cents": income,
+            "unresolved_credit_count": sum(item.needs_review for item in transactions),
+            "unresolved_credit_cents": sum(
+                item.amount_cents for item in transactions if item.needs_review
+            ),
             "expense_cents": expense_total,
             "net_cash_flow_cents": income - expense_total,
             "spending_by_category": [
@@ -587,10 +608,14 @@ def build_router(database: Database) -> APIRouter:
                 {"month": key, "amount_cents": max(0, value)}
                 for key, value in sorted(monthly.items())
             ],
-            "recent_transactions": list(reversed(transactions[-6:])),
-            "largest_expenses": sorted(
-                expenses_only, key=lambda item: (item.amount_cents, item.id)
-            )[:5],
+            "recent_transactions": [
+                TransactionRead.model_validate(item) for item in reversed(transactions[-6:])
+            ],
+            "largest_expenses": [
+                TransactionRead.model_validate(item) for item in sorted(
+                    expenses_only, key=lambda item: (item.amount_cents, item.id)
+                )[:5]
+            ],
         }
 
     @router.get("/insights/recurring")

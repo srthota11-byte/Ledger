@@ -116,6 +116,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .dashboard-filters { grid-template-columns: minmax(140px, 1fr) minmax(140px, 1fr) auto auto; align-items: end; }
 .dashboard-filters label { display: grid; gap: 6px; color: var(--muted); font-size: 11px; }
 .displayed-range { color: var(--ink); font-size: 12px; overflow-wrap: anywhere; }
+.transaction-main .review-label { color: var(--ink); font-weight: 750; white-space: normal; }
+.credit-review-notice { justify-content: space-between; flex-wrap: wrap; margin-bottom: 24px; }
+.credit-review-notice > div { flex: 1 1 240px; }
+.credit-review-notice p { line-height: 1.6; margin-bottom: 0; }
 @media (max-width: 760px) { .dashboard-filters { grid-template-columns: minmax(0, 1fr); } .recent-panel .panel-heading { flex-wrap: wrap; gap: 12px; } }
 .transaction-filters label:not(.search-field) { display: grid; gap: 6px; color: var(--muted); font-size: 11px; }
 .transaction-filters .filter-help { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 11px; }

@@ -31,6 +31,58 @@ afterEach(() => {
 })
 
 describe('Ledger shell', () => {
+  it.each(['needs_review', 'expense'] as const)('reviews %s credits in the displayed range, preserves unrelated edits, and refreshes classified totals', async kind => {
+    mockAppData()
+    const credit = { id: 1, date: '2026-11-25', description: 'Fictional Pay', merchant_normalized: 'FICTIONAL PAY', amount_cents: 120000, category: 'Other', kind, needs_review: true, account: null, notes: null, created_at: '2026-11-25T00:00:00' }
+    let classified = false
+    vi.mocked(api.dashboard).mockImplementation(async () => ({
+      ...emptyDashboard, income_cents: classified ? 120000 : 0,
+      unresolved_credit_count: classified ? 0 : 1, unresolved_credit_cents: classified ? 0 : 120000,
+      recent_transactions: [credit],
+    }))
+    vi.mocked(api.transactions).mockImplementation(async query => ({
+      items: query?.includes('needs_review=true') && classified ? [] : [credit],
+      total: query?.includes('needs_review=true') && classified ? 0 : 1,
+      page: 1, page_size: 25, pages: 1,
+    }))
+    vi.spyOn(api, 'updateTransaction').mockImplementation(async (_id, payload) => {
+      if (payload.kind === 'income') classified = true
+      return credit
+    })
+    render(<App />)
+    expect(await screen.findByRole('region', { name: 'Credits needing review' })).toHaveTextContent('$1,200.00')
+    fireEvent.change(screen.getByLabelText('Start date'), { target: { value: '2026-11-01' } })
+    fireEvent.change(screen.getByLabelText('End date'), { target: { value: '2026-11-30' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Apply range' }))
+    await waitFor(() => expect(screen.getByLabelText('Displayed dashboard range')).toHaveTextContent('2026-11-30'))
+    fireEvent.change(screen.getByLabelText('Start date'), { target: { value: '2027-01-01' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Review credits' }))
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Edit Fictional Pay' })).toBeEnabled())
+    expect(screen.getByLabelText('Credit review')).toHaveValue('true')
+    expect(screen.getByLabelText('Applied transaction filters')).toHaveTextContent('2026-11-01 through 2026-11-30')
+    const query = new URLSearchParams(vi.mocked(api.transactions).mock.lastCall?.[0])
+    expect(query.get('needs_review')).toBe('true')
+    expect(query.get('start_date')).toBe('2026-11-01')
+    expect(query.get('end_date')).toBe('2026-11-30')
+    expect(query.get('page')).toBe('1')
+    expect(screen.getByText('Needs review')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Edit Fictional Pay' }))
+    fireEvent.change(screen.getByLabelText('Notes'), { target: { value: 'Verify source' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Save transaction' }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+    expect(vi.mocked(api.updateTransaction).mock.lastCall?.[1]).not.toHaveProperty('kind')
+    expect(vi.mocked(api.updateTransaction).mock.lastCall?.[1].amount_cents).toBe(120000)
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Edit Fictional Pay' })).toBeEnabled())
+    fireEvent.click(screen.getByRole('button', { name: 'Edit Fictional Pay' }))
+    fireEvent.change(screen.getByLabelText('Type'), { target: { value: 'income' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Save transaction' }))
+    expect(await screen.findByText('No matching transactions')).toBeInTheDocument()
+    expect(screen.getByLabelText('Credit review')).toHaveValue('true')
+    await waitFor(() => expect(api.dashboard).toHaveBeenLastCalledWith('start_date=2026-11-01&end_date=2026-11-30'))
+    fireEvent.click(screen.getByRole('button', { name: 'Overview' }))
+    expect(screen.queryByRole('region', { name: 'Credits needing review' })).not.toBeInTheDocument()
+    expect(screen.getByText('Income').closest('article')).toHaveTextContent('$1,200.00')
+  })
   it('names the import action and moves keyboard focus into and out of navigation', () => {
     render(<App />)
     expect(screen.getByRole('button', { name: 'Import CSV' })).toHaveAttribute('aria-label', 'Import CSV')

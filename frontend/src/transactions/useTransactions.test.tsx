@@ -13,11 +13,11 @@ describe('transaction query results', () => {
     const fetch = vi.spyOn(api, 'transactions').mockResolvedValue(initial)
     const { result } = renderHook(() => useTransactions(initial, ''))
     await waitFor(() => expect(result.current.pending).toBe(false))
-    const query = { ...defaultQuery, search: 'Cafe', category: 'Other', start_date: '2026-01-01', end_date: '2026-12-31', sort: 'amount_asc', page: 2 }
+    const query = { ...defaultQuery, search: 'Cafe', category: 'Other', needs_review: 'true', start_date: '2026-01-01', end_date: '2026-12-31', sort: 'amount_asc', page: 2 }
     fetch.mockResolvedValue({ ...initial, page: 2 })
     await act(() => result.current.load(query))
     expect(result.current.query).toEqual(query)
-    expect(new URLSearchParams(fetch.mock.lastCall?.[0])).toEqual(new URLSearchParams({ search: 'Cafe', category: 'Other', start_date: '2026-01-01', end_date: '2026-12-31', sort: 'amount_asc', page: '2' }))
+    expect(new URLSearchParams(fetch.mock.lastCall?.[0])).toEqual(new URLSearchParams({ search: 'Cafe', category: 'Other', needs_review: 'true', start_date: '2026-01-01', end_date: '2026-12-31', sort: 'amount_asc', page: '2' }))
     fetch.mockResolvedValueOnce({ ...initial, total: 25, page: 2, pages: 1 })
       .mockResolvedValueOnce({ ...initial, total: 25, page: 1, pages: 1 })
     await act(() => result.current.retry())

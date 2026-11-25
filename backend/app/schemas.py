@@ -4,7 +4,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-TransactionKind = Literal["expense", "income", "transfer", "refund"]
+TransactionKind = Literal["expense", "income", "transfer", "refund", "needs_review"]
 
 
 class TransactionCreate(BaseModel):
@@ -15,6 +15,12 @@ class TransactionCreate(BaseModel):
     kind: TransactionKind | None = None
     account: str | None = Field(default=None, max_length=120)
     notes: str | None = Field(default=None, max_length=2000)
+
+    @model_validator(mode="after")
+    def review_requires_positive_credit(self):
+        if self.kind == "needs_review" and self.amount_cents <= 0:
+            raise ValueError("Needs review applies only to positive credits; choose a type")
+        return self
 
     @field_validator("amount_cents")
     @classmethod
@@ -51,6 +57,7 @@ class TransactionRead(BaseModel):
     amount_cents: int
     category: str
     kind: str
+    needs_review: bool
     account: str | None
     notes: str | None
     created_at: datetime

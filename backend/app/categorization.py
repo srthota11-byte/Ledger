@@ -26,7 +26,17 @@ def categorize(description: str, amount_cents: int) -> str:
 
 
 def infer_kind(description: str, amount_cents: int) -> str:
-    return "income" if categorize(description, amount_cents) == "Income" else "expense"
+    if amount_cents <= 0:
+        return "expense"
+    words = set(re.findall(r"[A-Z]+", description.upper()))
+    payroll = bool(words & {"PAYROLL", "SALARY"})
+    conflicting = bool(words & {
+        "REFUND", "REFUNDS", "REFUNDED", "RETURN", "RETURNS", "RETURNED",
+        "REVERSAL", "REVERSALS", "REVERSED", "REIMBURSEMENT", "REIMBURSED",
+        "TRANSFER", "TRANSFERS", "TRANSFERRED", "XFER", "SAVINGS", "CASHBACK",
+        "ZELLE", "VENMO", "PAYPAL", "NOT", "NON", "CORRECTION", "ADJUSTMENT",
+    })
+    return "income" if payroll and not conflicting else "needs_review"
 
 
 def categorize_with_rules(

@@ -5,7 +5,8 @@ export type Transaction = {
   merchant_normalized: string
   amount_cents: number
   category: string
-  kind: 'expense' | 'income' | 'transfer' | 'refund'
+  kind: 'expense' | 'income' | 'transfer' | 'refund' | 'needs_review'
+  needs_review?: boolean
   account: string | null
   notes: string | null
   created_at: string
@@ -15,6 +16,8 @@ export type Dashboard = {
   income_cents: number
   expense_cents: number
   net_cash_flow_cents: number
+  unresolved_credit_count?: number
+  unresolved_credit_cents?: number
   spending_by_category: { category: string; amount_cents: number }[]
   monthly_spending: { month: string; amount_cents: number }[]
   recent_transactions: Transaction[]

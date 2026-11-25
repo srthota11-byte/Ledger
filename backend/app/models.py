@@ -1,6 +1,20 @@
 from datetime import date, datetime
 
-from sqlalchemy import Date, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint, func
+from sqlalchemy import (
+    Boolean,
+    Date,
+    DateTime,
+    ForeignKey,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+    and_,
+    false,
+    func,
+    or_,
+)
+from sqlalchemy.ext.hybrid import hybrid_property
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -28,6 +42,7 @@ class Transaction(Base):
     amount_cents: Mapped[int] = mapped_column(Integer)
     category: Mapped[str] = mapped_column(String(80), index=True, default="Other")
     kind: Mapped[str] = mapped_column(String(20), index=True, default="expense")
+    kind_confirmed: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
     account: Mapped[str | None] = mapped_column(String(120), nullable=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     import_batch_id: Mapped[int | None] = mapped_column(
@@ -39,6 +54,19 @@ class Transaction(Base):
         DateTime, server_default=func.now(), onupdate=func.now()
     )
     import_batch: Mapped[ImportBatch | None] = relationship(back_populates="transactions")
+
+    @hybrid_property
+    def needs_review(self) -> bool:
+        return self.amount_cents > 0 and (
+            self.kind == "needs_review" or (self.kind == "expense" and not self.kind_confirmed)
+        )
+
+    @needs_review.inplace.expression
+    @classmethod
+    def _needs_review_expression(cls):
+        return and_(cls.amount_cents > 0, or_(
+            cls.kind == "needs_review", and_(cls.kind == "expense", cls.kind_confirmed.is_(False))
+        ))
 
 
 class MerchantRule(Base):
