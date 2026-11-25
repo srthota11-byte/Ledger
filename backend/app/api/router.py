@@ -541,7 +541,7 @@ def build_router(database: Database) -> APIRouter:
         if end_date:
             conditions.append(Transaction.date <= end_date)
         transactions = session.scalars(
-            select(Transaction).where(*conditions).order_by(Transaction.date)
+            select(Transaction).where(*conditions).order_by(Transaction.date, Transaction.id)
         ).all()
         income = sum(
             item.amount_cents
@@ -588,7 +588,9 @@ def build_router(database: Database) -> APIRouter:
                 for key, value in sorted(monthly.items())
             ],
             "recent_transactions": list(reversed(transactions[-6:])),
-            "largest_expenses": sorted(expenses_only, key=lambda item: item.amount_cents)[:5],
+            "largest_expenses": sorted(
+                expenses_only, key=lambda item: (item.amount_cents, item.id)
+            )[:5],
         }
 
     @router.get("/insights/recurring")

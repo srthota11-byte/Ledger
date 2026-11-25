@@ -54,7 +54,7 @@ async function apiError(response: Response) {
 }
 
 export const api = {
-  dashboard: () => request<Dashboard>('/dashboard'),
+  dashboard: (query = '') => request<Dashboard>(`/dashboard${query ? `?${query}` : ''}`),
   transactions: (query = '') => request<TransactionPage>(`/transactions${query ? `?${query}` : ''}`),
   categories: () => request<string[]>('/categories'),
   createCategory: (name: string) => request<{ name: string }>('/categories', {

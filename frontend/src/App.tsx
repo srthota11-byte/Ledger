@@ -8,6 +8,8 @@ import {
 import { Area, AreaChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 
 import { ImportModal as CsvImportModal } from './import/ImportModal'
+import { DashboardControls } from './dashboard/DashboardControls'
+import { useDashboard } from './dashboard/useDashboard'
 import { InsightsPage } from './insights/InsightsPage'
 import { api } from './lib/api'
 import { formatCents } from './lib/money'
@@ -88,7 +90,7 @@ function TransactionRow({ transaction, onEdit }: { transaction: Transaction; onE
 function Overview({ data, onNavigate }: { data: Dashboard; onNavigate: (page: PageName) => void }) {
   const chartData = data.monthly_spending.map(item => ({ ...item, label: monthLabel(item.month), amount: item.amount_cents / 100 }))
   return <div className="page-stack">
-    <header className="page-heading"><div><p className="eyebrow">Financial snapshot</p><h1>Good evening.</h1><p>Here’s the shape of your money right now.</p></div><div className="period-pill">All time</div></header>
+    <header className="page-heading"><div><p className="eyebrow">Financial snapshot</p><h1>Good evening.</h1><p>Here’s the shape of your money right now.</p></div></header>
     <section className="metric-grid">
       <MetricCard label="Income" cents={data.income_cents} type="income" note="Money coming in" />
       <MetricCard label="Expenses" cents={data.expense_cents} type="expense" note="After recorded refunds" />
@@ -105,6 +107,7 @@ function Overview({ data, onNavigate }: { data: Dashboard; onNavigate: (page: Pa
       </article>
     </section>
     <section className="panel recent-panel"><div className="panel-heading"><div><p className="eyebrow">Latest activity</p><h3>Recent transactions</h3></div><button className="text-button" onClick={() => onNavigate('transactions')}>View all <ArrowRight size={15}/></button></div><div>{data.recent_transactions.map(item => <TransactionRow key={item.id} transaction={item} />)}</div></section>
+    <section className="panel recent-panel" aria-label="Largest expenses"><div className="panel-heading"><div><p className="eyebrow">Largest outflows</p><h3>Largest expenses</h3></div><span className="panel-kicker">Up to five expenses in the displayed range</span></div>{data.largest_expenses.length ? data.largest_expenses.map(item => <TransactionRow key={item.id} transaction={item}/>) : <p className="mini-empty">No eligible expenses in this range.</p>}</section>
   </div>
 }
 
@@ -172,7 +175,8 @@ function AnalyticsPage({ data }: { data: Dashboard }) {
 
 export default function App() {
   const [page, setPage] = useState<PageName>('overview')
-  const [dashboard, setDashboard] = useState<Dashboard | null>(null)
+  const dashboardState = useDashboard()
+  const { data: dashboard, refreshApplied: refreshDashboard } = dashboardState
   const [transactions, setTransactions] = useState<TransactionPage | null>(null)
   const [categories, setCategories] = useState<string[]>([])
   const [merchantRules, setMerchantRules] = useState<MerchantRule[]>([])
@@ -187,21 +191,20 @@ export default function App() {
 
   const refreshTransactionSummary = useCallback(async () => {
     try {
-      const [dashboardData, transactionData, recurringData, duplicateData] = await Promise.all([api.dashboard(), api.transactions(), api.recurring(), api.duplicates()])
-      setDashboard(dashboardData); setTransactions(transactionData); setRecurring(recurringData); setDuplicates(duplicateData)
+      const [, transactionData, recurringData, duplicateData] = await Promise.all([refreshDashboard(), api.transactions(), api.recurring(), api.duplicates()])
+      setTransactions(transactionData); setRecurring(recurringData); setDuplicates(duplicateData)
     } catch (cause) { setNotice({ tone: 'error', message: cause instanceof Error ? cause.message : 'Could not refresh Overview and insights. Reload to try again.' }) }
-  }, [])
+  }, [refreshDashboard])
   const refreshInsights = useCallback(async () => {
     const [recurringData, duplicateData] = await Promise.all([api.recurring(), api.duplicates()])
     setRecurring(recurringData); setDuplicates(duplicateData)
   }, [])
   const refresh = useCallback(async () => {
-    setLoading(true)
     try {
-      const [dashboardData, transactionData, categoryData, ruleData, recurringData, duplicateData] = await Promise.all([api.dashboard(), api.transactions(), api.categories(), api.merchantRules(), api.recurring(), api.duplicates()])
-      setDashboard(dashboardData); setTransactions(transactionData); setCategories(categoryData); setMerchantRules(ruleData); setRecurring(recurringData); setDuplicates(duplicateData)
+      const [, transactionData, categoryData, ruleData, recurringData, duplicateData] = await Promise.all([refreshDashboard(), api.transactions(), api.categories(), api.merchantRules(), api.recurring(), api.duplicates()])
+      setTransactions(transactionData); setCategories(categoryData); setMerchantRules(ruleData); setRecurring(recurringData); setDuplicates(duplicateData)
     } catch (cause) { setNotice({ tone: 'error', message: cause instanceof Error ? `${cause.message} Is the local API running?` : 'Could not reach the local API.' }) } finally { setLoading(false) }
-  }, [])
+  }, [refreshDashboard])
   useEffect(() => {
     const task = window.setTimeout(() => void refresh(), 0)
     return () => window.clearTimeout(task)
@@ -224,6 +227,6 @@ export default function App() {
     <aside className={`sidebar ${mobileOpen ? 'open' : ''}`}><div className="brand"><div className="brand-mark"><span>L</span></div><div><strong>Ledger</strong><small>Private finance</small></div><button className="icon-button close-mobile" onClick={() => setMobileOpen(false)} aria-label="Close menu"><X size={18}/></button></div><nav aria-label="Primary navigation">{NAV_ITEMS.map(item => <button key={item.id} className={page === item.id ? 'active' : ''} onClick={() => navigate(item.id)}><item.icon size={18}/><span>{item.label}</span>{item.id === 'alerts' && duplicates.length > 0 && <b>{duplicates.length}</b>}</button>)}</nav><div className="sidebar-foot"><div className="local-badge"><span className="pulse"/><div><strong>Local mode</strong><small>Data stays here</small></div></div><p>Ledger MVP · v0.1</p></div></aside>{mobileOpen && <button className="mobile-scrim" onClick={() => setMobileOpen(false)} aria-label="Close navigation"/>}
     <main className="main"><header className="topbar"><div className="topbar-left"><button className="icon-button menu-button" onClick={() => setMobileOpen(true)} aria-label="Open menu"><Menu size={20}/></button><div><span>Workspace</span><strong>{activeLabel}</strong></div></div><div className="topbar-actions"><button className="icon-button theme-toggle" onClick={() => setDark(!dark)} aria-label={dark ? 'Use light theme' : 'Use dark theme'}>{dark ? <Sun size={18}/> : <Moon size={18}/>}</button><button className="button primary import-button" onClick={() => setImporting(true)}><Upload size={16}/><span>Import CSV</span></button><div className="avatar">ST</div></div></header>
       {notice && <div className={`notice ${notice.tone}`}><span>{notice.tone === 'success' ? <CheckCircle2 size={17}/> : <AlertTriangle size={17}/>} {notice.message}</span><button onClick={() => setNotice(null)} aria-label="Dismiss"><X size={15}/></button></div>}
-      <div className="page-content">{loading ? <div className="loading-state"><CircleDollarSign size={28}/><strong>Opening your ledger…</strong><span>Reading local records</span></div> : dashboard && transactions ? (transactions.total === 0 && page === 'overview' ? <EmptyLedger onDemo={() => void loadDemo()} onImport={() => setImporting(true)}/> : <>{page === 'overview' && <Overview data={dashboard} onNavigate={navigate}/>} {page === 'transactions' && <TransactionsPage key={transactionCategory} page={transactions} categories={categories} initialCategory={transactionCategory} onRefresh={refreshTransactionSummary}/>} {page === 'analytics' && <AnalyticsPage data={dashboard}/>} {page === 'recurring' && <InsightsPage title="Recurring payments" eyebrow="Patterns worth noticing" description="Likely repeating charges based on timing, merchant, and amount similarity." recurring={recurring} onChanged={refreshInsights}/>} {page === 'alerts' && <InsightsPage title="Potential duplicates" eyebrow="A second look" description="Highly similar charges close together in time, ready for your review." duplicates={duplicates} onChanged={refreshInsights}/>} {page === 'settings' && <SettingsPage categories={categories} rules={merchantRules} onCreateCategory={createCategory} onCreateRule={createMerchantRule} onUpdateRule={updateMerchantRule} onDeleteRule={deleteMerchantRule} onReviewOther={reviewOther} onExport={api.exportTransactions} onDeleteAll={deleteAll}/>}</>) : <div className="loading-state error"><AlertTriangle size={28}/><strong>Ledger couldn’t open</strong><span>Start the FastAPI service at 127.0.0.1:8000, then try again.</span><button className="button secondary" onClick={() => void refresh()}>Try again</button></div>}</div>
+      <div className="page-content">{loading ? <div className="loading-state"><CircleDollarSign size={28}/><strong>Opening your ledger…</strong><span>Reading local records</span></div> : dashboard && transactions ? (transactions.total === 0 && page === 'overview' && !dashboardState.range.start_date && !dashboardState.range.end_date ? <EmptyLedger onDemo={() => void loadDemo()} onImport={() => setImporting(true)}/> : <>{(page === 'overview' || page === 'analytics') && <><DashboardControls dashboard={dashboardState}/>{!dashboard.recent_transactions.length && <p className="insight-note">No transactions in the displayed range. Clear the range to see your full ledger.</p>}</>} {page === 'overview' && <Overview data={dashboard} onNavigate={navigate}/>} {page === 'transactions' && <TransactionsPage key={transactionCategory} page={transactions} categories={categories} initialCategory={transactionCategory} onRefresh={refreshTransactionSummary}/>} {page === 'analytics' && <AnalyticsPage data={dashboard}/>} {page === 'recurring' && <InsightsPage title="Recurring payments" eyebrow="Patterns worth noticing" description="Likely repeating charges based on timing, merchant, and amount similarity." recurring={recurring} onChanged={refreshInsights}/>} {page === 'alerts' && <InsightsPage title="Potential duplicates" eyebrow="A second look" description="Highly similar charges close together in time, ready for your review." duplicates={duplicates} onChanged={refreshInsights}/>} {page === 'settings' && <SettingsPage categories={categories} rules={merchantRules} onCreateCategory={createCategory} onCreateRule={createMerchantRule} onUpdateRule={updateMerchantRule} onDeleteRule={deleteMerchantRule} onReviewOther={reviewOther} onExport={api.exportTransactions} onDeleteAll={deleteAll}/>}</>) : <div className="loading-state error"><AlertTriangle size={28}/><strong>Ledger couldn’t open</strong><span>Start the FastAPI service at 127.0.0.1:8000, then try again.</span><button className="button secondary" onClick={() => void refresh()}>Try again</button></div>}</div>
     </main>{importing && <CsvImportModal onClose={() => setImporting(false)} onImported={result => { setImporting(false); setNotice({ tone: 'success', message: result.already_processed ? `This file was already imported; Ledger added no duplicate rows.` : `${result.imported_count} ${result.imported_count === 1 ? 'transaction' : 'transactions'} imported into your local ledger.` }); void refresh() }}/>}</div>
 }

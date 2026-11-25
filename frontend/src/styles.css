@@ -111,6 +111,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 .transaction-filters { grid-template-columns: minmax(180px, 2fr) minmax(140px, 1fr) repeat(2, minmax(140px, 1fr)); align-items: end; }
+.dashboard-range { margin-bottom: 24px; }
+.dashboard-filters { grid-template-columns: minmax(140px, 1fr) minmax(140px, 1fr) auto auto; align-items: end; }
+.dashboard-filters label { display: grid; gap: 6px; color: var(--muted); font-size: 11px; }
+.displayed-range { color: var(--ink); font-size: 12px; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .dashboard-filters { grid-template-columns: minmax(0, 1fr); } .recent-panel .panel-heading { flex-wrap: wrap; gap: 12px; } }
 .transaction-filters label:not(.search-field) { display: grid; gap: 6px; color: var(--muted); font-size: 11px; }
 .transaction-filters .filter-help { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 11px; }
 @media (max-width: 1050px) { .transaction-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
