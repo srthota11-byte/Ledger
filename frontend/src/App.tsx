@@ -87,7 +87,7 @@ function TransactionRow({ transaction, onEdit }: { transaction: Transaction; onE
 function Overview({ data, onNavigate }: { data: Dashboard; onNavigate: (page: PageName) => void }) {
   const chartData = data.monthly_spending.map(item => ({ ...item, label: monthLabel(item.month), amount: item.amount_cents / 100 }))
   return <div className="page-stack">
-    <header className="page-heading"><div><p className="eyebrow">Financial snapshot</p><h1>Good evening.</h1><p>Here’s the shape of your money right now.</p></div><div className="period-pill">Last 90 days <ChevronRight size={15} /></div></header>
+    <header className="page-heading"><div><p className="eyebrow">Financial snapshot</p><h1>Good evening.</h1><p>Here’s the shape of your money right now.</p></div><div className="period-pill">All time</div></header>
     <section className="metric-grid">
       <MetricCard label="Income" cents={data.income_cents} type="income" note="Money coming in" />
       <MetricCard label="Expenses" cents={data.expense_cents} type="expense" note="After recorded refunds" />
