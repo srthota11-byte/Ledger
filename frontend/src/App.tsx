@@ -12,6 +12,7 @@ import { InsightsPage } from './insights/InsightsPage'
 import { api } from './lib/api'
 import { formatCents } from './lib/money'
 import { SettingsPage } from './settings/SettingsPage'
+import { defaultQuery, useTransactions } from './transactions/useTransactions'
 import type { Dashboard, Duplicate, MerchantRule, Recurring, Transaction, TransactionPage } from './types'
 
 type PageName = 'overview' | 'transactions' | 'analytics' | 'recurring' | 'alerts' | 'settings'
@@ -107,17 +108,46 @@ function Overview({ data, onNavigate }: { data: Dashboard; onNavigate: (page: Pa
   </div>
 }
 
-function TransactionsPage({ page, categories, initialCategory = '', onRefresh }: { page: TransactionPage; categories: string[]; initialCategory?: string; onRefresh: (query?: string) => Promise<void> }) {
-  const [search, setSearch] = useState('')
-  const [category, setCategory] = useState(initialCategory)
+export function TransactionsPage({ page: initialPage, categories, initialCategory = '', onRefresh }: { page: TransactionPage; categories: string[]; initialCategory?: string; onRefresh: () => Promise<void> }) {
+  const { data: page, query, pending, error, load, retry } = useTransactions(initialPage, initialCategory)
+  const [draft, setDraft] = useState({ ...defaultQuery, category: initialCategory })
+  const [rangeError, setRangeError] = useState('')
   const [editing, setEditing] = useState<Transaction | null>(null)
   const [adding, setAdding] = useState(false)
-  const apply = (event: FormEvent) => { event.preventDefault(); void onRefresh(new URLSearchParams({ ...(search && { search }), ...(category && { category }) }).toString()) }
+  const apply = (event: FormEvent) => {
+    event.preventDefault()
+    if (draft.start_date && draft.end_date && draft.start_date > draft.end_date) {
+      setRangeError('Start date must be on or before end date. Change either date and apply again.')
+      return
+    }
+    setRangeError(''); void load({ ...draft, page: 1 })
+  }
+  const clear = () => { setDraft(defaultQuery); setRangeError(''); void load(defaultQuery) }
+  const saved = () => {
+    setAdding(false); setEditing(null)
+    void load(query)
+    void onRefresh()
+  }
   return <div className="page-stack">
-    <header className="page-heading compact"><div><p className="eyebrow">Every detail, searchable</p><h1>Transactions</h1><p>{page.total} records in your local ledger.</p></div><button className="button primary" onClick={() => setAdding(true)}><Plus size={17}/> Add transaction</button></header>
-    <form className="filter-bar" onSubmit={apply}><label className="search-field"><Search size={17}/><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search merchant or description" aria-label="Search transactions" /></label><select value={category} onChange={e => setCategory(e.target.value)} aria-label="Filter by category"><option value="">All categories</option>{categories.map(item => <option key={item}>{item}</option>)}</select><button className="button secondary" type="submit">Apply filters</button></form>
-    <section className="panel transaction-panel"><div className="transaction-header"><span>Merchant</span><span>Category</span><span>Amount</span><span /></div>{page.items.length ? page.items.map(item => <TransactionRow key={item.id} transaction={item} onEdit={setEditing} />) : <div className="mini-empty"><Search size={24}/><strong>No matching transactions</strong><span>Try clearing one of your filters.</span></div>}<div className="pagination"><span>Page {page.page} of {page.pages}</span><div><button className="icon-button" disabled={page.page === 1}><ChevronLeft size={17}/></button><button className="icon-button" disabled={page.page === page.pages}><ChevronRight size={17}/></button></div></div></section>
-    {(adding || editing) && <TransactionEditor transaction={editing} categories={categories} onClose={() => { setAdding(false); setEditing(null) }} onSaved={() => { setAdding(false); setEditing(null); void onRefresh() }} />}
+    <header className="page-heading compact"><div><p className="eyebrow">Every detail, searchable</p><h1>Transactions</h1><p>{page.total} matching records · {query.sort === 'date_desc' ? 'Newest first' : query.sort === 'date_asc' ? 'Oldest first' : query.sort === 'amount_desc' ? 'Highest signed amount first' : 'Lowest signed amount first'}</p></div><button className="button primary" onClick={() => setAdding(true)}><Plus size={17}/> Add transaction</button></header>
+    <form className="filter-bar transaction-filters" onSubmit={apply}>
+      <label className="search-field"><Search size={17}/><input value={draft.search} onChange={e => setDraft({ ...draft, search: e.target.value })} placeholder="Search merchant or description" aria-label="Search transactions" /></label>
+      <select value={draft.category} onChange={e => setDraft({ ...draft, category: e.target.value })} aria-label="Filter by category"><option value="">All categories</option>{categories.map(item => <option key={item}>{item}</option>)}</select>
+      <label>Start date<input type="date" value={draft.start_date} onChange={e => setDraft({ ...draft, start_date: e.target.value })}/></label>
+      <label>End date<input type="date" value={draft.end_date} onChange={e => setDraft({ ...draft, end_date: e.target.value })}/></label>
+      <label>Sort transactions<select value={draft.sort} onChange={e => {
+        const sort = e.target.value
+        setDraft({ ...draft, sort }); void load({ ...query, sort, page: 1 })
+      }}><option value="date_desc">Newest first</option><option value="date_asc">Oldest first</option><option value="amount_desc">Highest signed amount first</option><option value="amount_asc">Lowest signed amount first</option></select></label>
+      <button className="button secondary" type="submit">Apply filters</button><button className="button secondary" type="button" onClick={clear}>Clear filters</button>
+      <p className="filter-help">Dates include both endpoints. Signed amounts: positive money in sorts above negative money out.</p>
+    </form>
+    <p className="filter-help" aria-label="Applied transaction filters">Applied: {query.search ? `search “${query.search}”` : 'all merchants'} · {query.category || 'all categories'} · {query.start_date || 'any start date'} through {query.end_date || 'any end date'}</p>
+    {rangeError && <p className="form-error" role="alert">{rangeError}</p>}
+    {error && <div className="form-error" role="alert">{error} <button className="text-button" onClick={() => void retry()}>Retry transactions</button></div>}
+    {pending && <p role="status">Loading transactions… Previous results remain visible until the request succeeds.</p>}
+    <section className="panel transaction-panel" aria-label="Transaction results" aria-busy={pending}><div className="transaction-header"><span>Merchant</span><span>Category</span><span>Amount</span><span /></div>{page.items.length ? page.items.map(item => <TransactionRow key={item.id} transaction={item} onEdit={pending ? undefined : setEditing} />) : <div className="mini-empty"><Search size={24}/><strong>{query.search || query.category || query.start_date || query.end_date ? 'No matching transactions' : 'No transactions yet'}</strong><span>{query.search || query.category || query.start_date || query.end_date ? 'Clear or change your filters to find other records.' : 'Import a CSV or add your first transaction.'}</span></div>}<div className="pagination"><span>Page {page.page} of {page.pages} · {page.total} matching records</span><div><button className="icon-button" aria-label="Previous page" disabled={pending || page.page <= 1} onClick={() => void load({ ...query, page: page.page - 1 })}><ChevronLeft size={17}/></button><button className="icon-button" aria-label="Next page" disabled={pending || page.page >= page.pages} onClick={() => void load({ ...query, page: page.page + 1 })}><ChevronRight size={17}/></button></div></div></section>
+    {(adding || editing) && <TransactionEditor transaction={editing} categories={categories} onClose={() => { setAdding(false); setEditing(null) }} onSaved={saved} />}
   </div>
 }
 
@@ -155,7 +185,12 @@ export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [transactionCategory, setTransactionCategory] = useState('')
 
-  const refreshTransactions = useCallback(async (query = '') => setTransactions(await api.transactions(query)), [])
+  const refreshTransactionSummary = useCallback(async () => {
+    try {
+      const [dashboardData, transactionData, recurringData, duplicateData] = await Promise.all([api.dashboard(), api.transactions(), api.recurring(), api.duplicates()])
+      setDashboard(dashboardData); setTransactions(transactionData); setRecurring(recurringData); setDuplicates(duplicateData)
+    } catch (cause) { setNotice({ tone: 'error', message: cause instanceof Error ? cause.message : 'Could not refresh Overview and insights. Reload to try again.' }) }
+  }, [])
   const refreshInsights = useCallback(async () => {
     const [recurringData, duplicateData] = await Promise.all([api.recurring(), api.duplicates()])
     setRecurring(recurringData); setDuplicates(duplicateData)
@@ -182,13 +217,13 @@ export default function App() {
   const createMerchantRule = async (input: { merchant: string; category: string }) => { const created = await api.createMerchantRule(input); setMerchantRules(current => [...current, created].sort((left, right) => left.merchant.localeCompare(right.merchant))); setNotice({ tone: 'success', message: `Future ${created.merchant} transactions will use ${created.category}.` }) }
   const updateMerchantRule = async (id: number, input: { merchant: string; category: string }) => { const updated = await api.updateMerchantRule(id, input); setMerchantRules(current => current.map(rule => rule.id === id ? updated : rule).sort((left, right) => left.merchant.localeCompare(right.merchant))); setNotice({ tone: 'success', message: `The ${updated.merchant} rule now applies to future transactions.` }) }
   const deleteMerchantRule = async (id: number) => { await api.deleteMerchantRule(id); setMerchantRules(current => current.filter(rule => rule.id !== id)); setNotice({ tone: 'success', message: 'Merchant rule deleted. Existing transactions were unchanged.' }) }
-  const reviewOther = () => { setTransactionCategory('Other'); setPage('transactions'); void refreshTransactions('category=Other') }
+  const reviewOther = () => { setTransactionCategory('Other'); setPage('transactions') }
   const navigate = (target: PageName) => { setTransactionCategory(''); setPage(target); setMobileOpen(false) }
 
   return <div className="app-shell">
     <aside className={`sidebar ${mobileOpen ? 'open' : ''}`}><div className="brand"><div className="brand-mark"><span>L</span></div><div><strong>Ledger</strong><small>Private finance</small></div><button className="icon-button close-mobile" onClick={() => setMobileOpen(false)} aria-label="Close menu"><X size={18}/></button></div><nav aria-label="Primary navigation">{NAV_ITEMS.map(item => <button key={item.id} className={page === item.id ? 'active' : ''} onClick={() => navigate(item.id)}><item.icon size={18}/><span>{item.label}</span>{item.id === 'alerts' && duplicates.length > 0 && <b>{duplicates.length}</b>}</button>)}</nav><div className="sidebar-foot"><div className="local-badge"><span className="pulse"/><div><strong>Local mode</strong><small>Data stays here</small></div></div><p>Ledger MVP · v0.1</p></div></aside>{mobileOpen && <button className="mobile-scrim" onClick={() => setMobileOpen(false)} aria-label="Close navigation"/>}
     <main className="main"><header className="topbar"><div className="topbar-left"><button className="icon-button menu-button" onClick={() => setMobileOpen(true)} aria-label="Open menu"><Menu size={20}/></button><div><span>Workspace</span><strong>{activeLabel}</strong></div></div><div className="topbar-actions"><button className="icon-button theme-toggle" onClick={() => setDark(!dark)} aria-label={dark ? 'Use light theme' : 'Use dark theme'}>{dark ? <Sun size={18}/> : <Moon size={18}/>}</button><button className="button primary import-button" onClick={() => setImporting(true)}><Upload size={16}/><span>Import CSV</span></button><div className="avatar">ST</div></div></header>
       {notice && <div className={`notice ${notice.tone}`}><span>{notice.tone === 'success' ? <CheckCircle2 size={17}/> : <AlertTriangle size={17}/>} {notice.message}</span><button onClick={() => setNotice(null)} aria-label="Dismiss"><X size={15}/></button></div>}
-      <div className="page-content">{loading ? <div className="loading-state"><CircleDollarSign size={28}/><strong>Opening your ledger…</strong><span>Reading local records</span></div> : dashboard && transactions ? (transactions.total === 0 && page === 'overview' ? <EmptyLedger onDemo={() => void loadDemo()} onImport={() => setImporting(true)}/> : <>{page === 'overview' && <Overview data={dashboard} onNavigate={navigate}/>} {page === 'transactions' && <TransactionsPage page={transactions} categories={categories} initialCategory={transactionCategory} onRefresh={async query => { if (query) await refreshTransactions(query); else await refresh() }}/>} {page === 'analytics' && <AnalyticsPage data={dashboard}/>} {page === 'recurring' && <InsightsPage title="Recurring payments" eyebrow="Patterns worth noticing" description="Likely repeating charges based on timing, merchant, and amount similarity." recurring={recurring} onChanged={refreshInsights}/>} {page === 'alerts' && <InsightsPage title="Potential duplicates" eyebrow="A second look" description="Highly similar charges close together in time, ready for your review." duplicates={duplicates} onChanged={refreshInsights}/>} {page === 'settings' && <SettingsPage categories={categories} rules={merchantRules} onCreateCategory={createCategory} onCreateRule={createMerchantRule} onUpdateRule={updateMerchantRule} onDeleteRule={deleteMerchantRule} onReviewOther={reviewOther} onExport={api.exportTransactions} onDeleteAll={deleteAll}/>}</>) : <div className="loading-state error"><AlertTriangle size={28}/><strong>Ledger couldn’t open</strong><span>Start the FastAPI service at 127.0.0.1:8000, then try again.</span><button className="button secondary" onClick={() => void refresh()}>Try again</button></div>}</div>
+      <div className="page-content">{loading ? <div className="loading-state"><CircleDollarSign size={28}/><strong>Opening your ledger…</strong><span>Reading local records</span></div> : dashboard && transactions ? (transactions.total === 0 && page === 'overview' ? <EmptyLedger onDemo={() => void loadDemo()} onImport={() => setImporting(true)}/> : <>{page === 'overview' && <Overview data={dashboard} onNavigate={navigate}/>} {page === 'transactions' && <TransactionsPage key={transactionCategory} page={transactions} categories={categories} initialCategory={transactionCategory} onRefresh={refreshTransactionSummary}/>} {page === 'analytics' && <AnalyticsPage data={dashboard}/>} {page === 'recurring' && <InsightsPage title="Recurring payments" eyebrow="Patterns worth noticing" description="Likely repeating charges based on timing, merchant, and amount similarity." recurring={recurring} onChanged={refreshInsights}/>} {page === 'alerts' && <InsightsPage title="Potential duplicates" eyebrow="A second look" description="Highly similar charges close together in time, ready for your review." duplicates={duplicates} onChanged={refreshInsights}/>} {page === 'settings' && <SettingsPage categories={categories} rules={merchantRules} onCreateCategory={createCategory} onCreateRule={createMerchantRule} onUpdateRule={updateMerchantRule} onDeleteRule={deleteMerchantRule} onReviewOther={reviewOther} onExport={api.exportTransactions} onDeleteAll={deleteAll}/>}</>) : <div className="loading-state error"><AlertTriangle size={28}/><strong>Ledger couldn’t open</strong><span>Start the FastAPI service at 127.0.0.1:8000, then try again.</span><button className="button secondary" onClick={() => void refresh()}>Try again</button></div>}</div>
     </main>{importing && <CsvImportModal onClose={() => setImporting(false)} onImported={result => { setImporting(false); setNotice({ tone: 'success', message: result.already_processed ? `This file was already imported; Ledger added no duplicate rows.` : `${result.imported_count} ${result.imported_count === 1 ? 'transaction' : 'transactions'} imported into your local ledger.` }); void refresh() }}/>}</div>
 }

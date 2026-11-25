@@ -19,6 +19,27 @@ def mapping_json():
     return '{"date":"Date","description":"Description","amount":"Amount"}'
 
 
+@pytest.mark.parametrize("sort,descending", [("amount_asc", False), ("amount_desc", True)])
+def test_tied_amounts_paginate_by_transaction_id(client, sort, descending):
+    ids = []
+    for index in range(29):
+        response = client.post("/api/transactions", json={
+            "date": "2026-11-25", "description": f"Fictional Cafe {index}",
+            "amount_cents": -500, "category": "Other",
+        })
+        assert response.status_code == 201
+        ids.append(response.json()["id"])
+    query = {
+        "sort": sort, "category": "Other", "search": "Cafe",
+        "start_date": "2026-11-25", "end_date": "2026-11-25",
+    }
+    first = client.get("/api/transactions", params={**query, "page": 1}).json()
+    second = client.get("/api/transactions", params={**query, "page": 2}).json()
+    assert first["total"] == second["total"] == 29
+    actual_ids = [row["id"] for row in first["items"] + second["items"]]
+    assert actual_ids == sorted(ids, reverse=descending)
+
+
 def test_import_preview_and_commit_are_idempotent(client):
     csv_bytes = b"Date,Description,Amount\n2026-11-01,CAMPUS CAFE,8.75\n"
     preview = client.post(

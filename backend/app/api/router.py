@@ -369,8 +369,8 @@ def build_router(database: Database) -> APIRouter:
         order = {
             "date_desc": (Transaction.date.desc(), Transaction.id.desc()),
             "date_asc": (Transaction.date.asc(), Transaction.id.asc()),
-            "amount_desc": (Transaction.amount_cents.desc(),),
-            "amount_asc": (Transaction.amount_cents.asc(),),
+            "amount_desc": (Transaction.amount_cents.desc(), Transaction.id.desc()),
+            "amount_asc": (Transaction.amount_cents.asc(), Transaction.id.asc()),
         }[sort]
         items = session.scalars(
             select(Transaction)

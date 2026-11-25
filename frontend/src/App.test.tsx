@@ -31,6 +31,19 @@ afterEach(() => {
 })
 
 describe('Ledger shell', () => {
+  it('opens Review Other with Other applied on page one', async () => {
+    mockAppData()
+    render(<App />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Settings' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Review transactions categorized as Other' }))
+    expect(await screen.findByLabelText('Filter by category')).toHaveValue('Other')
+    await waitFor(() => {
+      const query = new URLSearchParams(vi.mocked(api.transactions).mock.lastCall?.[0])
+      expect(query.get('category')).toBe('Other')
+      expect(query.get('page')).toBe('1')
+    })
+    expect(screen.getByText('No matching transactions')).toBeInTheDocument()
+  })
   it('offers the primary financial workflows in accessible navigation', () => {
     render(<App />)
 
