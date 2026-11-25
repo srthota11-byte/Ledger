@@ -3,6 +3,7 @@ import { AlertTriangle, FileUp, X } from 'lucide-react'
 
 import { ApiError, api } from '../lib/api'
 import { formatCents } from '../lib/money'
+import { useDialog } from '../lib/useDialog'
 import type { ImportPreview, ImportRowError } from '../types'
 import { findHeader, parseCsvHeaders } from './csv'
 
@@ -192,11 +193,12 @@ export function ImportModal({
 
   const problem = mappingProblem(mode, mapping)
   const locked = busy === 'commit'
+  const dialog = useDialog(true, onClose, locked)
   const optionList = (exclude?: string) => columns.map(column => (
     <option key={column} disabled={column === exclude}>{column}</option>
   ))
 
-  return <div className="modal-backdrop"><div className="modal import-modal" role="dialog" aria-modal="true" aria-label="Import transactions">
+  return <div className="modal-backdrop"><div ref={dialog} className="modal import-modal" role="dialog" aria-modal="true" aria-label="Import transactions">
     <div className="modal-heading"><div><p className="eyebrow">Explicit, reviewable import</p><h2>Import a bank CSV</h2></div><button className="icon-button" disabled={locked} onClick={onClose} aria-label="Close"><X size={19}/></button></div>
     {!file ? <label className="drop-zone"><input type="file" accept=".csv,text/csv" onChange={event => void chooseFile(event.target.files?.[0] ?? null)}/><FileUp size={30}/><strong>Choose a CSV export</strong><span>Maximum 5 MiB · nothing is saved before review</span></label> : <>
       <div className="selected-file"><FileUp size={20}/><div><strong>{file.name}</strong><span>{Math.ceil(file.size / 1024)} KB</span></div><button className="text-button" disabled={locked} onClick={() => void chooseFile(null)}>Change</button></div>

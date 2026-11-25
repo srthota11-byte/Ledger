@@ -31,6 +31,16 @@ afterEach(() => {
 })
 
 describe('Ledger shell', () => {
+  it('names the import action and moves keyboard focus into and out of navigation', () => {
+    render(<App />)
+    expect(screen.getByRole('button', { name: 'Import CSV' })).toHaveAttribute('aria-label', 'Import CSV')
+    const trigger = screen.getByRole('button', { name: 'Open menu' })
+    trigger.focus(); fireEvent.click(trigger)
+    expect(screen.getByRole('button', { name: 'Close menu' })).toHaveFocus()
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' })
+    expect(screen.queryByRole('dialog', { name: 'Navigation menu' })).not.toBeInTheDocument()
+    expect(trigger).toHaveFocus()
+  })
   it('shares dashboard range across screens, keeps it after an edit, and clears filtered emptiness', async () => {
     mockAppData()
     const expense = { id: 1, date: '2026-11-01', description: 'Boundary expense', merchant_normalized: 'BOUNDARY EXPENSE', amount_cents: -10000, category: 'Other', kind: 'expense' as const, account: null, notes: null, created_at: '2026-11-01T00:00:00' }

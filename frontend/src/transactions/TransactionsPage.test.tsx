@@ -8,6 +8,17 @@ const transaction: Transaction = { id: 1, date: '2026-11-25', description: 'Audi
 const page: TransactionPage = { items: [transaction], total: 26, pages: 2, page: 1, page_size: 25 }
 afterEach(() => { cleanup(); vi.restoreAllMocks() })
 
+it('enters the transaction editor and returns focus to Add on Escape', async () => {
+  vi.spyOn(api, 'transactions').mockResolvedValue(page)
+  render(<TransactionsPage page={page} categories={['Other']} onRefresh={vi.fn().mockResolvedValue(undefined)}/>)
+  const add = screen.getByRole('button', { name: 'Add transaction' })
+  add.focus(); fireEvent.click(add)
+  expect(screen.getByRole('button', { name: 'Close' })).toHaveFocus()
+  fireEvent.keyDown(document.activeElement!, { key: 'Escape' })
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  expect(add).toHaveFocus()
+})
+
 it('pages an applied query, resets filters and sort to page one, and retains the query after editing', async () => {
   const fetch = vi.spyOn(api, 'transactions').mockImplementation(async raw => {
     const query = new URLSearchParams(raw)

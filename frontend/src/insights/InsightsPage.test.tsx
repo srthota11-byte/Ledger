@@ -30,6 +30,24 @@ const comparison: DuplicateComparison = {
 afterEach(() => { cleanup(); vi.restoreAllMocks() })
 
 describe('insight review workflows', () => {
+  it('enters and exits recurring and asynchronous comparison dialogs with return focus', async () => {
+    const changed = vi.fn().mockResolvedValue(undefined)
+    const recurringView = render(<InsightsPage title="Recurring" eyebrow="Review" description="Review" recurring={[recurring]} onChanged={changed}/>)
+    const review = screen.getByRole('button', { name: 'Review pattern' })
+    review.focus(); fireEvent.click(review)
+    expect(screen.getByRole('button', { name: 'Close' })).toHaveFocus()
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' })
+    expect(review).toHaveFocus()
+    recurringView.unmount()
+    vi.spyOn(api, 'compareDuplicate').mockResolvedValue(comparison)
+    render(<InsightsPage title="Duplicates" eyebrow="Review" description="Review" duplicates={[duplicate]} onChanged={changed}/>)
+    const compare = screen.getByRole('button', { name: 'Compare records' })
+    compare.focus(); fireEvent.click(compare)
+    await screen.findByRole('dialog', { name: 'Compare potential duplicate' })
+    expect(screen.getByRole('button', { name: 'Close' })).toHaveFocus()
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' })
+    expect(compare).toHaveFocus()
+  })
   it('saves integer-cent recurring overrides once and refreshes active insights', async () => {
     let resolveSave!: (value: Recurring) => void
     const save = vi.spyOn(api, 'reviewRecurring').mockReturnValue(new Promise(resolve => { resolveSave = resolve }))

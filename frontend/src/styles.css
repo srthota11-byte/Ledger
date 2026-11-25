@@ -38,7 +38,7 @@
 body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--bg); color: var(--ink); }
 button, input, select, textarea { font: inherit; }
 button { color: inherit; }
-button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid rgba(211, 154, 69, .32); outline-offset: 2px; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
 .app-shell { min-height: 100vh; }
 .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 30; width: 242px; display: flex; flex-direction: column; background: #183b30; color: #f5f8f4; padding: 28px 18px 20px; }
@@ -110,6 +110,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 }
 
 @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+@media (max-width: 760px) { .sidebar:not(.open) { visibility: hidden; } }
 .transaction-filters { grid-template-columns: minmax(180px, 2fr) minmax(140px, 1fr) repeat(2, minmax(140px, 1fr)); align-items: end; }
 .dashboard-range { margin-bottom: 24px; }
 .dashboard-filters { grid-template-columns: minmax(140px, 1fr) minmax(140px, 1fr) auto auto; align-items: end; }
