@@ -1,0 +1,21 @@
+/* Hallmark · v2.0.0 · scope: app · theme: custom · Ledger shared foundations */
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+html { scrollbar-color: var(--muted) var(--bg); }
+body { min-width: 320px; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--font-body); font-synthesis: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--green); text-underline-offset: 4px; }
+:where(button,input,select,textarea,a,[tabindex]):focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+::selection { color: var(--color-accent-ink); background: var(--green); }
+input, textarea { caret-color: var(--green); }
+button:disabled, [aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+button:active:not(:disabled) { transform: translateY(1px); }
+button[aria-busy="true"] { cursor: progress; }
+h1,h2,h3 { min-width: 0; overflow-wrap: break-word; text-wrap: balance; line-height: 1.2; font-weight: 600; }
+h1 { font-size: 30px; letter-spacing: -.04em; margin: 0; }
+h2 { font-size: 24px; }
+h3 { font-size: 20px; }
+strong { font-weight: 600; }
+svg { flex-shrink: 0; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition-duration: 0ms !important; } }
