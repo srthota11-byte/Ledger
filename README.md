@@ -1,8 +1,16 @@
 # Ledger
 
-Ledger is a local-first personal finance intelligence app. It imports bank CSV files, keeps exact transaction records in SQLite, calculates a real-data dashboard, and surfaces explainable recurring-payment and potential-duplicate suggestions.
+Ledger is a local-first personal finance app for understanding where money went and reviewing records that need attention. Import a bank CSV, categorize transactions, and see cash flow alongside explainable recurring-payment and potential-duplicate suggestions.
 
 The project is designed as both a useful personal tool and a readable full-stack engineering portfolio project. It uses no paid API, bank aggregator, analytics tracker, or cloud service.
+
+**Start here:** [Run locally](#run-locally) · [Five-minute fictional walkthrough](docs/WALKTHROUGH.md) · [Architecture and trade-offs](docs/ARCHITECTURE.md)
+
+![Redesigned Ledger Overview with fictional data: visible All time range, $950.00 net cash flow, and a separate $1,200.00 credit awaiting classification.](docs/images/overview-desktop.webp)
+
+The editorial workspace uses aligned amounts, visible date ranges, and a separate credit-review notice. [See the desktop transaction review and mobile screen](docs/WALKTHROUGH.md#captured-working-app).
+
+Amounts are stored as **signed integer cents**, with decimal CSV parsing rather than floating-point money arithmetic. **Explicit credit review** keeps ambiguous positive credits outside classified totals until the user chooses a type. **Local SQLite storage** persists records and review decisions in this checkout; there is no bank login or remote financial service.
 
 ## Current features
 
@@ -37,19 +45,21 @@ Open two terminals from the repository root.
 
 ```bash
 cd backend
-uv sync --group dev
+uv sync --locked --group dev
 uv run uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
 Open [http://127.0.0.1:5173](http://127.0.0.1:5173). The API documentation is available locally at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
 
 On first launch, choose **Explore demo** to populate clearly fictional data or choose **Import CSV**. For a signed amount column, explicitly choose whether positive values mean money spent or money received. For statements with separate debit and credit columns, select both columns; Ledger stores debits as negative cents and credits as positive cents. The included [`sample-data/demo-transactions.csv`](sample-data/demo-transactions.csv) uses positive amounts for spending and negative amounts for deposits, so select “positive amounts represent money spent.”
+
+For a repeatable portfolio demo, start with a new database, skip Explore demo, and follow the [three-record credit-review walkthrough](docs/WALKTHROUGH.md). It demonstrates an exact $1,200.00 income increase after an explicit review decision, using All time rather than calendar-relative filters. Both fixture files are fictional.
 
 The import preview is tied to the selected file, mapping mode, mapped columns, and sign convention. Changing any input invalidates the preview. Rows with invalid dates or amounts remain visible with their row number and reason, and no records are written until every row is valid and the reviewed preview is committed.
 
@@ -98,6 +108,7 @@ Ledger/
 ├── frontend/                 React interface and tests
 ├── sample-data/              Fictional exploration data
 ├── docs/ARCHITECTURE.md      Components, flow, semantics, and algorithms
+├── docs/WALKTHROUGH.md       Repeatable fictional credit-review demo
 ├── docs/superpowers/         Product design and implementation plan
 └── .github/workflows/ci.yml  Automated checks
 ```
@@ -110,6 +121,7 @@ This initial version is **not configured for secure public multi-user hosting**.
 
 ## Known limitations
 
+- Accessibility checks cover keyboard navigation, visible focus, dialog entry/exit and focus restoration, plus layouts at 1440 px desktop and 390 px mobile in both themes. This is a scoped browser check, not a complete WCAG conformance or screen-reader audit.
 - Custom category rename and deletion are deferred until their effects on stored transactions and merchant rules are designed.
 - CSV parsing currently expects UTF-8 files and comma delimiters.
 - There is no authentication, encryption, budgeting, bank synchronization, or production deployment configuration.
