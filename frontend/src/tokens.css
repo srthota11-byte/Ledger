@@ -15,6 +15,7 @@
   --color-attention: #854026;
   --color-attention-paper: #f5ede5;
   --color-focus: #98702a;
+  --color-scrim: #0a1611;
   --color-chart-1: #193d31;
   --color-chart-2: #527e68;
   --color-chart-3: #917243;
@@ -44,31 +45,13 @@
 }
 
 :root {
-  --legacy-1: rgba(185,105,74,.1);
   --bg: var(--color-ground); --surface: var(--color-paper); --surface-strong: var(--color-paper);
   --ink: var(--color-ink); --muted: var(--color-muted); --line: var(--color-line);
   --green: var(--color-accent); --green-2: var(--color-accent); --gold: var(--color-focus);
   --danger: var(--color-attention); --attention-bg: var(--color-attention-paper);
-  --shadow: 0 8px 32px color-mix(in srgb, var(--ink) 12%, transparent);
-  --overlay: color-mix(in srgb, var(--color-ground) 40%, var(--color-ink) 60%);
+  --shadow: 0 8px 32px color-mix(in srgb, var(--color-scrim) 24%, transparent);
+  --overlay: var(--color-scrim);
   --chart-1: var(--color-chart-1); --chart-2: var(--color-chart-2); --chart-3: var(--color-chart-3);
   --chart-4: var(--color-chart-4); --chart-5: var(--color-chart-5); --chart-6: var(--color-chart-2);
-  --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px;
-}
-
-:root {
-  --legacy-1: rgba(185,105,74,.1);
-  --legacy-2: #b9694a;
-  --legacy-3: #61a477;
-  --legacy-4: #b67d2d;
-  --legacy-5: rgba(10, 22, 17, .52);
-  --legacy-6: rgba(0,0,0,.24);
-  --legacy-7: #e3eee5;
-  --legacy-8: #356044;
-  --legacy-9: #f4e3de;
-  --legacy-10: #8a4939;
-  --legacy-11: #213a2a;
-  --legacy-12: #a9d9b7;
-  --legacy-13: #3a2520;
-  --legacy-14: #f0ab9a;
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 20px; --space-xl: 24px; --space-2xl: 28px; --space-3xl: 32px; --space-4xl: 40px; --space-5xl: 56px;
 }
