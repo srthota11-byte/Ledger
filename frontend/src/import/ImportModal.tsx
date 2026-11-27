@@ -199,7 +199,7 @@ export function ImportModal({
   ))
 
   return <div className="modal-backdrop"><div ref={dialog} className="modal import-modal" role="dialog" aria-modal="true" aria-label="Import transactions">
-    <div className="modal-heading"><div><p className="eyebrow">Explicit, reviewable import</p><h2>Import a bank CSV</h2></div><button className="icon-button" disabled={locked} onClick={onClose} aria-label="Close"><X size={19}/></button></div>
+    <div className="modal-heading"><div><h2>Import a bank CSV</h2></div><button className="icon-button" disabled={locked} onClick={onClose} aria-label="Close"><X size={19}/></button></div>
     {!file ? <label className="drop-zone"><input type="file" accept=".csv,text/csv" onChange={event => void chooseFile(event.target.files?.[0] ?? null)}/><FileUp size={30}/><strong>Choose a CSV export</strong><span>Maximum 5 MiB · nothing is saved before review</span></label> : <>
       <div className="selected-file"><FileUp size={20}/><div><strong>{file.name}</strong><span>{Math.ceil(file.size / 1024)} KB</span></div><button className="text-button" disabled={locked} onClick={() => void chooseFile(null)}>Change</button></div>
       <fieldset className="mapping-mode"><legend>How does this file record amounts?</legend><label><input type="radio" name="mapping-mode" checked={mode === 'signed'} disabled={locked} onChange={() => setMode('signed')} /> One signed amount column</label><label><input type="radio" name="mapping-mode" checked={mode === 'separate'} disabled={locked} onChange={() => setMode('separate')} /> Separate debit and credit columns</label></fieldset>

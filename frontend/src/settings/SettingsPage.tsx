@@ -102,11 +102,11 @@ export function SettingsPage({
   }
 
   return <div className="page-stack">
-    <header className="page-heading"><div><p className="eyebrow">Local by design</p><h1>Settings</h1><p>Shape future categorization while keeping every stored transaction intact.</p></div></header>
+    <header className="page-heading"><div><h1>Settings</h1><p>Shape future categorization while keeping every stored transaction intact.</p></div></header>
     <section className="settings-management">
       <article className="panel management-card">
         <div className="setting-icon"><Tags size={22}/></div>
-        <div><p className="eyebrow">Your taxonomy</p><h3>Custom categories</h3><p>New categories appear immediately in transaction editors, filters, and rules. Rename and delete are intentionally deferred.</p></div>
+        <div><h3>Custom categories</h3><p>New categories appear immediately in transaction editors, filters, and rules. Rename and delete are intentionally deferred.</p></div>
         <form className="inline-setting-form" onSubmit={createCategory}>
           <label>New category name<input aria-label="New category name" value={categoryName} maxLength={80} onChange={event => setCategoryName(event.target.value)} placeholder="e.g. Campus treats" /></label>
           <button className="button primary" disabled={busy || !categoryName.trim()}><Plus size={16}/> Add category</button>
@@ -115,7 +115,7 @@ export function SettingsPage({
       </article>
       <article className="panel management-card rule-card">
         <div className="setting-icon"><Pencil size={22}/></div>
-        <div><p className="eyebrow">Prospective automation</p><h3>Merchant rules</h3><p>Rules match one exact normalized merchant and apply only to future imports or automatic manual entries.</p></div>
+        <div><h3>Merchant rules</h3><p>Rules match one exact normalized merchant and apply only to future imports or automatic manual entries.</p></div>
         <form className="rule-form" onSubmit={saveRule}>
           <label>Merchant<input aria-label="Merchant" required value={merchant} onChange={event => setMerchant(event.target.value)} placeholder="SQ *Blue Bottle #1042 CA" /></label>
           <label>Rule category<select aria-label="Rule category" required value={effectiveRuleCategory} onChange={event => setRuleCategory(event.target.value)}>{categories.map(category => <option key={category}>{category}</option>)}</select></label>
@@ -123,7 +123,7 @@ export function SettingsPage({
           {editing && <button type="button" className="button secondary" onClick={() => { setEditing(null); setMerchant('') }}>Cancel edit</button>}
         </form>
         <div className="rule-list">{rules.length ? rules.map(rule => <div className="rule-row" key={rule.id}><div><strong>{rule.merchant}</strong><span>{rule.category}</span></div><button className="icon-button subtle" aria-label={`Edit rule for ${rule.merchant}`} onClick={() => editRule(rule)}><Pencil size={16}/></button><button className="icon-button subtle danger-icon" aria-label={`Delete rule for ${rule.merchant}`} onClick={() => void deleteRule(rule)}><Trash2 size={16}/></button></div>) : <p className="empty-rules">No merchant rules yet.</p>}</div>
-        <button className="text-button review-other" onClick={onReviewOther}>Review transactions categorized as Other</button>
+        <button className="text-button review-other" aria-label="Review transactions categorized as Other" onClick={onReviewOther}>Review Other transactions</button>
       </article>
     </section>
     {error && <p className="form-error" role="alert">{error}</p>}

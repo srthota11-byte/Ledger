@@ -1,0 +1,57 @@
+/* Hallmark · v2.0.0 · Ledger approved custom app palette and typography */
+:root {
+  color-scheme: light;
+  --font-body: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-brand: Georgia, ui-serif, serif;
+  --color-ground: #f2f4f2;
+  --color-paper: #fcfdfb;
+  --color-ink: #172d25;
+  --color-muted: #59685f;
+  --color-line: #d3dcd5;
+  --color-field: #7a897f;
+  --color-accent-ink: #fcfdfb;
+  --color-accent: #193d31;
+  --color-soft: #e4ece5;
+  --color-attention: #854026;
+  --color-attention-paper: #f5ede5;
+  --color-focus: #98702a;
+  --color-scrim: #0a1611;
+  --color-chart-1: #193d31;
+  --color-chart-2: #527e68;
+  --color-chart-3: #917243;
+  --color-chart-4: #6b8090;
+  --color-chart-5: #8a6264;
+  --dur-micro: 120ms;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ground: #101a16;
+  --color-paper: #17231d;
+  --color-ink: #e8eee8;
+  --color-muted: #b0bdb4;
+  --color-line: #3c5145;
+  --color-field: #7b9587;
+  --color-accent-ink: #17231d;
+  --color-accent: #a9d1bb;
+  --color-soft: #263e30;
+  --color-attention: #f2b28c;
+  --color-attention-paper: #32271f;
+  --color-focus: #e3b76f;
+  --color-chart-1: #a9d1bb;
+  --color-chart-2: #77b397;
+  --color-chart-3: #d7b677;
+  --color-chart-4: #8aa8be;
+  --color-chart-5: #c58f94;
+}
+
+:root {
+  --bg: var(--color-ground); --surface: var(--color-paper); --surface-strong: var(--color-paper);
+  --ink: var(--color-ink); --muted: var(--color-muted); --line: var(--color-line);
+  --green: var(--color-accent); --green-2: var(--color-accent); --gold: var(--color-focus);
+  --danger: var(--color-attention); --attention-bg: var(--color-attention-paper);
+  --shadow: 0 8px 32px color-mix(in srgb, var(--color-scrim) 24%, transparent);
+  --overlay: var(--color-scrim);
+  --chart-1: var(--color-chart-1); --chart-2: var(--color-chart-2); --chart-3: var(--color-chart-3);
+  --chart-4: var(--color-chart-4); --chart-5: var(--color-chart-5); --chart-6: var(--color-chart-2);
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 20px; --space-xl: 24px; --space-2xl: 28px; --space-3xl: 32px; --space-4xl: 40px; --space-5xl: 56px;
+}
