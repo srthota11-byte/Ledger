@@ -26,3 +26,12 @@ frontend/dist/
 frontend/.vite/
 *.tsbuildinfo
 
+# Additional local financial-data formats
+*.sqlite
+*.sqlite3
+*.ofx
+*.qfx
+*.qif
+statements/
+exports/
+backups/
