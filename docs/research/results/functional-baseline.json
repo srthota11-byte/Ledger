@@ -1,0 +1,144 @@
+{
+  "imports": {
+    "invalid_preview_errors": [
+      {
+        "row_number": 2,
+        "field": "date",
+        "message": "Date does not match the selected or common formats"
+      }
+    ],
+    "invalid_commit_status": 500,
+    "writes_after_invalid_preview_and_commit": 0,
+    "separate_mode_cents": [
+      -1234,
+      -1234,
+      120000
+    ],
+    "identical_retry_response": {
+      "imported_count": 3,
+      "already_processed": true
+    },
+    "identical_retry_row_delta": 0,
+    "same_statement_identical_purchases": 2,
+    "different_statement_overlap_adds": 2,
+    "overlapping_purchase_count": 3,
+    "final_counts": {
+      "transactions": 5,
+      "import_batches": 2
+    },
+    "batch_and_source_rows": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ]
+    ]
+  },
+  "accounting": {
+    "fixture": [
+      [
+        "Fictional Salary",
+        100000,
+        "income",
+        "Income"
+      ],
+      [
+        "Fictional Cafe",
+        -10000,
+        "expense",
+        "Food and dining"
+      ],
+      [
+        "Fictional Grocer",
+        -5000,
+        "expense",
+        "Groceries"
+      ],
+      [
+        "Fictional Cafe refund",
+        2000,
+        "refund",
+        "Food and dining"
+      ],
+      [
+        "Fictional transfer",
+        -30000,
+        "transfer",
+        "Transfers"
+      ],
+      [
+        "Fictional Pay",
+        120000,
+        "needs_review",
+        "Other"
+      ]
+    ],
+    "expected": {
+      "income_cents": 100000,
+      "expense_cents": 13000,
+      "net_cash_flow_cents": 87000,
+      "unresolved_credit_count": 1,
+      "unresolved_credit_cents": 120000
+    },
+    "observed": {
+      "income_cents": 100000,
+      "expense_cents": 13000,
+      "net_cash_flow_cents": 87000,
+      "unresolved_credit_count": 1,
+      "unresolved_credit_cents": 120000
+    }
+  },
+  "walkthrough": {
+    "before": {
+      "income_cents": 100000,
+      "expense_cents": 5000,
+      "net_cash_flow_cents": 95000,
+      "unresolved_credit_count": 1,
+      "unresolved_credit_cents": 120000
+    },
+    "after": {
+      "income_cents": 220000,
+      "expense_cents": 5000,
+      "net_cash_flow_cents": 215000,
+      "unresolved_credit_count": 0,
+      "unresolved_credit_cents": 0
+    },
+    "income_delta_cents": 120000,
+    "unrelated_edit_preserved_review": true,
+    "reopen_persisted": true,
+    "exported_rows": 3
+  },
+  "refund_diagnostic": {
+    "input": [
+      [
+        -1000,
+        "expense",
+        "Food and dining"
+      ],
+      [
+        1500,
+        "refund",
+        "Groceries"
+      ]
+    ],
+    "raw_net_spend_cents": -500,
+    "observed_clamped_expense_cents": 0,
+    "observed_category_sum_cents": 1000,
+    "limitation": "Per-category positive clamping does not reconcile to headline"
+  }
+}

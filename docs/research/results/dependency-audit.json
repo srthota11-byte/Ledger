@@ -1,0 +1,57 @@
+{
+  "checked_on": "2026-12-06",
+  "command": "cd frontend && npm audit --json",
+  "exit_code": 1,
+  "summary": {
+    "info": 0,
+    "low": 1,
+    "moderate": 0,
+    "high": 0,
+    "critical": 1,
+    "total": 2
+  },
+  "findings": [
+    {
+      "package": "cross-spawn",
+      "severity": "critical",
+      "advisories": [
+        {
+          "title": "cross-spawn: Command injection on Windows when spawning batch files",
+          "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m"
+        },
+        {
+          "title": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+          "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh"
+        },
+        {
+          "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+          "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f"
+        }
+      ],
+      "affected_installations": [
+        {
+          "dependency_location": "node_modules/cross-spawn",
+          "version": "7.0.6",
+          "dev_dependency": true
+        }
+      ]
+    },
+    {
+      "package": "minimatch",
+      "severity": "low",
+      "advisories": [
+        {
+          "title": "minimatch: Proto Key Bypasses Cache-Key Weighting in minimatch's Shared Matcher Cache",
+          "url": "https://github.com/advisories/GHSA-3924-r96c-gp9w"
+        }
+      ],
+      "affected_installations": [
+        {
+          "dependency_location": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+          "version": "11.0.9",
+          "dev_dependency": true
+        }
+      ]
+    }
+  ]
+}

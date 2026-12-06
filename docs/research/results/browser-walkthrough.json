@@ -1,0 +1,28 @@
+{
+  "checked_on": "2026-12-06",
+  "application_baseline_sha": "65dfb0ebdfa6f12261e0274db27dd5cfee48abfa",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "theme": "light",
+  "fixture": "sample-data/portfolio-credit-review.csv",
+  "mapping": "signed amount; Date/Description/Amount/Account; positive_is=debit",
+  "observed_before": {
+    "income_cents": 100000,
+    "expense_cents": 5000,
+    "net_cash_flow_cents": 95000,
+    "unresolved_credit_cents": 120000,
+    "review_matches": 1
+  },
+  "action": "Overview Review credits \u2192 Edit Fictional Pay \u2192 Type Income \u2192 Save transaction \u2192 Overview",
+  "observed_after": {
+    "income_cents": 220000,
+    "expense_cents": 5000,
+    "net_cash_flow_cents": 215000,
+    "review_matches": 0
+  },
+  "income_delta_cents": 120000,
+  "method": "Actual running React app and loopback backend; browser accessibility-state observations, not inferred from API output",
+  "scope_limits": "No new mobile/dark/accessibility/Settings/insight browser pass in Phase 0; API and existing tests cover other matrix entries"
+}
