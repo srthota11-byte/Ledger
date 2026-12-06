@@ -34,3 +34,16 @@ npm run build
 ```
 
 The test suite includes a ten-row benchmark smoke run with correctness assertions and **no timing thresholds**. Benchmarks are not model evaluation, browser-render timings, or production capacity guarantees. Research planning and public metadata inspection have no effect on Ledger's automatic categorization or explicit credit review.
+
+## Publication guardrail verification
+
+The repository also has `.github/workflows/secrets.yml`, alongside `ci.yml`. Gitleaks 8.30.1 scanned the full available Git history and checked-out files locally with redaction; both commands exited 0 with no recognizable leaks. The official native macOS arm64 archive was verified against its published checksum before execution; the hosted workflow uses its separately checksum-pinned Linux artifact. [Sanitized scan record](results/publication-scan.json). No raw scanner output is committed.
+
+With the verified native 8.30.1 executable on PATH, from repository root:
+
+```bash
+gitleaks git --redact=100 --log-opts=--all --no-banner .
+gitleaks dir --redact=100 --no-banner .
+```
+
+A clean scan does not override the unresolved dependency advisories, dataset permissions, or GPU readiness gates. It is not a proof that arbitrary future datasets or screenshots are safe to publish.

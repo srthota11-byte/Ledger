@@ -26,6 +26,7 @@ Baseline `65dfb0ebdfa6f12261e0274db27dd5cfee48abfa`; checked 2026-12-06 in a fre
 | Export | Pass (API) | Three rows, exact signed decimals `1000.00`, `-50.00`, `1200.00`; existing export tests cover quoting, Unicode, spreadsheet neutralization and no mutation. |
 | Categories / merchant rules / legacy data | Pass (existing tests + inspection) | `tests/test_categories_rules.py`, `test_credit_review.py`; persistence, additive startup, precedence and kind independence. No new manual browser test of these settings in Phase 0. |
 | Recurring / duplicate decisions | Pass (existing tests + inspection) | `tests/test_review_decisions.py`; reopen, overrides, pair identity/fingerprints, missing/stale candidates, reset/delete-all. Not a new detector-quality study. |
+| Publication guardrails | Pass (scanner scope) | Full available Git history and directory scanned locally with checksum-verified native Gitleaks 8.30.1, redacted, no findings. Hosted secrets workflow also passed. No privacy/security guarantee inferred. |
 | Full accessibility / hostile local-origin security | Unverified | Existing scoped keyboard/mobile coverage is not full WCAG, screen-reader, authentication or CSRF assurance. No penetration test performed. |
 | App performance at two sizes | Pass | [Benchmark](BENCHMARK.md), per-request samples and correctness checks at 1,000/10,000 rows. No browser/network/inference/GPU latency claimed. |
 
