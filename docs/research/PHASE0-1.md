@@ -34,3 +34,25 @@ Refund clamping policy, cross-statement deduplication, accounting, model downloa
 ### Publication guardrail follow-up
 
 The import commit's application CI passed, but Gitleaks marked the fictional test's long idempotency token as a generic API key. It is not an authentication credential: it only identifies a fictional upload inside a fresh temporary database. The fixture now uses `fictional-key`. Because full-history scanning still sees the original committed test, `.gitleaksignore` records only that exact commit/file/rule/line fingerprint. No rule or whole-path exemption is added and no history is rewritten. Native Gitleaks history and directory scans are rerun with redacted findings; hosted guardrails must also pass before delivery.
+
+## Frontend development dependency remediation
+
+Reviewed current original advisories on 2026-12-07: cross-spawn [batch-file quoting](https://github.com/advisories/GHSA-ghv9-86vm-4v8m), [argument escaping](https://github.com/advisories/GHSA-m6qr-m48x-3xhh) and [command-name handling](https://github.com/advisories/GHSA-w3gc-668g-rf8f), plus [minimatch cache-key handling](https://github.com/advisories/GHSA-3924-r96c-gp9w). The first cross-spawn versions addressing all three are 7.1.1/6.0.8; minimatch's flagged 11.0.6–11.0.9 range is patched in 11.0.10. These are upstream advisory facts, not native Windows exploit-test results.
+
+Used a targeted lockfile-only update under supported Node **22.23.5** / npm **11.19.1**. npm selected the current compatible versions within the existing parent ranges:
+
+| Dependency path | Before | Installed after `npm ci` |
+|---|---:|---:|
+| eslint → cross-spawn | 7.0.6 | **7.1.2** |
+| typescript-eslint → @typescript-eslint/typescript-estree → minimatch | 11.0.9 | **11.0.11** |
+
+Only those two package records' version, resolved URL and integrity fields changed in `frontend/package-lock.json` (12 changed lines). No package path was added/removed, no direct dependency or override changed, and no runtime/frontend code was edited. eslint's separate minimatch **3.1.5** stays unchanged: it is outside the flagged v11 range. This avoids both cross-spawn 8's major upgrade and broader toolchain updates.
+
+From `frontend`, use the existing Node 22 runtime or temporarily put the pinned Node package on PATH:
+
+```bash
+npm exec --yes --package=node@22.23.5 --call 'npm update cross-spawn minimatch --package-lock-only --ignore-scripts'
+npm exec --yes --package=node@22.23.5 --call 'node --version && npm --version && npm ci && npm ls cross-spawn minimatch --all && npm audit --json && npm test && npm run lint && npm run build'
+```
+
+Fresh `npm ci` installed the resolved versions; `npm ls` verified both paths; `npm audit --json` exited **0**, reporting **0 vulnerabilities** in all severity classes. All 35 frontend tests, ESLint, TypeScript and Vite build passed. [Sanitized dependency record](results/phase0-1-dependency-remediation.json). Historical Phase 0 `dependency-audit.json` is unchanged. Native Windows is unavailable in this session and is **unverified**; macOS Node 22 and hosted Linux CI do not establish Windows runtime behavior. The existing ESLint deprecation and Node install-script notices are not remaining vulnerability findings.

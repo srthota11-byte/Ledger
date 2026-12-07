@@ -1,0 +1,64 @@
+{
+  "verified_on": "2026-12-07",
+  "runtime": {
+    "node": "22.23.5",
+    "npm": "11.19.1",
+    "platform": "macOS arm64"
+  },
+  "native_windows": "unverified; no accessible native Windows environment in this session",
+  "commands": [
+    "npm update cross-spawn minimatch --package-lock-only --ignore-scripts",
+    "npm ci",
+    "npm ls cross-spawn minimatch --all",
+    "npm audit --json",
+    "npm test",
+    "npm run lint",
+    "npm run build"
+  ],
+  "command_runtime": "npm exec --yes --package=node@22.23.5 --call <commands>",
+  "resolved_changes": [
+    {
+      "path": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+      "before": "11.0.9",
+      "after": "11.0.11",
+      "development_only": true
+    },
+    {
+      "path": "node_modules/cross-spawn",
+      "before": "7.0.6",
+      "after": "7.1.2",
+      "development_only": true
+    }
+  ],
+  "direct_dependencies_changed": false,
+  "package_paths_added_or_removed": false,
+  "remaining_eslint_minimatch": "3.1.5 (outside flagged >=11.0.6 <=11.0.9 range)",
+  "audit_before": {
+    "info": 0,
+    "low": 1,
+    "moderate": 0,
+    "high": 0,
+    "critical": 1,
+    "total": 2
+  },
+  "audit_after": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "audit_exit_code": 0,
+  "remaining_advisories": [],
+  "frontend_tests": 35,
+  "lint": "passed",
+  "production_build": "passed",
+  "original_advisories": [
+    "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+    "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
+    "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+    "https://github.com/advisories/GHSA-3924-r96c-gp9w"
+  ],
+  "selection": "Targeted updates within existing parent semver ranges; only two package version/resolved/integrity records changed. No force update, manifest change or overrides."
+}
