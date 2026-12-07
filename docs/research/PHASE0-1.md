@@ -30,3 +30,7 @@ The recorded remediation wrapper was generated with `benchmarks.verify_baseline.
 Full backend checks pass **86 tests** (82 existing + four new cases), including import/idempotency, ledger, credit review, export and benchmark smoke coverage. Frontend tests (35), lint and production build also pass under Node **22.23.5** / npm **11.19.1**, the existing supported Node major. This is API-level remediation verification; no new browser/mobile or native Windows pass is claimed.
 
 Refund clamping policy, cross-statement deduplication, accounting, model downloads/training and final-holdout work are unchanged or outside this milestone.
+
+### Publication guardrail follow-up
+
+The import commit's application CI passed, but Gitleaks marked the fictional test's long idempotency token as a generic API key. It is not an authentication credential: it only identifies a fictional upload inside a fresh temporary database. The fixture now uses `fictional-key`. Because full-history scanning still sees the original committed test, `.gitleaksignore` records only that exact commit/file/rule/line fingerprint. No rule or whole-path exemption is added and no history is rewritten. Native Gitleaks history and directory scans are rerun with redacted findings; hosted guardrails must also pass before delivery.

@@ -41,7 +41,7 @@ def test_invalid_commit_has_json_row_errors_and_no_writes(tmp_path, separate, mi
         assert len(preview.json()["rows"]) == (1 if mixed else 0)
         assert counts(database) == {"transactions": 0, "import_batches": 0}
         response = upload(
-            client, "commit", content, mapping=mapping, key="phase01-fresh-validation-key"
+            client, "commit", content, mapping=mapping, key="fictional-key"
         )
         assert response.status_code == 422
         assert response.headers["content-type"].startswith("application/json")
