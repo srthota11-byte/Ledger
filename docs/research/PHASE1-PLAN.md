@@ -20,7 +20,7 @@ Full factorial train = 8*6*3*4; development: unseen merchants = 8*2*3*4, unseen 
 
 Normalize exact descriptions via NFC/casefold/whitespace; also hash raw bytes and description+direction. Audit character 3–5-gram Jaccard >=.85 between all training/development rows. Before scoring, exclude any development candidate with normalized exact OR near overlap with train, regardless of direction, and report IDs/counts/reasons. Do not tune this threshold after results. Record masked-template intersections (merchant span and digit runs replaced) as expected shared-family evidence, not automatically call every shared template a duplicate. Within-partition repetitions/near clusters are reported; merchant grouping keeps their aliases together in training validation. Between development slices may share groups by construction; report pairwise overlap and do not treat rows as independent replications.
 
-Challenge examples are separately manually authored outside the generator and never used for training/tuning. Author checks taxonomy rationale, spans and ambiguity, plus automated schema checks. No independent human annotator is available: **every challenge label needs human review**, no adjudicated/independent-label claim. DoDataThings v2 remains unadmitted.
+Challenge examples are separately agent-authored outside the generator and never used for training/tuning. Agent author checks taxonomy rationale, spans and ambiguity, plus automated schema checks. No independent human annotator is available: **every challenge label needs human review**, no adjudicated/independent-label claim. DoDataThings v2 remains unadmitted.
 
 ## Frozen CPU recipes and reporting
 

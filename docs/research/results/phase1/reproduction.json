@@ -1,0 +1,45 @@
+{
+  "dataset_hashes": {
+    "challenge": "dfb89cd4f4b065ad99da57e2080ab7097c3c1d2b08a0cb02adfe7b44a6885764",
+    "joint": "b21104637216259018cdd1c94f4fad0239da39b30fb2a5890bfe7b11d4de4fc7",
+    "train": "915701ee3e7d4de17ad84f5c7e7e1120e9d56cfaa5c62c3fec29dcfbb07f20d6",
+    "unseen_formats": "e19d140051957aad934387e20c62a3972c18895d19860bbf2e43d337a0c6bbab",
+    "unseen_merchants": "b209be057f2ed30ab6fa1c049b13affe2b9ef8fef9c161f5642819ccd016e885"
+  },
+  "evidence": "synthetic development only",
+  "fresh_environment": "separate newly created uv environment; locked dependencies; no app packages",
+  "grouped_selection_identical": true,
+  "initial_attempt": {
+    "dataset_hashes_and_scores": "unchanged",
+    "remedy": "reran finalized source in the fresh environment; full verification passed",
+    "verification": "rejected research_inputs_sha256.run.py mismatch while implementation source was still being finalized"
+  },
+  "local_checks": {
+    "backend_ruff": "passed",
+    "backend_tests": 86,
+    "frontend_build": "passed",
+    "frontend_lint": "passed",
+    "frontend_node": "22.23.5",
+    "frontend_tests": 35,
+    "insight_focus_test": "passed on initial local suite; no flake rerun needed",
+    "research_ruff": "passed",
+    "research_tests": 21
+  },
+  "manifest_byte_identical": true,
+  "manifest_sha256": "dddd4bc399df0910980dfe28aa298064e389fb454ab894552e63c1e83cd82db2",
+  "predictions_digest": "bdc768e6f57ace5450125dd7874465c9e74fb3c1e4eac3784349b06c0ee6388a",
+  "python": "3.12.14",
+  "scope": {
+    "app_dependency_changes": false,
+    "encoder_or_llm_training": false,
+    "external_data": false,
+    "final_holdout_created_or_inspected": false,
+    "model_weight_downloads": false,
+    "personal_data": false,
+    "production_source_changes": false
+  },
+  "score_digest": "c1d3097ab6042f41d9e37c96152fcd9767a1c28fad48193c2a14092d7326faa5",
+  "scores_byte_value_identical": true,
+  "timings_excluded_from_equality": true,
+  "verified_on": "2026-12-07"
+}
