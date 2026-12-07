@@ -1,6 +1,7 @@
 import hashlib
 import json
 import math
+from dataclasses import asdict
 from datetime import date, timedelta
 
 from fastapi import (
@@ -304,7 +305,7 @@ def build_router(database: Database) -> APIRouter:
                 status_code=422,
                 detail={
                     "message": "Correct invalid rows before importing",
-                    "errors": preview.errors,
+                    "errors": [asdict(error) for error in preview.errors],
                 },
             )
         if not preview.rows:

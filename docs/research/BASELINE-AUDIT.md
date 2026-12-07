@@ -1,5 +1,7 @@
 # Application baseline audit
 
+> Historical Phase 0 baseline. The invalid-commit response is remediated in [Phase 0.1](PHASE0-1.md); original result JSON remains unchanged.
+
 Baseline `65dfb0ebdfa6f12261e0274db27dd5cfee48abfa`; checked 2026-12-06 in a fresh isolated clone. Scope: inspected implementation, locked existing checks, and repeatable API exercises on temporary file-backed SQLite. The small functional audit is executable as `uv run python -m benchmarks.verify_baseline --output ../docs/research/results/functional-baseline.json` from `backend`. Its generated scenarios are in [verify_baseline.py](../../backend/benchmarks/verify_baseline.py); exact observations are [JSON](results/functional-baseline.json). No personal database or statement was opened.
 
 ## Findings to carry forward

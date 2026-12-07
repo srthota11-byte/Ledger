@@ -42,8 +42,12 @@ def verify_imports(directory):
         assert preview["errors"][0]["field"] == "date"
         assert counts(database) == {"transactions": 0, "import_batches": 0}
         invalid_commit = upload(client, "commit", invalid, mapping=mapping)
-        # Baseline defect: HTTPException detail contains unserializable dataclass errors.
-        assert invalid_commit.status_code == 500
+        assert invalid_commit.status_code == 422
+        detail = invalid_commit.json()["detail"]
+        assert detail == {
+            "message": "Correct invalid rows before importing",
+            "errors": preview["errors"],
+        }
         assert counts(database) == {"transactions": 0, "import_batches": 0}
         valid = require(upload(client, "preview", content, mapping=mapping))
         cents = [r["amount_cents"] for r in valid["rows"]]
@@ -73,6 +77,7 @@ def verify_imports(directory):
         return {
             "invalid_preview_errors": preview["errors"],
             "invalid_commit_status": invalid_commit.status_code,
+            "invalid_commit_detail": detail,
             "writes_after_invalid_preview_and_commit": 0,
             "separate_mode_cents": cents,
             "identical_retry_response": retry,
