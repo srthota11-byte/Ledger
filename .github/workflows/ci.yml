@@ -52,3 +52,5 @@ jobs:
       - run: uv run python -m ledger_research.data --output generated
       - run: uv run python -m ledger_research.run --data generated --output results/ci.json
       - run: uv run python -m ledger_research.verify --data generated --result results/ci.json
+      - run: uv run python -m ledger_research.phase11_data --original generated --output generated/phase11
+      - run: uv run python -m ledger_research.phase11_run --original generated --diagnostic generated/phase11 --output results/phase11-ci.json --verify

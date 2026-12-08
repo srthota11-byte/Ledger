@@ -1,0 +1,885 @@
+[
+  {
+    "category_evidence_span": null,
+    "condition": "opaque",
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "no_activity_evidence",
+    "item_id": "R001",
+    "merchant_span": [
+      4,
+      10
+    ],
+    "pair_id": "triplet-08-0",
+    "proposed_category": null,
+    "proposed_evidence": [],
+    "proposed_merchant": "Pelumo",
+    "proposed_status": "insufficient",
+    "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+    "review_status": "pending",
+    "source": "diagnostic",
+    "source_id": "triplet-08-0-opaque"
+  },
+  {
+    "category_evidence_span": [
+      11,
+      25
+    ],
+    "condition": "novel_vocabulary",
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "explicit_cue",
+    "item_id": "R002",
+    "merchant_span": [
+      4,
+      10
+    ],
+    "pair_id": "triplet-08-0",
+    "proposed_category": "Shopping",
+    "proposed_evidence": [
+      {
+        "span": [
+          11,
+          25
+        ],
+        "text": "PRINTED NOVELS"
+      }
+    ],
+    "proposed_merchant": "Pelumo",
+    "proposed_status": "in_scope",
+    "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+    "review_status": "pending",
+    "source": "diagnostic",
+    "source_id": "triplet-08-0-novel_vocabulary"
+  },
+  {
+    "category_evidence_span": null,
+    "condition": null,
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "original_challenge_label; supplementary agent-proposed evidence spans",
+    "item_id": "R003",
+    "merchant_span": [
+      0,
+      16
+    ],
+    "pair_id": null,
+    "proposed_category": null,
+    "proposed_evidence": [
+      {
+        "span": [
+          5,
+          11
+        ],
+        "text": "Market"
+      },
+      {
+        "span": [
+          12,
+          16
+        ],
+        "text": "Cafe"
+      }
+    ],
+    "proposed_merchant": "Fern Market Cafe",
+    "proposed_status": "ambiguous",
+    "provenance": "Separately agent-authored development challenge v1; rationale: Prepared food versus food retail; purpose not evidenced.",
+    "review_status": "pending",
+    "source": "original_challenge",
+    "source_id": "c-08"
+  },
+  {
+    "category_evidence_span": null,
+    "condition": "opaque",
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "no_activity_evidence",
+    "item_id": "R004",
+    "merchant_span": [
+      4,
+      10
+    ],
+    "pair_id": "triplet-02-1",
+    "proposed_category": null,
+    "proposed_evidence": [],
+    "proposed_merchant": "Miveki",
+    "proposed_status": "insufficient",
+    "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+    "review_status": "pending",
+    "source": "diagnostic",
+    "source_id": "triplet-02-1-opaque"
+  },
+  {
+    "category_evidence_span": [
+      11,
+      25
+    ],
+    "condition": "novel_vocabulary",
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "explicit_cue",
+    "item_id": "R005",
+    "merchant_span": [
+      4,
+      10
+    ],
+    "pair_id": "triplet-10-1",
+    "proposed_category": "Entertainment",
+    "proposed_evidence": [
+      {
+        "span": [
+          11,
+          25
+        ],
+        "text": "FILM SCREENING"
+      }
+    ],
+    "proposed_merchant": "Pelunu",
+    "proposed_status": "in_scope",
+    "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+    "review_status": "pending",
+    "source": "diagnostic",
+    "source_id": "triplet-10-1-novel_vocabulary"
+  },
+  {
+    "category_evidence_span": [
+      11,
+      17
+    ],
+    "condition": "familiar",
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "explicit_cue",
+    "item_id": "R006",
+    "merchant_span": [
+      4,
+      10
+    ],
+    "pair_id": "triplet-10-1",
+    "proposed_category": "Entertainment",
+    "proposed_evidence": [
+      {
+        "span": [
+          11,
+          17
+        ],
+        "text": "CINEMA"
+      }
+    ],
+    "proposed_merchant": "Pelunu",
+    "proposed_status": "in_scope",
+    "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+    "review_status": "pending",
+    "source": "diagnostic",
+    "source_id": "triplet-10-1-familiar"
+  },
+  {
+    "category_evidence_span": [
+      11,
+      24
+    ],
+    "condition": "novel_vocabulary",
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "explicit_cue",
+    "item_id": "R007",
+    "merchant_span": [
+      4,
+      10
+    ],
+    "pair_id": "triplet-00-0",
+    "proposed_category": "Food and dining",
+    "proposed_evidence": [
+      {
+        "span": [
+          11,
+          24
+        ],
+        "text": "COOKED SUPPER"
+      }
+    ],
+    "proposed_merchant": "Keleki",
+    "proposed_status": "in_scope",
+    "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+    "review_status": "pending",
+    "source": "diagnostic",
+    "source_id": "triplet-00-0-novel_vocabulary"
+  },
+  {
+    "category_evidence_span": null,
+    "condition": "opaque",
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "no_activity_evidence",
+    "item_id": "R008",
+    "merchant_span": [
+      4,
+      9
+    ],
+    "pair_id": "triplet-04-2",
+    "proposed_category": null,
+    "proposed_evidence": [],
+    "proposed_merchant": "Ruviq",
+    "proposed_status": "insufficient",
+    "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+    "review_status": "pending",
+    "source": "diagnostic",
+    "source_id": "triplet-04-2-opaque"
+  },
+  {
+    "category_evidence_span": [
+      11,
+      20
+    ],
+    "condition": "familiar",
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "explicit_cue",
+    "item_id": "R009",
+    "merchant_span": [
+      4,
+      10
+    ],
+    "pair_id": "triplet-08-0",
+    "proposed_category": "Shopping",
+    "proposed_evidence": [
+      {
+        "span": [
+          11,
+          20
+        ],
+        "text": "BOOKSTORE"
+      }
+    ],
+    "proposed_merchant": "Pelumo",
+    "proposed_status": "in_scope",
+    "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+    "review_status": "pending",
+    "source": "diagnostic",
+    "source_id": "triplet-08-0-familiar"
+  },
+  {
+    "category_evidence_span": [
+      10,
+      32
+    ],
+    "condition": "novel_vocabulary",
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "explicit_cue",
+    "item_id": "R010",
+    "merchant_span": [
+      4,
+      9
+    ],
+    "pair_id": "triplet-12-2",
+    "proposed_category": "Healthcare",
+    "proposed_evidence": [
+      {
+        "span": [
+          10,
+          32
+        ],
+        "text": "prescription medicines"
+      }
+    ],
+    "proposed_merchant": "Zaniq",
+    "proposed_status": "in_scope",
+    "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+    "review_status": "pending",
+    "source": "diagnostic",
+    "source_id": "triplet-12-2-novel_vocabulary"
+  },
+  {
+    "category_evidence_span": null,
+    "condition": "opaque",
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "no_activity_evidence",
+    "item_id": "R011",
+    "merchant_span": [
+      8,
+      14
+    ],
+    "pair_id": "triplet-06-3",
+    "proposed_category": null,
+    "proposed_evidence": [],
+    "proposed_merchant": "Kelumo",
+    "proposed_status": "insufficient",
+    "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+    "review_status": "pending",
+    "source": "diagnostic",
+    "source_id": "triplet-06-3-opaque"
+  },
+  {
+    "category_evidence_span": [
+      10,
+      18
+    ],
+    "condition": "familiar",
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "explicit_cue",
+    "item_id": "R012",
+    "merchant_span": [
+      4,
+      9
+    ],
+    "pair_id": "triplet-04-2",
+    "proposed_category": "Utilities",
+    "proposed_evidence": [
+      {
+        "span": [
+          10,
+          18
+        ],
+        "text": "Electric"
+      }
+    ],
+    "proposed_merchant": "Ruviq",
+    "proposed_status": "in_scope",
+    "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+    "review_status": "pending",
+    "source": "diagnostic",
+    "source_id": "triplet-04-2-familiar"
+  },
+  {
+    "category_evidence_span": null,
+    "condition": null,
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "original_challenge_label; supplementary agent-proposed evidence spans",
+    "item_id": "R013",
+    "merchant_span": [
+      0,
+      23
+    ],
+    "pair_id": null,
+    "proposed_category": null,
+    "proposed_evidence": [
+      {
+        "span": [
+          6,
+          11
+        ],
+        "text": "Books"
+      },
+      {
+        "span": [
+          16,
+          23
+        ],
+        "text": "Classes"
+      }
+    ],
+    "proposed_merchant": "Orbit Books and Classes",
+    "proposed_status": "ambiguous",
+    "provenance": "Separately agent-authored development challenge v1; rationale: Goods versus instruction; no line item.",
+    "review_status": "pending",
+    "source": "original_challenge",
+    "source_id": "c-09"
+  },
+  {
+    "category_evidence_span": null,
+    "condition": "opaque",
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "no_activity_evidence",
+    "item_id": "R014",
+    "merchant_span": [
+      4,
+      10
+    ],
+    "pair_id": "triplet-10-1",
+    "proposed_category": null,
+    "proposed_evidence": [],
+    "proposed_merchant": "Pelunu",
+    "proposed_status": "insufficient",
+    "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+    "review_status": "pending",
+    "source": "diagnostic",
+    "source_id": "triplet-10-1-opaque"
+  },
+  {
+    "category_evidence_span": null,
+    "condition": null,
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "original_challenge_label; supplementary agent-proposed evidence spans",
+    "item_id": "R015",
+    "merchant_span": [
+      6,
+      31
+    ],
+    "pair_id": null,
+    "proposed_category": null,
+    "proposed_evidence": [
+      {
+        "span": [
+          12,
+          31
+        ],
+        "text": "Property Management"
+      }
+    ],
+    "proposed_merchant": "Amber Property Management",
+    "proposed_status": "out_of_scope",
+    "provenance": "Separately agent-authored development challenge v1; rationale: Housing excluded from scoped eight labels.",
+    "review_status": "pending",
+    "source": "original_challenge",
+    "source_id": "c-12"
+  },
+  {
+    "category_evidence_span": [
+      10,
+      31
+    ],
+    "condition": "novel_vocabulary",
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "explicit_cue",
+    "item_id": "R016",
+    "merchant_span": [
+      4,
+      9
+    ],
+    "pair_id": "triplet-04-2",
+    "proposed_category": "Utilities",
+    "proposed_evidence": [
+      {
+        "span": [
+          10,
+          31
+        ],
+        "text": "household electricity"
+      }
+    ],
+    "proposed_merchant": "Ruviq",
+    "proposed_status": "in_scope",
+    "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+    "review_status": "pending",
+    "source": "diagnostic",
+    "source_id": "triplet-04-2-novel_vocabulary"
+  },
+  {
+    "category_evidence_span": null,
+    "condition": null,
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "original_challenge_label; supplementary agent-proposed evidence spans",
+    "item_id": "R017",
+    "merchant_span": [
+      5,
+      20
+    ],
+    "pair_id": null,
+    "proposed_category": "Shopping",
+    "proposed_evidence": [
+      {
+        "span": [
+          12,
+          20
+        ],
+        "text": "Hardware"
+      }
+    ],
+    "proposed_merchant": "Velvet Hardware",
+    "proposed_status": "in_scope",
+    "provenance": "Separately agent-authored development challenge v1; rationale: Goods retailer under authored assumption.",
+    "review_status": "pending",
+    "source": "original_challenge",
+    "source_id": "c-04"
+  },
+  {
+    "category_evidence_span": null,
+    "condition": null,
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "original_challenge_label; supplementary agent-proposed evidence spans",
+    "item_id": "R018",
+    "merchant_span": [
+      7,
+      20
+    ],
+    "pair_id": null,
+    "proposed_category": "Food and dining",
+    "proposed_evidence": [
+      {
+        "span": [
+          16,
+          20
+        ],
+        "text": "Café"
+      }
+    ],
+    "proposed_merchant": "Marigold Café",
+    "proposed_status": "in_scope",
+    "provenance": "Separately agent-authored development challenge v1; rationale: Prepared drinks at a cafe; accented merchant spelling retained.",
+    "review_status": "pending",
+    "source": "original_challenge",
+    "source_id": "c-00"
+  },
+  {
+    "category_evidence_span": [
+      10,
+      18
+    ],
+    "condition": "familiar",
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "explicit_cue",
+    "item_id": "R019",
+    "merchant_span": [
+      4,
+      9
+    ],
+    "pair_id": "triplet-12-2",
+    "proposed_category": "Healthcare",
+    "proposed_evidence": [
+      {
+        "span": [
+          10,
+          18
+        ],
+        "text": "Pharmacy"
+      }
+    ],
+    "proposed_merchant": "Zaniq",
+    "proposed_status": "in_scope",
+    "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+    "review_status": "pending",
+    "source": "diagnostic",
+    "source_id": "triplet-12-2-familiar"
+  },
+  {
+    "category_evidence_span": [
+      15,
+      22
+    ],
+    "condition": "familiar",
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "explicit_cue",
+    "item_id": "R020",
+    "merchant_span": [
+      8,
+      14
+    ],
+    "pair_id": "triplet-14-3",
+    "proposed_category": "Education",
+    "proposed_evidence": [
+      {
+        "span": [
+          15,
+          22
+        ],
+        "text": "TUITION"
+      }
+    ],
+    "proposed_merchant": "Zaneki",
+    "proposed_status": "in_scope",
+    "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+    "review_status": "pending",
+    "source": "diagnostic",
+    "source_id": "triplet-14-3-familiar"
+  },
+  {
+    "category_evidence_span": [
+      11,
+      15
+    ],
+    "condition": "familiar",
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "explicit_cue",
+    "item_id": "R021",
+    "merchant_span": [
+      4,
+      10
+    ],
+    "pair_id": "triplet-00-0",
+    "proposed_category": "Food and dining",
+    "proposed_evidence": [
+      {
+        "span": [
+          11,
+          15
+        ],
+        "text": "CAFE"
+      }
+    ],
+    "proposed_merchant": "Keleki",
+    "proposed_status": "in_scope",
+    "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+    "review_status": "pending",
+    "source": "diagnostic",
+    "source_id": "triplet-00-0-familiar"
+  },
+  {
+    "category_evidence_span": null,
+    "condition": "opaque",
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "no_activity_evidence",
+    "item_id": "R022",
+    "merchant_span": [
+      4,
+      10
+    ],
+    "pair_id": "triplet-00-0",
+    "proposed_category": null,
+    "proposed_evidence": [],
+    "proposed_merchant": "Keleki",
+    "proposed_status": "insufficient",
+    "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+    "review_status": "pending",
+    "source": "diagnostic",
+    "source_id": "triplet-00-0-opaque"
+  },
+  {
+    "category_evidence_span": null,
+    "condition": "opaque",
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "no_activity_evidence",
+    "item_id": "R023",
+    "merchant_span": [
+      8,
+      14
+    ],
+    "pair_id": "triplet-14-3",
+    "proposed_category": null,
+    "proposed_evidence": [],
+    "proposed_merchant": "Zaneki",
+    "proposed_status": "insufficient",
+    "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+    "review_status": "pending",
+    "source": "diagnostic",
+    "source_id": "triplet-14-3-opaque"
+  },
+  {
+    "category_evidence_span": null,
+    "condition": null,
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "no_activity_evidence",
+    "item_id": "R024",
+    "merchant_span": null,
+    "pair_id": null,
+    "proposed_category": null,
+    "proposed_evidence": [],
+    "proposed_merchant": null,
+    "proposed_status": "insufficient",
+    "provenance": "Separately agent-authored development challenge v1; rationale: Ambiguous credit description does not justify category or kind.",
+    "review_status": "pending",
+    "source": "original_challenge",
+    "source_id": "c-17"
+  },
+  {
+    "category_evidence_span": [
+      15,
+      31
+    ],
+    "condition": "novel_vocabulary",
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "explicit_cue",
+    "item_id": "R025",
+    "merchant_span": [
+      8,
+      14
+    ],
+    "pair_id": "triplet-06-3",
+    "proposed_category": "Transportation",
+    "proposed_evidence": [
+      {
+        "span": [
+          15,
+          31
+        ],
+        "text": "vehicle garaging"
+      }
+    ],
+    "proposed_merchant": "Kelumo",
+    "proposed_status": "in_scope",
+    "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+    "review_status": "pending",
+    "source": "diagnostic",
+    "source_id": "triplet-06-3-novel_vocabulary"
+  },
+  {
+    "category_evidence_span": null,
+    "condition": "opaque",
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "no_activity_evidence",
+    "item_id": "R026",
+    "merchant_span": [
+      4,
+      9
+    ],
+    "pair_id": "triplet-12-2",
+    "proposed_category": null,
+    "proposed_evidence": [],
+    "proposed_merchant": "Zaniq",
+    "proposed_status": "insufficient",
+    "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+    "review_status": "pending",
+    "source": "diagnostic",
+    "source_id": "triplet-12-2-opaque"
+  },
+  {
+    "category_evidence_span": null,
+    "condition": null,
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "original_challenge_label; supplementary agent-proposed evidence spans",
+    "item_id": "R027",
+    "merchant_span": [
+      15,
+      28
+    ],
+    "pair_id": null,
+    "proposed_category": "Education",
+    "proposed_evidence": [
+      {
+        "span": [
+          20,
+          28
+        ],
+        "text": "Tutoring"
+      }
+    ],
+    "proposed_merchant": "Lark Tutoring",
+    "proposed_status": "in_scope",
+    "provenance": "Separately agent-authored development challenge v1; rationale: Instruction provider under authored assumption.",
+    "review_status": "pending",
+    "source": "original_challenge",
+    "source_id": "c-07"
+  },
+  {
+    "category_evidence_span": [
+      11,
+      27
+    ],
+    "condition": "novel_vocabulary",
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "explicit_cue",
+    "item_id": "R028",
+    "merchant_span": [
+      4,
+      10
+    ],
+    "pair_id": "triplet-02-1",
+    "proposed_category": "Groceries",
+    "proposed_evidence": [
+      {
+        "span": [
+          11,
+          27
+        ],
+        "text": "fresh vegetables"
+      }
+    ],
+    "proposed_merchant": "Miveki",
+    "proposed_status": "in_scope",
+    "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+    "review_status": "pending",
+    "source": "diagnostic",
+    "source_id": "triplet-02-1-novel_vocabulary"
+  },
+  {
+    "category_evidence_span": [
+      15,
+      35
+    ],
+    "condition": "novel_vocabulary",
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "explicit_cue",
+    "item_id": "R029",
+    "merchant_span": [
+      8,
+      14
+    ],
+    "pair_id": "triplet-14-3",
+    "proposed_category": "Education",
+    "proposed_evidence": [
+      {
+        "span": [
+          15,
+          35
+        ],
+        "text": "ACADEMIC INSTRUCTION"
+      }
+    ],
+    "proposed_merchant": "Zaneki",
+    "proposed_status": "in_scope",
+    "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+    "review_status": "pending",
+    "source": "diagnostic",
+    "source_id": "triplet-14-3-novel_vocabulary"
+  },
+  {
+    "category_evidence_span": [
+      11,
+      17
+    ],
+    "condition": "familiar",
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "explicit_cue",
+    "item_id": "R030",
+    "merchant_span": [
+      4,
+      10
+    ],
+    "pair_id": "triplet-02-1",
+    "proposed_category": "Groceries",
+    "proposed_evidence": [
+      {
+        "span": [
+          11,
+          17
+        ],
+        "text": "Market"
+      }
+    ],
+    "proposed_merchant": "Miveki",
+    "proposed_status": "in_scope",
+    "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+    "review_status": "pending",
+    "source": "diagnostic",
+    "source_id": "triplet-02-1-familiar"
+  },
+  {
+    "category_evidence_span": null,
+    "condition": null,
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "original_challenge_label; supplementary agent-proposed evidence spans",
+    "item_id": "R031",
+    "merchant_span": [
+      9,
+      25
+    ],
+    "pair_id": null,
+    "proposed_category": "Transportation",
+    "proposed_evidence": [
+      {
+        "span": [
+          18,
+          25
+        ],
+        "text": "Transit"
+      }
+    ],
+    "proposed_merchant": "Moonrise Transit",
+    "proposed_status": "in_scope",
+    "provenance": "Separately agent-authored development challenge v1; rationale: Transit provider; METRO wrapper is not merchant.",
+    "review_status": "pending",
+    "source": "original_challenge",
+    "source_id": "c-03"
+  },
+  {
+    "category_evidence_span": [
+      15,
+      22
+    ],
+    "condition": "familiar",
+    "evidence_authorship": "agent proposal; independent review pending",
+    "evidence_status": "explicit_cue",
+    "item_id": "R032",
+    "merchant_span": [
+      8,
+      14
+    ],
+    "pair_id": "triplet-06-3",
+    "proposed_category": "Transportation",
+    "proposed_evidence": [
+      {
+        "span": [
+          15,
+          22
+        ],
+        "text": "Parking"
+      }
+    ],
+    "proposed_merchant": "Kelumo",
+    "proposed_status": "in_scope",
+    "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+    "review_status": "pending",
+    "source": "diagnostic",
+    "source_id": "triplet-06-3-familiar"
+  }
+]

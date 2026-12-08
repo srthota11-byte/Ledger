@@ -1,0 +1,162 @@
+[
+  {
+    "description": "SQ *PELUMO #6184 CA",
+    "direction": "debit",
+    "item_id": "R001"
+  },
+  {
+    "description": "SQ *PELUMO PRINTED NOVELS #6184 CA",
+    "direction": "debit",
+    "item_id": "R002"
+  },
+  {
+    "description": "Fern Market Cafe",
+    "direction": "debit",
+    "item_id": "R003"
+  },
+  {
+    "description": "POS Miveki 9109 NY",
+    "direction": "credit",
+    "item_id": "R004"
+  },
+  {
+    "description": "POS PELUNU FILM SCREENING 6733 NY",
+    "direction": "credit",
+    "item_id": "R005"
+  },
+  {
+    "description": "POS PELUNU CINEMA 6733 NY",
+    "direction": "credit",
+    "item_id": "R006"
+  },
+  {
+    "description": "SQ *KELEKI COOKED SUPPER #4264 CA",
+    "direction": "debit",
+    "item_id": "R007"
+  },
+  {
+    "description": "TST-Ruviq #7414 TX",
+    "direction": "debit",
+    "item_id": "R008"
+  },
+  {
+    "description": "SQ *PELUMO BOOKSTORE #6184 CA",
+    "direction": "debit",
+    "item_id": "R009"
+  },
+  {
+    "description": "TST-Zaniq prescription medicines #6710 TX",
+    "direction": "debit",
+    "item_id": "R010"
+  },
+  {
+    "description": "PAYPAL *Kelumo 9843 ONLINE",
+    "direction": "credit",
+    "item_id": "R011"
+  },
+  {
+    "description": "TST-Ruviq Electric #7414 TX",
+    "direction": "debit",
+    "item_id": "R012"
+  },
+  {
+    "description": "Orbit Books and Classes",
+    "direction": "credit",
+    "item_id": "R013"
+  },
+  {
+    "description": "POS PELUNU 6733 NY",
+    "direction": "credit",
+    "item_id": "R014"
+  },
+  {
+    "description": "BILL: Amber Property Management",
+    "direction": "debit",
+    "item_id": "R015"
+  },
+  {
+    "description": "TST-Ruviq household electricity #7414 TX",
+    "direction": "debit",
+    "item_id": "R016"
+  },
+  {
+    "description": "WEB: Velvet Hardware, branch 7",
+    "direction": "debit",
+    "item_id": "R017"
+  },
+  {
+    "description": "CARD / Marigold Café / ONLINE",
+    "direction": "debit",
+    "item_id": "R018"
+  },
+  {
+    "description": "TST-Zaniq Pharmacy #6710 TX",
+    "direction": "debit",
+    "item_id": "R019"
+  },
+  {
+    "description": "PAYPAL *ZANEKI TUITION 2940 ONLINE",
+    "direction": "credit",
+    "item_id": "R020"
+  },
+  {
+    "description": "SQ *KELEKI CAFE #4264 CA",
+    "direction": "debit",
+    "item_id": "R021"
+  },
+  {
+    "description": "SQ *KELEKI #4264 CA",
+    "direction": "debit",
+    "item_id": "R022"
+  },
+  {
+    "description": "PAYPAL *ZANEKI 2940 ONLINE",
+    "direction": "credit",
+    "item_id": "R023"
+  },
+  {
+    "description": "Fictional Pay",
+    "direction": "credit",
+    "item_id": "R024"
+  },
+  {
+    "description": "PAYPAL *Kelumo vehicle garaging 9843 ONLINE",
+    "direction": "credit",
+    "item_id": "R025"
+  },
+  {
+    "description": "TST-Zaniq #6710 TX",
+    "direction": "debit",
+    "item_id": "R026"
+  },
+  {
+    "description": "CLASS PAYMENT: Lark Tutoring",
+    "direction": "credit",
+    "item_id": "R027"
+  },
+  {
+    "description": "POS Miveki fresh vegetables 9109 NY",
+    "direction": "credit",
+    "item_id": "R028"
+  },
+  {
+    "description": "PAYPAL *ZANEKI ACADEMIC INSTRUCTION 2940 ONLINE",
+    "direction": "credit",
+    "item_id": "R029"
+  },
+  {
+    "description": "POS Miveki Market 9109 NY",
+    "direction": "credit",
+    "item_id": "R030"
+  },
+  {
+    "description": "METRO ** Moonrise Transit **",
+    "direction": "credit",
+    "item_id": "R031"
+  },
+  {
+    "description": "PAYPAL *Kelumo Parking 9843 ONLINE",
+    "direction": "credit",
+    "item_id": "R032"
+  }
+]

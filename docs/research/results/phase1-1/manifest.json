@@ -1,0 +1,320 @@
+{
+  "artifact_sha256": [
+    {
+      "file": "diagnostic.jsonl",
+      "sha256": "294f24a39ced7680b9e2eeaff70fdb76520e3e2c2c624e1967223bf643a6a281"
+    },
+    {
+      "file": "review-inputs.json",
+      "sha256": "36756b83818f7db6d99818b3c9bb929acea6e50bb6d4b09dd5a7e94c308efdb6"
+    },
+    {
+      "file": "answer-key.json",
+      "sha256": "07d61427d8bcd1c3b7fb07028e01a42243fefcff4e05d6053cb4c45eeb49b080"
+    },
+    {
+      "file": "review-packet.md",
+      "sha256": "ec594e726f061253d44167e0ff89cdace8b7a7188f9f670b14d43802e89f25ec"
+    }
+  ],
+  "counts": {
+    "familiar": {
+      "classifiable_rows": 64,
+      "direction_support": {
+        "credit": 32,
+        "debit": 32
+      },
+      "gold_class_support": {
+        "Education": 8,
+        "Entertainment": 8,
+        "Food and dining": 8,
+        "Groceries": 8,
+        "Healthcare": 8,
+        "Shopping": 8,
+        "Transportation": 8,
+        "Utilities": 8
+      },
+      "intended_sampling_strata": {
+        "Education": 8,
+        "Entertainment": 8,
+        "Food and dining": 8,
+        "Groceries": 8,
+        "Healthcare": 8,
+        "Shopping": 8,
+        "Transportation": 8,
+        "Utilities": 8
+      },
+      "rows": 64,
+      "wrapper_support": {
+        "format-0": 16,
+        "format-1": 16,
+        "format-2": 16,
+        "format-3": 16
+      }
+    },
+    "novel_vocabulary": {
+      "classifiable_rows": 64,
+      "direction_support": {
+        "credit": 32,
+        "debit": 32
+      },
+      "gold_class_support": {
+        "Education": 8,
+        "Entertainment": 8,
+        "Food and dining": 8,
+        "Groceries": 8,
+        "Healthcare": 8,
+        "Shopping": 8,
+        "Transportation": 8,
+        "Utilities": 8
+      },
+      "intended_sampling_strata": {
+        "Education": 8,
+        "Entertainment": 8,
+        "Food and dining": 8,
+        "Groceries": 8,
+        "Healthcare": 8,
+        "Shopping": 8,
+        "Transportation": 8,
+        "Utilities": 8
+      },
+      "rows": 64,
+      "wrapper_support": {
+        "format-0": 16,
+        "format-1": 16,
+        "format-2": 16,
+        "format-3": 16
+      }
+    },
+    "opaque": {
+      "classifiable_rows": 0,
+      "direction_support": {
+        "credit": 32,
+        "debit": 32
+      },
+      "gold_class_support": {},
+      "intended_sampling_strata": {
+        "Education": 8,
+        "Entertainment": 8,
+        "Food and dining": 8,
+        "Groceries": 8,
+        "Healthcare": 8,
+        "Shopping": 8,
+        "Transportation": 8,
+        "Utilities": 8
+      },
+      "rows": 64,
+      "wrapper_support": {
+        "format-0": 16,
+        "format-1": 16,
+        "format-2": 16,
+        "format-3": 16
+      }
+    }
+  },
+  "cue_inventory": [
+    {
+      "category": "Food and dining",
+      "familiar": "Cafe",
+      "novel": "cooked supper",
+      "novel_char_gram_train_overlap_fraction": 0.26666666666666666,
+      "novel_word_overlap": []
+    },
+    {
+      "category": "Food and dining",
+      "familiar": "Restaurant",
+      "novel": "served brunch",
+      "novel_char_gram_train_overlap_fraction": 0.06666666666666667,
+      "novel_word_overlap": []
+    },
+    {
+      "category": "Groceries",
+      "familiar": "Market",
+      "novel": "fresh vegetables",
+      "novel_char_gram_train_overlap_fraction": 0.05128205128205128,
+      "novel_word_overlap": []
+    },
+    {
+      "category": "Groceries",
+      "familiar": "Produce",
+      "novel": "fruit stall",
+      "novel_char_gram_train_overlap_fraction": 0.16666666666666666,
+      "novel_word_overlap": []
+    },
+    {
+      "category": "Utilities",
+      "familiar": "Electric",
+      "novel": "household electricity",
+      "novel_char_gram_train_overlap_fraction": 0.35185185185185186,
+      "novel_word_overlap": []
+    },
+    {
+      "category": "Utilities",
+      "familiar": "Water",
+      "novel": "domestic sewerage",
+      "novel_char_gram_train_overlap_fraction": 0.14285714285714285,
+      "novel_word_overlap": []
+    },
+    {
+      "category": "Transportation",
+      "familiar": "Parking",
+      "novel": "vehicle garaging",
+      "novel_char_gram_train_overlap_fraction": 0.07692307692307693,
+      "novel_word_overlap": []
+    },
+    {
+      "category": "Transportation",
+      "familiar": "Taxi",
+      "novel": "passenger rides",
+      "novel_char_gram_train_overlap_fraction": 0.05555555555555555,
+      "novel_word_overlap": []
+    },
+    {
+      "category": "Shopping",
+      "familiar": "Bookstore",
+      "novel": "printed novels",
+      "novel_char_gram_train_overlap_fraction": 0.15151515151515152,
+      "novel_word_overlap": []
+    },
+    {
+      "category": "Shopping",
+      "familiar": "Hardware",
+      "novel": "household tools",
+      "novel_char_gram_train_overlap_fraction": 0.05555555555555555,
+      "novel_word_overlap": []
+    },
+    {
+      "category": "Entertainment",
+      "familiar": "Cinema",
+      "novel": "film screening",
+      "novel_char_gram_train_overlap_fraction": 0.15151515151515152,
+      "novel_word_overlap": []
+    },
+    {
+      "category": "Entertainment",
+      "familiar": "Arcade",
+      "novel": "interactive amusements",
+      "novel_char_gram_train_overlap_fraction": 0.17543859649122806,
+      "novel_word_overlap": []
+    },
+    {
+      "category": "Healthcare",
+      "familiar": "Pharmacy",
+      "novel": "prescription medicines",
+      "novel_char_gram_train_overlap_fraction": 0.3333333333333333,
+      "novel_word_overlap": []
+    },
+    {
+      "category": "Healthcare",
+      "familiar": "Dental",
+      "novel": "tooth treatment",
+      "novel_char_gram_train_overlap_fraction": 0.08333333333333333,
+      "novel_word_overlap": []
+    },
+    {
+      "category": "Education",
+      "familiar": "Tuition",
+      "novel": "academic instruction",
+      "novel_char_gram_train_overlap_fraction": 0.27450980392156865,
+      "novel_word_overlap": []
+    },
+    {
+      "category": "Education",
+      "familiar": "Tutoring",
+      "novel": "pupil coaching",
+      "novel_char_gram_train_overlap_fraction": 0.2727272727272727,
+      "novel_word_overlap": []
+    }
+  ],
+  "evidence": "supplemental synthetic development; author-proposed labels; review pending",
+  "human_review": "pending; no independent labels submitted",
+  "matched_triplets": 64,
+  "merchant_groups": 16,
+  "original_overlap": {
+    "challenge": {
+      "affected_left_ids": [],
+      "alias_group_id_intersection": [],
+      "direction_exact_pairs": 0,
+      "format_family_id_intersection": [],
+      "masked_template_intersection": [],
+      "merchant_id_intersection": [],
+      "near_pairs_ge_085": 0,
+      "normalized_pairs": 0,
+      "raw_pairs": 0
+    },
+    "joint": {
+      "affected_left_ids": [],
+      "alias_group_id_intersection": [],
+      "direction_exact_pairs": 0,
+      "format_family_id_intersection": [],
+      "masked_template_intersection": [],
+      "merchant_id_intersection": [],
+      "near_pairs_ge_085": 0,
+      "normalized_pairs": 0,
+      "raw_pairs": 0
+    },
+    "train": {
+      "affected_left_ids": [],
+      "alias_group_id_intersection": [],
+      "direction_exact_pairs": 0,
+      "format_family_id_intersection": [
+        "format-0",
+        "format-1",
+        "format-2",
+        "format-3"
+      ],
+      "masked_template_intersection": [
+        "paypal *<merchant> <number> online",
+        "pos <merchant> <number> ny",
+        "sq *<merchant> #<number> ca",
+        "tst-<merchant> #<number> tx"
+      ],
+      "merchant_id_intersection": [],
+      "near_pairs_ge_085": 0,
+      "normalized_pairs": 0,
+      "raw_pairs": 0
+    },
+    "unseen_formats": {
+      "affected_left_ids": [],
+      "alias_group_id_intersection": [],
+      "direction_exact_pairs": 0,
+      "format_family_id_intersection": [],
+      "masked_template_intersection": [],
+      "merchant_id_intersection": [],
+      "near_pairs_ge_085": 0,
+      "normalized_pairs": 0,
+      "raw_pairs": 0
+    },
+    "unseen_merchants": {
+      "affected_left_ids": [],
+      "alias_group_id_intersection": [],
+      "direction_exact_pairs": 0,
+      "format_family_id_intersection": [
+        "format-0",
+        "format-1",
+        "format-2",
+        "format-3"
+      ],
+      "masked_template_intersection": [
+        "paypal *<merchant> <number> online",
+        "pos <merchant> <number> ny",
+        "sq *<merchant> #<number> ca",
+        "tst-<merchant> #<number> tx"
+      ],
+      "merchant_id_intersection": [],
+      "near_pairs_ge_085": 0,
+      "normalized_pairs": 0,
+      "raw_pairs": 0
+    }
+  },
+  "review_items": 32,
+  "rows": 192,
+  "schema_version": 1,
+  "seed": 20261207,
+  "source_sha256": {
+    "diagnostic_generator": "6dd3ed96241ba86e970bbd16dedc39f22800e28c1dbfda7f3c96146f97359703",
+    "frozen_plan": "0f25e0d427de4ace394ec7f11ce8657e6ea1eaff32e92f714bbc1e1a63e4627c",
+    "original_manifest": "dddd4bc399df0910980dfe28aa298064e389fb454ab894552e63c1e83cd82db2"
+  },
+  "taxonomy": "ledger-spend-8-v1"
+}

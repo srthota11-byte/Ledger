@@ -1,0 +1,78 @@
+{
+  "artifact_sha256": [
+    {
+      "file": "answer-key.json",
+      "sha256": "07d61427d8bcd1c3b7fb07028e01a42243fefcff4e05d6053cb4c45eeb49b080"
+    },
+    {
+      "file": "diagnostic.jsonl",
+      "sha256": "294f24a39ced7680b9e2eeaff70fdb76520e3e2c2c624e1967223bf643a6a281"
+    },
+    {
+      "file": "manifest.json",
+      "sha256": "ead38a27399f6d735697185be1a424d6d8bf29d1671d3c0cdc3a4e4d638b48d3"
+    },
+    {
+      "file": "results.json",
+      "sha256": "b083846dbd36ed67da48f197096b3db2f66b64f7ccad67587f26b835a3a6b658"
+    },
+    {
+      "file": "review-inputs.json",
+      "sha256": "36756b83818f7db6d99818b3c9bb929acea6e50bb6d4b09dd5a7e94c308efdb6"
+    },
+    {
+      "file": "review-packet.md",
+      "sha256": "ec594e726f061253d44167e0ff89cdace8b7a7188f9f670b14d43802e89f25ec"
+    }
+  ],
+  "base": "b527adc3e4166e8b7b08bcf4fa16ba34b4310111",
+  "evidence": "synthetic supplemental development; proposed labels; human review pending",
+  "historical": {
+    "original_all_seeds_metrics_and_grouped_selections_reproduced": true,
+    "original_five_data_hashes_reproduced": true,
+    "original_score_digest": "c1d3097ab6042f41d9e37c96152fcd9767a1c28fad48193c2a14092d7326faa5",
+    "original_sources_fixtures_and_results_unchanged": true
+  },
+  "local_checks": {
+    "backend_ruff": "passed",
+    "backend_tests": 86,
+    "frontend_build": "passed",
+    "frontend_lint": "passed",
+    "frontend_node": "22.23.5",
+    "frontend_tests": 35,
+    "insight_focus_test": "passed initial local suite; no flake rerun",
+    "research_ruff": "passed",
+    "research_tests": 35,
+    "supplemental_tests": 14
+  },
+  "pinned_environment": {
+    "app_and_research_dependencies_changed": false,
+    "joblib": "1.5.2",
+    "numpy": "2.3.5",
+    "python": "3.12.14",
+    "scikit_learn": "1.7.2",
+    "scipy": "1.16.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "pre_scoring_plan_commit": "c31cfec",
+  "publication_preflight": {
+    "data_and_scores_changed": false,
+    "initial_findings": "three checksum false positives: answer-key filename adjacent to SHA-256 values",
+    "remediation": "separate filename and sha256 fields in checksum records; no scanner suppression"
+  },
+  "reproduction": {
+    "complete_results_identical": true,
+    "data_manifest_packet_key_byte_identical": true,
+    "second_output_directory": true,
+    "supplemental_score_digest": "25e5f4e11760c237341afcc941226a963ab8eee66987f40906175c03d3e97d70"
+  },
+  "scope": {
+    "app_integration": false,
+    "encoder_or_llm_download_or_training": false,
+    "external_corpus_used": false,
+    "final_holdout_created_or_accessed": false,
+    "independent_human_review": "pending",
+    "production_changes": false
+  },
+  "verified_on": "2026-12-07"
+}

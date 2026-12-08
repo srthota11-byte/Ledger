@@ -2,7 +2,9 @@
 
 > Historical Phase 0 baseline. The invalid-commit response and flagged frontend dependencies are remediated in [Phase 0.1](PHASE0-1.md); original result JSON remains unchanged.
 
-**Current research:** [Phase 1 synthetic dataset and CPU results](PHASE1.md), with its [frozen first-experiment plan](PHASE1-PLAN.md). No candidate meets the integration gate. Production behavior and master remain unchanged.
+**Current diagnostic:** [Phase 1.1 matched cue diagnostic and blind review packet](PHASE1-1.md). Review is pending; the fitted policy is unchanged.
+
+**Phase 1 research:** [Phase 1 synthetic dataset and CPU results](PHASE1.md), with its [frozen first-experiment plan](PHASE1-PLAN.md). No candidate meets the integration gate. Production behavior and master remain unchanged.
 
 The sections below describe historical Phase 0, not Phase 1 execution. This is an audit and a measurement baseline, not an AI release. Application baseline: **65dfb0ebdfa6f12261e0274db27dd5cfee48abfa**, current remote master when fetched on 2026-12-06. The repository remains private. No production behavior, endpoints, schema, dependencies or training stack changed. No models were run or trained; no weights or final holdout were downloaded, created or inspected.
 
