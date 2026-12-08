@@ -1,0 +1,2594 @@
+[
+  {
+    "alias_group_id": "cal13-m-0",
+    "category": "Food and dining",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      18
+    ],
+    "description": "SQ *Grevalune Cafe #8314 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-00-0",
+    "merchant_id": "cal13-m-0",
+    "merchant_name": "Grevalune",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-0",
+    "category": "Food and dining",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      18
+    ],
+    "description": "POS Grevalune Cafe 6207 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-00-1",
+    "merchant_id": "cal13-m-0",
+    "merchant_name": "Grevalune",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-0",
+    "category": "Food and dining",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      18
+    ],
+    "description": "TST-Grevalune Cafe #3548 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-00-2",
+    "merchant_id": "cal13-m-0",
+    "merchant_name": "Grevalune",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-0",
+    "category": "Food and dining",
+    "category_status": "in_scope",
+    "cue_span": [
+      18,
+      22
+    ],
+    "description": "PAYPAL *Grevalune Cafe 1915 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-00-3",
+    "merchant_id": "cal13-m-0",
+    "merchant_name": "Grevalune",
+    "merchant_span": [
+      8,
+      17
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-1",
+    "category": "Food and dining",
+    "category_status": "in_scope",
+    "cue_span": [
+      13,
+      23
+    ],
+    "description": "SQ *Luvemori Restaurant #3853 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-01-0",
+    "merchant_id": "cal13-m-1",
+    "merchant_name": "Luvemori",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-1",
+    "category": "Food and dining",
+    "category_status": "in_scope",
+    "cue_span": [
+      13,
+      23
+    ],
+    "description": "POS Luvemori Restaurant 1475 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-01-1",
+    "merchant_id": "cal13-m-1",
+    "merchant_name": "Luvemori",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-1",
+    "category": "Food and dining",
+    "category_status": "in_scope",
+    "cue_span": [
+      13,
+      23
+    ],
+    "description": "TST-Luvemori Restaurant #3819 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-01-2",
+    "merchant_id": "cal13-m-1",
+    "merchant_name": "Luvemori",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-1",
+    "category": "Food and dining",
+    "category_status": "in_scope",
+    "cue_span": [
+      17,
+      27
+    ],
+    "description": "PAYPAL *Luvemori Restaurant 6554 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-01-3",
+    "merchant_id": "cal13-m-1",
+    "merchant_name": "Luvemori",
+    "merchant_span": [
+      8,
+      16
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-2",
+    "category": "Groceries",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      20
+    ],
+    "description": "SQ *Drexalune Market #4547 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-02-0",
+    "merchant_id": "cal13-m-2",
+    "merchant_name": "Drexalune",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-2",
+    "category": "Groceries",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      20
+    ],
+    "description": "POS Drexalune Market 3509 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-02-1",
+    "merchant_id": "cal13-m-2",
+    "merchant_name": "Drexalune",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-2",
+    "category": "Groceries",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      20
+    ],
+    "description": "TST-Drexalune Market #4074 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-02-2",
+    "merchant_id": "cal13-m-2",
+    "merchant_name": "Drexalune",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-2",
+    "category": "Groceries",
+    "category_status": "in_scope",
+    "cue_span": [
+      18,
+      24
+    ],
+    "description": "PAYPAL *Drexalune Market 2412 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-02-3",
+    "merchant_id": "cal13-m-2",
+    "merchant_name": "Drexalune",
+    "merchant_span": [
+      8,
+      17
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-3",
+    "category": "Groceries",
+    "category_status": "in_scope",
+    "cue_span": [
+      13,
+      20
+    ],
+    "description": "SQ *Sovalune Produce #3798 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-03-0",
+    "merchant_id": "cal13-m-3",
+    "merchant_name": "Sovalune",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-3",
+    "category": "Groceries",
+    "category_status": "in_scope",
+    "cue_span": [
+      13,
+      20
+    ],
+    "description": "POS Sovalune Produce 1498 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-03-1",
+    "merchant_id": "cal13-m-3",
+    "merchant_name": "Sovalune",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-3",
+    "category": "Groceries",
+    "category_status": "in_scope",
+    "cue_span": [
+      13,
+      20
+    ],
+    "description": "TST-Sovalune Produce #7738 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-03-2",
+    "merchant_id": "cal13-m-3",
+    "merchant_name": "Sovalune",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-3",
+    "category": "Groceries",
+    "category_status": "in_scope",
+    "cue_span": [
+      17,
+      24
+    ],
+    "description": "PAYPAL *Sovalune Produce 5180 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-03-3",
+    "merchant_id": "cal13-m-3",
+    "merchant_name": "Sovalune",
+    "merchant_span": [
+      8,
+      16
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-4",
+    "category": "Utilities",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      22
+    ],
+    "description": "SQ *Braxosavi Electric #5037 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-04-0",
+    "merchant_id": "cal13-m-4",
+    "merchant_name": "Braxosavi",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-4",
+    "category": "Utilities",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      22
+    ],
+    "description": "POS Braxosavi Electric 1107 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-04-1",
+    "merchant_id": "cal13-m-4",
+    "merchant_name": "Braxosavi",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-4",
+    "category": "Utilities",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      22
+    ],
+    "description": "TST-Braxosavi Electric #5437 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-04-2",
+    "merchant_id": "cal13-m-4",
+    "merchant_name": "Braxosavi",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-4",
+    "category": "Utilities",
+    "category_status": "in_scope",
+    "cue_span": [
+      18,
+      26
+    ],
+    "description": "PAYPAL *Braxosavi Electric 6290 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-04-3",
+    "merchant_id": "cal13-m-4",
+    "merchant_name": "Braxosavi",
+    "merchant_span": [
+      8,
+      17
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-5",
+    "category": "Utilities",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      19
+    ],
+    "description": "SQ *Grevemori Water #7709 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-05-0",
+    "merchant_id": "cal13-m-5",
+    "merchant_name": "Grevemori",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-5",
+    "category": "Utilities",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      19
+    ],
+    "description": "POS Grevemori Water 6367 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-05-1",
+    "merchant_id": "cal13-m-5",
+    "merchant_name": "Grevemori",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-5",
+    "category": "Utilities",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      19
+    ],
+    "description": "TST-Grevemori Water #5883 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-05-2",
+    "merchant_id": "cal13-m-5",
+    "merchant_name": "Grevemori",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-5",
+    "category": "Utilities",
+    "category_status": "in_scope",
+    "cue_span": [
+      18,
+      23
+    ],
+    "description": "PAYPAL *Grevemori Water 8973 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-05-3",
+    "merchant_id": "cal13-m-5",
+    "merchant_name": "Grevemori",
+    "merchant_span": [
+      8,
+      17
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-6",
+    "category": "Transportation",
+    "category_status": "in_scope",
+    "cue_span": [
+      13,
+      20
+    ],
+    "description": "SQ *Jexalune Parking #3378 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-06-0",
+    "merchant_id": "cal13-m-6",
+    "merchant_name": "Jexalune",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-6",
+    "category": "Transportation",
+    "category_status": "in_scope",
+    "cue_span": [
+      13,
+      20
+    ],
+    "description": "POS Jexalune Parking 7146 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-06-1",
+    "merchant_id": "cal13-m-6",
+    "merchant_name": "Jexalune",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-6",
+    "category": "Transportation",
+    "category_status": "in_scope",
+    "cue_span": [
+      13,
+      20
+    ],
+    "description": "TST-Jexalune Parking #5574 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-06-2",
+    "merchant_id": "cal13-m-6",
+    "merchant_name": "Jexalune",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-6",
+    "category": "Transportation",
+    "category_status": "in_scope",
+    "cue_span": [
+      17,
+      24
+    ],
+    "description": "PAYPAL *Jexalune Parking 1990 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-06-3",
+    "merchant_id": "cal13-m-6",
+    "merchant_name": "Jexalune",
+    "merchant_span": [
+      8,
+      16
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-7",
+    "category": "Transportation",
+    "category_status": "in_scope",
+    "cue_span": [
+      13,
+      17
+    ],
+    "description": "SQ *Jexuvaxi Taxi #1299 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-07-0",
+    "merchant_id": "cal13-m-7",
+    "merchant_name": "Jexuvaxi",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-7",
+    "category": "Transportation",
+    "category_status": "in_scope",
+    "cue_span": [
+      13,
+      17
+    ],
+    "description": "POS Jexuvaxi Taxi 6135 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-07-1",
+    "merchant_id": "cal13-m-7",
+    "merchant_name": "Jexuvaxi",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-7",
+    "category": "Transportation",
+    "category_status": "in_scope",
+    "cue_span": [
+      13,
+      17
+    ],
+    "description": "TST-Jexuvaxi Taxi #5184 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-07-2",
+    "merchant_id": "cal13-m-7",
+    "merchant_name": "Jexuvaxi",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-7",
+    "category": "Transportation",
+    "category_status": "in_scope",
+    "cue_span": [
+      17,
+      21
+    ],
+    "description": "PAYPAL *Jexuvaxi Taxi 4338 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-07-3",
+    "merchant_id": "cal13-m-7",
+    "merchant_name": "Jexuvaxi",
+    "merchant_span": [
+      8,
+      16
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-8",
+    "category": "Shopping",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      23
+    ],
+    "description": "SQ *Braxalune Bookstore #2229 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-08-0",
+    "merchant_id": "cal13-m-8",
+    "merchant_name": "Braxalune",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-8",
+    "category": "Shopping",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      23
+    ],
+    "description": "POS Braxalune Bookstore 3722 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-08-1",
+    "merchant_id": "cal13-m-8",
+    "merchant_name": "Braxalune",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-8",
+    "category": "Shopping",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      23
+    ],
+    "description": "TST-Braxalune Bookstore #7782 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-08-2",
+    "merchant_id": "cal13-m-8",
+    "merchant_name": "Braxalune",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-8",
+    "category": "Shopping",
+    "category_status": "in_scope",
+    "cue_span": [
+      18,
+      27
+    ],
+    "description": "PAYPAL *Braxalune Bookstore 5428 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-08-3",
+    "merchant_id": "cal13-m-8",
+    "merchant_name": "Braxalune",
+    "merchant_span": [
+      8,
+      17
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-9",
+    "category": "Shopping",
+    "category_status": "in_scope",
+    "cue_span": [
+      13,
+      21
+    ],
+    "description": "SQ *Sovemori Hardware #3081 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-09-0",
+    "merchant_id": "cal13-m-9",
+    "merchant_name": "Sovemori",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-9",
+    "category": "Shopping",
+    "category_status": "in_scope",
+    "cue_span": [
+      13,
+      21
+    ],
+    "description": "POS Sovemori Hardware 7855 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-09-1",
+    "merchant_id": "cal13-m-9",
+    "merchant_name": "Sovemori",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-9",
+    "category": "Shopping",
+    "category_status": "in_scope",
+    "cue_span": [
+      13,
+      21
+    ],
+    "description": "TST-Sovemori Hardware #4662 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-09-2",
+    "merchant_id": "cal13-m-9",
+    "merchant_name": "Sovemori",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-9",
+    "category": "Shopping",
+    "category_status": "in_scope",
+    "cue_span": [
+      17,
+      25
+    ],
+    "description": "PAYPAL *Sovemori Hardware 3974 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-09-3",
+    "merchant_id": "cal13-m-9",
+    "merchant_name": "Sovemori",
+    "merchant_span": [
+      8,
+      16
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-10",
+    "category": "Entertainment",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      20
+    ],
+    "description": "SQ *Drexemori Cinema #8892 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-10-0",
+    "merchant_id": "cal13-m-10",
+    "merchant_name": "Drexemori",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-10",
+    "category": "Entertainment",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      20
+    ],
+    "description": "POS Drexemori Cinema 6647 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-10-1",
+    "merchant_id": "cal13-m-10",
+    "merchant_name": "Drexemori",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-10",
+    "category": "Entertainment",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      20
+    ],
+    "description": "TST-Drexemori Cinema #6922 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-10-2",
+    "merchant_id": "cal13-m-10",
+    "merchant_name": "Drexemori",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-10",
+    "category": "Entertainment",
+    "category_status": "in_scope",
+    "cue_span": [
+      18,
+      24
+    ],
+    "description": "PAYPAL *Drexemori Cinema 3396 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-10-3",
+    "merchant_id": "cal13-m-10",
+    "merchant_name": "Drexemori",
+    "merchant_span": [
+      8,
+      17
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-11",
+    "category": "Entertainment",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      20
+    ],
+    "description": "SQ *Drexosavi Arcade #7721 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-11-0",
+    "merchant_id": "cal13-m-11",
+    "merchant_name": "Drexosavi",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-11",
+    "category": "Entertainment",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      20
+    ],
+    "description": "POS Drexosavi Arcade 8501 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-11-1",
+    "merchant_id": "cal13-m-11",
+    "merchant_name": "Drexosavi",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-11",
+    "category": "Entertainment",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      20
+    ],
+    "description": "TST-Drexosavi Arcade #9232 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-11-2",
+    "merchant_id": "cal13-m-11",
+    "merchant_name": "Drexosavi",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-11",
+    "category": "Entertainment",
+    "category_status": "in_scope",
+    "cue_span": [
+      18,
+      24
+    ],
+    "description": "PAYPAL *Drexosavi Arcade 8472 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-11-3",
+    "merchant_id": "cal13-m-11",
+    "merchant_name": "Drexosavi",
+    "merchant_span": [
+      8,
+      17
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-12",
+    "category": "Healthcare",
+    "category_status": "in_scope",
+    "cue_span": [
+      13,
+      21
+    ],
+    "description": "SQ *Luvalune Pharmacy #9098 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-12-0",
+    "merchant_id": "cal13-m-12",
+    "merchant_name": "Luvalune",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-12",
+    "category": "Healthcare",
+    "category_status": "in_scope",
+    "cue_span": [
+      13,
+      21
+    ],
+    "description": "POS Luvalune Pharmacy 5742 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-12-1",
+    "merchant_id": "cal13-m-12",
+    "merchant_name": "Luvalune",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-12",
+    "category": "Healthcare",
+    "category_status": "in_scope",
+    "cue_span": [
+      13,
+      21
+    ],
+    "description": "TST-Luvalune Pharmacy #1255 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-12-2",
+    "merchant_id": "cal13-m-12",
+    "merchant_name": "Luvalune",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-12",
+    "category": "Healthcare",
+    "category_status": "in_scope",
+    "cue_span": [
+      17,
+      25
+    ],
+    "description": "PAYPAL *Luvalune Pharmacy 9544 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-12-3",
+    "merchant_id": "cal13-m-12",
+    "merchant_name": "Luvalune",
+    "merchant_span": [
+      8,
+      16
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-13",
+    "category": "Healthcare",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      20
+    ],
+    "description": "SQ *Fraxemori Dental #3354 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-13-0",
+    "merchant_id": "cal13-m-13",
+    "merchant_name": "Fraxemori",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-13",
+    "category": "Healthcare",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      20
+    ],
+    "description": "POS Fraxemori Dental 3212 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-13-1",
+    "merchant_id": "cal13-m-13",
+    "merchant_name": "Fraxemori",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-13",
+    "category": "Healthcare",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      20
+    ],
+    "description": "TST-Fraxemori Dental #3281 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-13-2",
+    "merchant_id": "cal13-m-13",
+    "merchant_name": "Fraxemori",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-13",
+    "category": "Healthcare",
+    "category_status": "in_scope",
+    "cue_span": [
+      18,
+      24
+    ],
+    "description": "PAYPAL *Fraxemori Dental 4619 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-13-3",
+    "merchant_id": "cal13-m-13",
+    "merchant_name": "Fraxemori",
+    "merchant_span": [
+      8,
+      17
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-14",
+    "category": "Education",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      21
+    ],
+    "description": "SQ *Grevuvaxi Tuition #2533 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-14-0",
+    "merchant_id": "cal13-m-14",
+    "merchant_name": "Grevuvaxi",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-14",
+    "category": "Education",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      21
+    ],
+    "description": "POS Grevuvaxi Tuition 1001 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-14-1",
+    "merchant_id": "cal13-m-14",
+    "merchant_name": "Grevuvaxi",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-14",
+    "category": "Education",
+    "category_status": "in_scope",
+    "cue_span": [
+      14,
+      21
+    ],
+    "description": "TST-Grevuvaxi Tuition #3044 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-14-2",
+    "merchant_id": "cal13-m-14",
+    "merchant_name": "Grevuvaxi",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-14",
+    "category": "Education",
+    "category_status": "in_scope",
+    "cue_span": [
+      18,
+      25
+    ],
+    "description": "PAYPAL *Grevuvaxi Tuition 7299 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-14-3",
+    "merchant_id": "cal13-m-14",
+    "merchant_name": "Grevuvaxi",
+    "merchant_span": [
+      8,
+      17
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-15",
+    "category": "Education",
+    "category_status": "in_scope",
+    "cue_span": [
+      13,
+      21
+    ],
+    "description": "SQ *Luvuvaxi Tutoring #6356 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-15-0",
+    "merchant_id": "cal13-m-15",
+    "merchant_name": "Luvuvaxi",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-15",
+    "category": "Education",
+    "category_status": "in_scope",
+    "cue_span": [
+      13,
+      21
+    ],
+    "description": "POS Luvuvaxi Tutoring 1963 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-15-1",
+    "merchant_id": "cal13-m-15",
+    "merchant_name": "Luvuvaxi",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-15",
+    "category": "Education",
+    "category_status": "in_scope",
+    "cue_span": [
+      13,
+      21
+    ],
+    "description": "TST-Luvuvaxi Tutoring #8890 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-15-2",
+    "merchant_id": "cal13-m-15",
+    "merchant_name": "Luvuvaxi",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-15",
+    "category": "Education",
+    "category_status": "in_scope",
+    "cue_span": [
+      17,
+      25
+    ],
+    "description": "PAYPAL *Luvuvaxi Tutoring 7077 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-15-3",
+    "merchant_id": "cal13-m-15",
+    "merchant_name": "Luvuvaxi",
+    "merchant_span": [
+      8,
+      16
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-16",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "SQ *Fraxalune #1378 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-16-0",
+    "merchant_id": "cal13-m-16",
+    "merchant_name": "Fraxalune",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-16",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "POS Fraxalune 4767 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-16-1",
+    "merchant_id": "cal13-m-16",
+    "merchant_name": "Fraxalune",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-16",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "TST-Fraxalune #2263 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-16-2",
+    "merchant_id": "cal13-m-16",
+    "merchant_name": "Fraxalune",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-16",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "PAYPAL *Fraxalune 5666 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-16-3",
+    "merchant_id": "cal13-m-16",
+    "merchant_name": "Fraxalune",
+    "merchant_span": [
+      8,
+      17
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-17",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "SQ *Huxosavi #6242 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-17-0",
+    "merchant_id": "cal13-m-17",
+    "merchant_name": "Huxosavi",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-17",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "POS Huxosavi 2936 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-17-1",
+    "merchant_id": "cal13-m-17",
+    "merchant_name": "Huxosavi",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-17",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "TST-Huxosavi #8138 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-17-2",
+    "merchant_id": "cal13-m-17",
+    "merchant_name": "Huxosavi",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-17",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "PAYPAL *Huxosavi 3577 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-17-3",
+    "merchant_id": "cal13-m-17",
+    "merchant_name": "Huxosavi",
+    "merchant_span": [
+      8,
+      16
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-18",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "SQ *Huxalune #2874 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-18-0",
+    "merchant_id": "cal13-m-18",
+    "merchant_name": "Huxalune",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-18",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "POS Huxalune 4004 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-18-1",
+    "merchant_id": "cal13-m-18",
+    "merchant_name": "Huxalune",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-18",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "TST-Huxalune #3329 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-18-2",
+    "merchant_id": "cal13-m-18",
+    "merchant_name": "Huxalune",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-18",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "PAYPAL *Huxalune 6824 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-18-3",
+    "merchant_id": "cal13-m-18",
+    "merchant_name": "Huxalune",
+    "merchant_span": [
+      8,
+      16
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-19",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "SQ *Jexosavi #7646 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-19-0",
+    "merchant_id": "cal13-m-19",
+    "merchant_name": "Jexosavi",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-19",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "POS Jexosavi 9428 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-19-1",
+    "merchant_id": "cal13-m-19",
+    "merchant_name": "Jexosavi",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-19",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "TST-Jexosavi #1164 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-19-2",
+    "merchant_id": "cal13-m-19",
+    "merchant_name": "Jexosavi",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-19",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "PAYPAL *Jexosavi 8607 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-19-3",
+    "merchant_id": "cal13-m-19",
+    "merchant_name": "Jexosavi",
+    "merchant_span": [
+      8,
+      16
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-20",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "SQ *Drexuvaxi #3335 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-20-0",
+    "merchant_id": "cal13-m-20",
+    "merchant_name": "Drexuvaxi",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-20",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "POS Drexuvaxi 4295 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-20-1",
+    "merchant_id": "cal13-m-20",
+    "merchant_name": "Drexuvaxi",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-20",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "TST-Drexuvaxi #6377 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-20-2",
+    "merchant_id": "cal13-m-20",
+    "merchant_name": "Drexuvaxi",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-20",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "PAYPAL *Drexuvaxi 2193 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-20-3",
+    "merchant_id": "cal13-m-20",
+    "merchant_name": "Drexuvaxi",
+    "merchant_span": [
+      8,
+      17
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-21",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "SQ *Grevosavi #9581 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-21-0",
+    "merchant_id": "cal13-m-21",
+    "merchant_name": "Grevosavi",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-21",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "POS Grevosavi 3594 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-21-1",
+    "merchant_id": "cal13-m-21",
+    "merchant_name": "Grevosavi",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-21",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "TST-Grevosavi #5994 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-21-2",
+    "merchant_id": "cal13-m-21",
+    "merchant_name": "Grevosavi",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-21",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "PAYPAL *Grevosavi 1702 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-21-3",
+    "merchant_id": "cal13-m-21",
+    "merchant_name": "Grevosavi",
+    "merchant_span": [
+      8,
+      17
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-22",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "SQ *Huxuvaxi #8607 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-22-0",
+    "merchant_id": "cal13-m-22",
+    "merchant_name": "Huxuvaxi",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-22",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "POS Huxuvaxi 8196 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-22-1",
+    "merchant_id": "cal13-m-22",
+    "merchant_name": "Huxuvaxi",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-22",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "TST-Huxuvaxi #5426 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-22-2",
+    "merchant_id": "cal13-m-22",
+    "merchant_name": "Huxuvaxi",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-22",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "PAYPAL *Huxuvaxi 4843 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-22-3",
+    "merchant_id": "cal13-m-22",
+    "merchant_name": "Huxuvaxi",
+    "merchant_span": [
+      8,
+      16
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-23",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "SQ *Braxuvaxi #9339 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-23-0",
+    "merchant_id": "cal13-m-23",
+    "merchant_name": "Braxuvaxi",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-23",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "POS Braxuvaxi 3714 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-23-1",
+    "merchant_id": "cal13-m-23",
+    "merchant_name": "Braxuvaxi",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-23",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "TST-Braxuvaxi #8913 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-23-2",
+    "merchant_id": "cal13-m-23",
+    "merchant_name": "Braxuvaxi",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-23",
+    "category": null,
+    "category_status": "insufficient",
+    "cue_span": null,
+    "description": "PAYPAL *Braxuvaxi 2857 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-23-3",
+    "merchant_id": "cal13-m-23",
+    "merchant_name": "Braxuvaxi",
+    "merchant_span": [
+      8,
+      17
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-24",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      13,
+      28
+    ],
+    "description": "SQ *Sovuvaxi Cafe and Market #4476 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-24-0",
+    "merchant_id": "cal13-m-24",
+    "merchant_name": "Sovuvaxi",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-24",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      13,
+      28
+    ],
+    "description": "POS Sovuvaxi Cafe and Market 3781 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-24-1",
+    "merchant_id": "cal13-m-24",
+    "merchant_name": "Sovuvaxi",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-24",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      13,
+      28
+    ],
+    "description": "TST-Sovuvaxi Cafe and Market #2811 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-24-2",
+    "merchant_id": "cal13-m-24",
+    "merchant_name": "Sovuvaxi",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-24",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      17,
+      32
+    ],
+    "description": "PAYPAL *Sovuvaxi Cafe and Market 9689 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-24-3",
+    "merchant_id": "cal13-m-24",
+    "merchant_name": "Sovuvaxi",
+    "merchant_span": [
+      8,
+      16
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-25",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      14,
+      35
+    ],
+    "description": "SQ *Fraxuvaxi Bookstore and Tuition #9866 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-25-0",
+    "merchant_id": "cal13-m-25",
+    "merchant_name": "Fraxuvaxi",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-25",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      14,
+      35
+    ],
+    "description": "POS Fraxuvaxi Bookstore and Tuition 5841 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-25-1",
+    "merchant_id": "cal13-m-25",
+    "merchant_name": "Fraxuvaxi",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-25",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      14,
+      35
+    ],
+    "description": "TST-Fraxuvaxi Bookstore and Tuition #2410 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-25-2",
+    "merchant_id": "cal13-m-25",
+    "merchant_name": "Fraxuvaxi",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-25",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      18,
+      39
+    ],
+    "description": "PAYPAL *Fraxuvaxi Bookstore and Tuition 1655 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-25-3",
+    "merchant_id": "cal13-m-25",
+    "merchant_name": "Fraxuvaxi",
+    "merchant_span": [
+      8,
+      17
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-26",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      13,
+      32
+    ],
+    "description": "SQ *Sovosavi Pharmacy and Market #4228 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-26-0",
+    "merchant_id": "cal13-m-26",
+    "merchant_name": "Sovosavi",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-26",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      13,
+      32
+    ],
+    "description": "POS Sovosavi Pharmacy and Market 1294 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-26-1",
+    "merchant_id": "cal13-m-26",
+    "merchant_name": "Sovosavi",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-26",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      13,
+      32
+    ],
+    "description": "TST-Sovosavi Pharmacy and Market #6693 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-26-2",
+    "merchant_id": "cal13-m-26",
+    "merchant_name": "Sovosavi",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-26",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      17,
+      36
+    ],
+    "description": "PAYPAL *Sovosavi Pharmacy and Market 6823 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-26-3",
+    "merchant_id": "cal13-m-26",
+    "merchant_name": "Sovosavi",
+    "merchant_span": [
+      8,
+      16
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-27",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      13,
+      34
+    ],
+    "description": "SQ *Luvosavi Electric and Hardware #2670 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-27-0",
+    "merchant_id": "cal13-m-27",
+    "merchant_name": "Luvosavi",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-27",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      13,
+      34
+    ],
+    "description": "POS Luvosavi Electric and Hardware 4964 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-27-1",
+    "merchant_id": "cal13-m-27",
+    "merchant_name": "Luvosavi",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-27",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      13,
+      34
+    ],
+    "description": "TST-Luvosavi Electric and Hardware #3311 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-27-2",
+    "merchant_id": "cal13-m-27",
+    "merchant_name": "Luvosavi",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-27",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      17,
+      38
+    ],
+    "description": "PAYPAL *Luvosavi Electric and Hardware 7092 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-27-3",
+    "merchant_id": "cal13-m-27",
+    "merchant_name": "Luvosavi",
+    "merchant_span": [
+      8,
+      16
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-28",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      13,
+      35
+    ],
+    "description": "SQ *Huxemori Restaurant and Produce #8260 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-28-0",
+    "merchant_id": "cal13-m-28",
+    "merchant_name": "Huxemori",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-28",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      13,
+      35
+    ],
+    "description": "POS Huxemori Restaurant and Produce 1309 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-28-1",
+    "merchant_id": "cal13-m-28",
+    "merchant_name": "Huxemori",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-28",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      13,
+      35
+    ],
+    "description": "TST-Huxemori Restaurant and Produce #3775 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-28-2",
+    "merchant_id": "cal13-m-28",
+    "merchant_name": "Huxemori",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-28",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      17,
+      39
+    ],
+    "description": "PAYPAL *Huxemori Restaurant and Produce 5574 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-28-3",
+    "merchant_id": "cal13-m-28",
+    "merchant_name": "Huxemori",
+    "merchant_span": [
+      8,
+      16
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-29",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      14,
+      33
+    ],
+    "description": "SQ *Braxemori Cinema and Tutoring #6547 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-29-0",
+    "merchant_id": "cal13-m-29",
+    "merchant_name": "Braxemori",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-29",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      14,
+      33
+    ],
+    "description": "POS Braxemori Cinema and Tutoring 6969 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-29-1",
+    "merchant_id": "cal13-m-29",
+    "merchant_name": "Braxemori",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-29",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      14,
+      33
+    ],
+    "description": "TST-Braxemori Cinema and Tutoring #9773 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-29-2",
+    "merchant_id": "cal13-m-29",
+    "merchant_name": "Braxemori",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-29",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      18,
+      37
+    ],
+    "description": "PAYPAL *Braxemori Cinema and Tutoring 7977 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-29-3",
+    "merchant_id": "cal13-m-29",
+    "merchant_name": "Braxemori",
+    "merchant_span": [
+      8,
+      17
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-30",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      13,
+      33
+    ],
+    "description": "SQ *Jexemori Dental and Bookstore #4143 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-30-0",
+    "merchant_id": "cal13-m-30",
+    "merchant_name": "Jexemori",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-30",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      13,
+      33
+    ],
+    "description": "POS Jexemori Dental and Bookstore 4070 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-30-1",
+    "merchant_id": "cal13-m-30",
+    "merchant_name": "Jexemori",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-30",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      13,
+      33
+    ],
+    "description": "TST-Jexemori Dental and Bookstore #6138 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-30-2",
+    "merchant_id": "cal13-m-30",
+    "merchant_name": "Jexemori",
+    "merchant_span": [
+      4,
+      12
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-30",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      17,
+      37
+    ],
+    "description": "PAYPAL *Jexemori Dental and Bookstore 8266 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-30-3",
+    "merchant_id": "cal13-m-30",
+    "merchant_name": "Jexemori",
+    "merchant_span": [
+      8,
+      16
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-31",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      14,
+      34
+    ],
+    "description": "SQ *Fraxosavi Parking and Pharmacy #9117 CA",
+    "direction": "credit",
+    "format_family_id": "format-0",
+    "id": "cal13-31-0",
+    "merchant_id": "cal13-m-31",
+    "merchant_name": "Fraxosavi",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-31",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      14,
+      34
+    ],
+    "description": "POS Fraxosavi Parking and Pharmacy 8977 NY",
+    "direction": "debit",
+    "format_family_id": "format-1",
+    "id": "cal13-31-1",
+    "merchant_id": "cal13-m-31",
+    "merchant_name": "Fraxosavi",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-31",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      14,
+      34
+    ],
+    "description": "TST-Fraxosavi Parking and Pharmacy #9365 TX",
+    "direction": "credit",
+    "format_family_id": "format-2",
+    "id": "cal13-31-2",
+    "merchant_id": "cal13-m-31",
+    "merchant_name": "Fraxosavi",
+    "merchant_span": [
+      4,
+      13
+    ],
+    "review": "pending",
+    "seed": 20261208
+  },
+  {
+    "alias_group_id": "cal13-m-31",
+    "category": null,
+    "category_status": "ambiguous",
+    "cue_span": [
+      18,
+      38
+    ],
+    "description": "PAYPAL *Fraxosavi Parking and Pharmacy 1504 ONLINE",
+    "direction": "debit",
+    "format_family_id": "format-3",
+    "id": "cal13-31-3",
+    "merchant_id": "cal13-m-31",
+    "merchant_name": "Fraxosavi",
+    "merchant_span": [
+      8,
+      17
+    ],
+    "review": "pending",
+    "seed": 20261208
+  }
+]
