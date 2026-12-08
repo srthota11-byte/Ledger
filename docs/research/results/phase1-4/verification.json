@@ -1,0 +1,59 @@
+{
+  "base": "d360a3611280988df2ea861b05b87ba8c2cf3ed1",
+  "scope": "blind review preparation only; no new model inference or training experiment",
+  "protected_paths_unchanged": [
+    "backend",
+    "frontend",
+    "sample-data",
+    "research/phase1",
+    "docs/research/results/local-llm",
+    "docs/research/results/phase1",
+    "docs/research/results/phase1-1",
+    "docs/research/results/phase1-2",
+    "docs/research/results/phase1-3"
+  ],
+  "checks": {
+    "backend": "86 passed; Ruff passed on Python3.12.14 and3.14.7",
+    "frontend": "35 passed on first run; lint/build passed; npm ci0 vulnerabilities; Node22.23.5",
+    "phase1": "35 passed; Ruff passed; historical sources unchanged",
+    "encoder_contracts": "45 passed; Ruff passed; no Torch or sentence_transformers installed",
+    "packet": "48 unique normalized descriptions; deterministic bytes and ZIP; exact model input text; four reviewer files only",
+    "scorer": "synthetic hand-count fixture only; labels/keys/source hashes unchanged; no human metrics invented",
+    "publication": "History scan passed. File scan false positives were computed coordinator content hashes named like keys, including a checksum map keyed by answer-key filename. Used coordinator_sha256 and path/sha256 records; no credential, no scan suppression.",
+    "reproduction": "Fresh documented CLI invocation in a temporary directory reproduced all7 generated packet/key/archive files byte-for-byte"
+  },
+  "artifact_sha256": [
+    {
+      "path": "coordinator/answer-key.json",
+      "sha256": "014f4f0356ff038c91e74c2b6a4406d707a82302b803764f34fbb27b6a24e51f"
+    },
+    {
+      "path": "coordinator/manifest.json",
+      "sha256": "0e975bd32db0e6a42d54850eb747393d597020f0f0d22c43923d9a0c3321075c"
+    },
+    {
+      "path": "review-packet.zip",
+      "sha256": "9b7a987c64cc5206adbc764e501d327d62641d231e53480bd7f6f767ad58c582"
+    },
+    {
+      "path": "review-status.json",
+      "sha256": "0f5d4383a749558e6798f150eb2a9bc0caac5b12b3da44bb9852788dbae0db28"
+    },
+    {
+      "path": "share/annotations.csv",
+      "sha256": "2f289078d4ecc477f24c6b21a48a729b2be680d319d85a99ffc98752716fa656"
+    },
+    {
+      "path": "share/inputs.json",
+      "sha256": "d8ac4b08cbfdaff4a9a133301f83ff046fd1cc5999b90ef9e30876d4321c615d"
+    },
+    {
+      "path": "share/instructions.md",
+      "sha256": "b74800f9fbeee258037ed774f1540cb1b22116e48c7da9305151cd18abbecd63"
+    },
+    {
+      "path": "share/packet.md",
+      "sha256": "6846b93dd7b855d7d3f69144ef6ea5fd450a21dcb50f41c719f1568df1ac949b"
+    }
+  ]
+}

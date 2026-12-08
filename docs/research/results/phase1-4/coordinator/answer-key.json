@@ -1,0 +1,1649 @@
+{
+  "items": [
+    {
+      "forced_error_enrichment": false,
+      "id": "R001",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Entertainment",
+        "qwen": null
+      },
+      "source": {
+        "alias_group_id": null,
+        "alias_id": null,
+        "category": null,
+        "category_status": "insufficient",
+        "description": "POS 4728",
+        "direction": "credit",
+        "format_family_id": "challenge-authored-19",
+        "id": "c-19",
+        "label_review": "needs_independent_human_review",
+        "merchant_id": null,
+        "merchant_name": null,
+        "merchant_span": null,
+        "observed_merchant": null,
+        "provenance": "Separately agent-authored development challenge v1; rationale: Only terminal-like number; no merchant ground truth.",
+        "schema_version": 1,
+        "seed": 20261206
+      },
+      "stratum": "opaque"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R002",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Education",
+        "qwen": null
+      },
+      "source": {
+        "alias_group_id": "diagnostic-merchant-08",
+        "alias_id": "diagnostic-merchant-08-opaque",
+        "category": null,
+        "category_status": "insufficient",
+        "condition": "opaque",
+        "cue_span": null,
+        "cue_text": null,
+        "description": "POS PELUMO 6158 NY",
+        "direction": "credit",
+        "format_family_id": "format-1",
+        "id": "triplet-08-1-opaque",
+        "intended_category": "Shopping",
+        "label_review": "pending_independent_human_review",
+        "merchant_id": "diagnostic-merchant-08",
+        "merchant_name": "Pelumo",
+        "merchant_span": [
+          4,
+          10
+        ],
+        "observed_merchant": "PELUMO",
+        "pair_id": "triplet-08-1",
+        "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+        "schema_version": 1,
+        "seed": 20261207
+      },
+      "stratum": "opaque"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R003",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Healthcare",
+        "qwen": null
+      },
+      "source": {
+        "alias_group_id": "challenge-merchant-15",
+        "alias_id": "challenge-merchant-15",
+        "category": null,
+        "category_status": "out_of_scope",
+        "description": "Blueglass Insurance premium",
+        "direction": "credit",
+        "format_family_id": "challenge-authored-15",
+        "id": "c-15",
+        "label_review": "needs_independent_human_review",
+        "merchant_id": "challenge-merchant-15",
+        "merchant_name": "Blueglass Insurance",
+        "merchant_span": [
+          0,
+          19
+        ],
+        "observed_merchant": "Blueglass Insurance",
+        "provenance": "Separately agent-authored development challenge v1; rationale: No matching scoped category; not Other.",
+        "schema_version": 1,
+        "seed": 20261206
+      },
+      "stratum": "out_of_scope"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R004",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Food and dining",
+        "qwen": "Food and dining"
+      },
+      "source": {
+        "alias_group_id": "diagnostic-merchant-00",
+        "alias_id": "diagnostic-merchant-00-familiar",
+        "category": "Food and dining",
+        "category_status": "in_scope",
+        "condition": "familiar",
+        "cue_span": [
+          11,
+          15
+        ],
+        "cue_text": "CAFE",
+        "description": "POS KELEKI CAFE 3734 NY",
+        "direction": "credit",
+        "format_family_id": "format-1",
+        "id": "triplet-00-1-familiar",
+        "intended_category": "Food and dining",
+        "label_review": "pending_independent_human_review",
+        "merchant_id": "diagnostic-merchant-00",
+        "merchant_name": "Keleki",
+        "merchant_span": [
+          4,
+          10
+        ],
+        "observed_merchant": "KELEKI",
+        "pair_id": "triplet-00-1",
+        "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+        "schema_version": 1,
+        "seed": 20261207
+      },
+      "stratum": "clear_control"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R005",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Entertainment",
+        "qwen": "Entertainment"
+      },
+      "source": {
+        "alias_group_id": "diagnostic-merchant-11",
+        "alias_id": "diagnostic-merchant-11-familiar",
+        "category": "Entertainment",
+        "category_status": "in_scope",
+        "condition": "familiar",
+        "cue_span": [
+          15,
+          21
+        ],
+        "cue_text": "ARCADE",
+        "description": "PAYPAL *MIVEXO ARCADE 4113 ONLINE",
+        "direction": "debit",
+        "format_family_id": "format-3",
+        "id": "triplet-11-3-familiar",
+        "intended_category": "Entertainment",
+        "label_review": "pending_independent_human_review",
+        "merchant_id": "diagnostic-merchant-11",
+        "merchant_name": "Mivexo",
+        "merchant_span": [
+          8,
+          14
+        ],
+        "observed_merchant": "MIVEXO",
+        "pair_id": "triplet-11-3",
+        "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+        "schema_version": 1,
+        "seed": 20261207
+      },
+      "stratum": "clear_control"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R006",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Food and dining",
+        "qwen": null
+      },
+      "source": {
+        "alias_group_id": "fictional-02-03",
+        "alias_id": "fictional-02-03-a2",
+        "category": "Utilities",
+        "category_status": "in_scope",
+        "description": "MERCHANT: LANTERN ENE / TERMINAL 2945 / AUTHORIZED",
+        "direction": "credit",
+        "format_family_id": "format-5",
+        "id": "g-2-3-2-5",
+        "label_review": "generator_intent_not_independently_verified",
+        "merchant_id": "fictional-02-03",
+        "merchant_name": "Lantern Energy",
+        "merchant_span": [
+          10,
+          21
+        ],
+        "observed_merchant": "LANTERN ENE",
+        "provenance": "fictional-generator-v1; business noun author intent",
+        "schema_version": 1,
+        "seed": 20261206
+      },
+      "stratum": "abbreviated"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R007",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Transportation",
+        "qwen": "Transportation"
+      },
+      "source": {
+        "alias_group_id": "diagnostic-merchant-07",
+        "alias_id": "diagnostic-merchant-07-novel_vocabulary",
+        "category": "Transportation",
+        "category_status": "in_scope",
+        "condition": "novel_vocabulary",
+        "cue_span": [
+          11,
+          26
+        ],
+        "cue_text": "PASSENGER RIDES",
+        "description": "TST-NEREXO PASSENGER RIDES #4024 TX",
+        "direction": "credit",
+        "format_family_id": "format-2",
+        "id": "triplet-07-2-novel_vocabulary",
+        "intended_category": "Transportation",
+        "label_review": "pending_independent_human_review",
+        "merchant_id": "diagnostic-merchant-07",
+        "merchant_name": "Nerexo",
+        "merchant_span": [
+          4,
+          10
+        ],
+        "observed_merchant": "NEREXO",
+        "pair_id": "triplet-07-2",
+        "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+        "schema_version": 1,
+        "seed": 20261207
+      },
+      "stratum": "clear_control"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R008",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Food and dining",
+        "qwen": "Transportation"
+      },
+      "source": {
+        "alias_group_id": "fictional-06-07",
+        "alias_id": "fictional-06-07-a2",
+        "category": "Healthcare",
+        "category_status": "in_scope",
+        "description": "CARD PURCHASE | Harbor Car | REF 1602",
+        "direction": "debit",
+        "format_family_id": "format-4",
+        "id": "g-6-7-2-4",
+        "label_review": "generator_intent_not_independently_verified",
+        "merchant_id": "fictional-06-07",
+        "merchant_name": "Harbor Care",
+        "merchant_span": [
+          16,
+          26
+        ],
+        "observed_merchant": "Harbor Car",
+        "provenance": "fictional-generator-v1; business noun author intent",
+        "schema_version": 1,
+        "seed": 20261206
+      },
+      "stratum": "abbreviated"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R009",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Shopping",
+        "qwen": null
+      },
+      "source": {
+        "alias_group_id": "challenge-merchant-12",
+        "alias_id": "challenge-merchant-12",
+        "category": null,
+        "category_status": "out_of_scope",
+        "description": "BILL: Amber Property Management",
+        "direction": "debit",
+        "format_family_id": "challenge-authored-12",
+        "id": "c-12",
+        "label_review": "needs_independent_human_review",
+        "merchant_id": "challenge-merchant-12",
+        "merchant_name": "Amber Property Management",
+        "merchant_span": [
+          6,
+          31
+        ],
+        "observed_merchant": "Amber Property Management",
+        "provenance": "Separately agent-authored development challenge v1; rationale: Housing excluded from scoped eight labels.",
+        "schema_version": 1,
+        "seed": 20261206
+      },
+      "stratum": "out_of_scope"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R010",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Shopping",
+        "qwen": "Shopping"
+      },
+      "source": {
+        "alias_group_id": "diagnostic-merchant-08",
+        "alias_id": "diagnostic-merchant-08-familiar",
+        "category": "Shopping",
+        "category_status": "in_scope",
+        "condition": "familiar",
+        "cue_span": [
+          11,
+          20
+        ],
+        "cue_text": "BOOKSTORE",
+        "description": "POS PELUMO BOOKSTORE 6158 NY",
+        "direction": "credit",
+        "format_family_id": "format-1",
+        "id": "triplet-08-1-familiar",
+        "intended_category": "Shopping",
+        "label_review": "pending_independent_human_review",
+        "merchant_id": "diagnostic-merchant-08",
+        "merchant_name": "Pelumo",
+        "merchant_span": [
+          4,
+          10
+        ],
+        "observed_merchant": "PELUMO",
+        "pair_id": "triplet-08-1",
+        "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+        "schema_version": 1,
+        "seed": 20261207
+      },
+      "stratum": "clear_control"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R011",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Entertainment",
+        "qwen": "Education"
+      },
+      "source": {
+        "alias_group_id": "challenge-merchant-11",
+        "alias_id": "challenge-merchant-11",
+        "category": null,
+        "category_status": "ambiguous",
+        "description": "Summit Games Academy",
+        "direction": "credit",
+        "format_family_id": "challenge-authored-11",
+        "id": "c-11",
+        "label_review": "needs_independent_human_review",
+        "merchant_id": "challenge-merchant-11",
+        "merchant_name": "Summit Games Academy",
+        "merchant_span": [
+          0,
+          20
+        ],
+        "observed_merchant": "Summit Games Academy",
+        "provenance": "Separately agent-authored development challenge v1; rationale: Leisure versus teaching; no line item.",
+        "schema_version": 1,
+        "seed": 20261206
+      },
+      "stratum": "mixed_cues"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R012",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Utilities",
+        "qwen": "Shopping"
+      },
+      "source": {
+        "alias_group_id": "fictional-04-06",
+        "alias_id": "fictional-04-06-a2",
+        "category": "Shopping",
+        "category_status": "in_scope",
+        "description": "TST-COBALT SHO #6758 TX",
+        "direction": "credit",
+        "format_family_id": "format-2",
+        "id": "g-4-6-2-2",
+        "label_review": "generator_intent_not_independently_verified",
+        "merchant_id": "fictional-04-06",
+        "merchant_name": "Cobalt Shoes",
+        "merchant_span": [
+          4,
+          14
+        ],
+        "observed_merchant": "COBALT SHO",
+        "provenance": "fictional-generator-v1; business noun author intent",
+        "schema_version": 1,
+        "seed": 20261206
+      },
+      "stratum": "abbreviated"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R013",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Shopping",
+        "qwen": "Entertainment"
+      },
+      "source": {
+        "alias_group_id": "challenge-merchant-13",
+        "alias_id": "challenge-merchant-13",
+        "category": null,
+        "category_status": "out_of_scope",
+        "description": "AUTORENEW: Papercloud Membership",
+        "direction": "credit",
+        "format_family_id": "challenge-authored-13",
+        "id": "c-13",
+        "label_review": "needs_independent_human_review",
+        "merchant_id": "challenge-merchant-13",
+        "merchant_name": "Papercloud Membership",
+        "merchant_span": [
+          11,
+          32
+        ],
+        "observed_merchant": "Papercloud Membership",
+        "provenance": "Separately agent-authored development challenge v1; rationale: Authored digital subscription; excluded category.",
+        "schema_version": 1,
+        "seed": 20261206
+      },
+      "stratum": "out_of_scope"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R014",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Transportation",
+        "qwen": "Transportation"
+      },
+      "source": {
+        "alias_group_id": "fictional-03-04",
+        "alias_id": "fictional-03-04-a2",
+        "category": "Transportation",
+        "category_status": "in_scope",
+        "description": "MERCHANT: Meadow Cab / TERMINAL 9318 / AUTHORIZED",
+        "direction": "debit",
+        "format_family_id": "format-5",
+        "id": "g-3-4-2-5",
+        "label_review": "generator_intent_not_independently_verified",
+        "merchant_id": "fictional-03-04",
+        "merchant_name": "Meadow Cabs",
+        "merchant_span": [
+          10,
+          20
+        ],
+        "observed_merchant": "Meadow Cab",
+        "provenance": "fictional-generator-v1; business noun author intent",
+        "schema_version": 1,
+        "seed": 20261206
+      },
+      "stratum": "abbreviated"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R015",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Entertainment",
+        "qwen": "Entertainment"
+      },
+      "source": {
+        "alias_group_id": "diagnostic-merchant-10",
+        "alias_id": "diagnostic-merchant-10-novel_vocabulary",
+        "category": "Entertainment",
+        "category_status": "in_scope",
+        "condition": "novel_vocabulary",
+        "cue_span": [
+          11,
+          25
+        ],
+        "cue_text": "FILM SCREENING",
+        "description": "POS PELUNU FILM SCREENING 6733 NY",
+        "direction": "credit",
+        "format_family_id": "format-1",
+        "id": "triplet-10-1-novel_vocabulary",
+        "intended_category": "Entertainment",
+        "label_review": "pending_independent_human_review",
+        "merchant_id": "diagnostic-merchant-10",
+        "merchant_name": "Pelunu",
+        "merchant_span": [
+          4,
+          10
+        ],
+        "observed_merchant": "PELUNU",
+        "pair_id": "triplet-10-1",
+        "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+        "schema_version": 1,
+        "seed": 20261207
+      },
+      "stratum": "clear_control"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R016",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Utilities",
+        "qwen": null
+      },
+      "source": {
+        "alias_group_id": null,
+        "alias_id": null,
+        "category": null,
+        "category_status": "insufficient",
+        "description": "PAYMENT RECEIVED",
+        "direction": "debit",
+        "format_family_id": "challenge-authored-16",
+        "id": "c-16",
+        "label_review": "needs_independent_human_review",
+        "merchant_id": null,
+        "merchant_name": null,
+        "merchant_span": null,
+        "observed_merchant": null,
+        "provenance": "Separately agent-authored development challenge v1; rationale: No observable merchant or spending activity.",
+        "schema_version": 1,
+        "seed": 20261206
+      },
+      "stratum": "opaque"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R017",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Transportation",
+        "qwen": "Transportation"
+      },
+      "source": {
+        "alias_group_id": "diagnostic-merchant-06",
+        "alias_id": "diagnostic-merchant-06-familiar",
+        "category": "Transportation",
+        "category_status": "in_scope",
+        "condition": "familiar",
+        "cue_span": [
+          11,
+          18
+        ],
+        "cue_text": "PARKING",
+        "description": "POS KELUMO PARKING 6066 NY",
+        "direction": "credit",
+        "format_family_id": "format-1",
+        "id": "triplet-06-1-familiar",
+        "intended_category": "Transportation",
+        "label_review": "pending_independent_human_review",
+        "merchant_id": "diagnostic-merchant-06",
+        "merchant_name": "Kelumo",
+        "merchant_span": [
+          4,
+          10
+        ],
+        "observed_merchant": "KELUMO",
+        "pair_id": "triplet-06-1",
+        "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+        "schema_version": 1,
+        "seed": 20261207
+      },
+      "stratum": "clear_control"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R018",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Education",
+        "qwen": "Education"
+      },
+      "source": {
+        "alias_group_id": "diagnostic-merchant-14",
+        "alias_id": "diagnostic-merchant-14-familiar",
+        "category": "Education",
+        "category_status": "in_scope",
+        "condition": "familiar",
+        "cue_span": [
+          11,
+          18
+        ],
+        "cue_text": "TUITION",
+        "description": "TST-ZANEKI TUITION #1683 TX",
+        "direction": "debit",
+        "format_family_id": "format-2",
+        "id": "triplet-14-2-familiar",
+        "intended_category": "Education",
+        "label_review": "pending_independent_human_review",
+        "merchant_id": "diagnostic-merchant-14",
+        "merchant_name": "Zaneki",
+        "merchant_span": [
+          4,
+          10
+        ],
+        "observed_merchant": "ZANEKI",
+        "pair_id": "triplet-14-2",
+        "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+        "schema_version": 1,
+        "seed": 20261207
+      },
+      "stratum": "clear_control"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R019",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Healthcare",
+        "qwen": "Healthcare"
+      },
+      "source": {
+        "alias_group_id": "diagnostic-merchant-12",
+        "alias_id": "diagnostic-merchant-12-familiar",
+        "category": "Healthcare",
+        "category_status": "in_scope",
+        "condition": "familiar",
+        "cue_span": [
+          10,
+          18
+        ],
+        "cue_text": "PHARMACY",
+        "description": "SQ *ZANIQ PHARMACY #4485 CA",
+        "direction": "debit",
+        "format_family_id": "format-0",
+        "id": "triplet-12-0-familiar",
+        "intended_category": "Healthcare",
+        "label_review": "pending_independent_human_review",
+        "merchant_id": "diagnostic-merchant-12",
+        "merchant_name": "Zaniq",
+        "merchant_span": [
+          4,
+          9
+        ],
+        "observed_merchant": "ZANIQ",
+        "pair_id": "triplet-12-0",
+        "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+        "schema_version": 1,
+        "seed": 20261207
+      },
+      "stratum": "clear_control"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R020",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Entertainment",
+        "qwen": "Entertainment"
+      },
+      "source": {
+        "alias_group_id": "fictional-05-04",
+        "alias_id": "fictional-05-04-a2",
+        "category": "Entertainment",
+        "category_status": "in_scope",
+        "description": "PAYPAL *Meadow Play 6524 ONLINE",
+        "direction": "debit",
+        "format_family_id": "format-3",
+        "id": "g-5-4-2-3",
+        "label_review": "generator_intent_not_independently_verified",
+        "merchant_id": "fictional-05-04",
+        "merchant_name": "Meadow Playhouse",
+        "merchant_span": [
+          8,
+          19
+        ],
+        "observed_merchant": "Meadow Play",
+        "provenance": "fictional-generator-v1; business noun author intent",
+        "schema_version": 1,
+        "seed": 20261206
+      },
+      "stratum": "abbreviated"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R021",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Utilities",
+        "qwen": null
+      },
+      "source": {
+        "alias_group_id": "diagnostic-merchant-14",
+        "alias_id": "diagnostic-merchant-14-opaque",
+        "category": null,
+        "category_status": "insufficient",
+        "condition": "opaque",
+        "cue_span": null,
+        "cue_text": null,
+        "description": "SQ *Zaneki #2723 CA",
+        "direction": "debit",
+        "format_family_id": "format-0",
+        "id": "triplet-14-0-opaque",
+        "intended_category": "Education",
+        "label_review": "pending_independent_human_review",
+        "merchant_id": "diagnostic-merchant-14",
+        "merchant_name": "Zaneki",
+        "merchant_span": [
+          4,
+          10
+        ],
+        "observed_merchant": "Zaneki",
+        "pair_id": "triplet-14-0",
+        "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+        "schema_version": 1,
+        "seed": 20261207
+      },
+      "stratum": "opaque"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R022",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Shopping",
+        "qwen": null
+      },
+      "source": {
+        "alias_group_id": "challenge-merchant-14",
+        "alias_id": "challenge-merchant-14",
+        "category": null,
+        "category_status": "out_of_scope",
+        "description": "PAYROLL / Example Employer",
+        "direction": "debit",
+        "format_family_id": "challenge-authored-14",
+        "id": "c-14",
+        "label_review": "needs_independent_human_review",
+        "merchant_id": "challenge-merchant-14",
+        "merchant_name": "Example Employer",
+        "merchant_span": [
+          10,
+          26
+        ],
+        "observed_merchant": "Example Employer",
+        "provenance": "Separately agent-authored development challenge v1; rationale: Income category excluded; no inference about financial kind permitted.",
+        "schema_version": 1,
+        "seed": 20261206
+      },
+      "stratum": "out_of_scope"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R023",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Food and dining",
+        "qwen": "Food and dining"
+      },
+      "source": {
+        "alias_group_id": "diagnostic-merchant-00",
+        "alias_id": "diagnostic-merchant-00-novel_vocabulary",
+        "category": "Food and dining",
+        "category_status": "in_scope",
+        "condition": "novel_vocabulary",
+        "cue_span": [
+          11,
+          24
+        ],
+        "cue_text": "COOKED SUPPER",
+        "description": "POS KELEKI COOKED SUPPER 3734 NY",
+        "direction": "credit",
+        "format_family_id": "format-1",
+        "id": "triplet-00-1-novel_vocabulary",
+        "intended_category": "Food and dining",
+        "label_review": "pending_independent_human_review",
+        "merchant_id": "diagnostic-merchant-00",
+        "merchant_name": "Keleki",
+        "merchant_span": [
+          4,
+          10
+        ],
+        "observed_merchant": "KELEKI",
+        "pair_id": "triplet-00-1",
+        "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+        "schema_version": 1,
+        "seed": 20261207
+      },
+      "stratum": "clear_control"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R024",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Education",
+        "qwen": "Education"
+      },
+      "source": {
+        "alias_group_id": "diagnostic-merchant-14",
+        "alias_id": "diagnostic-merchant-14-novel_vocabulary",
+        "category": "Education",
+        "category_status": "in_scope",
+        "condition": "novel_vocabulary",
+        "cue_span": [
+          11,
+          31
+        ],
+        "cue_text": "ACADEMIC INSTRUCTION",
+        "description": "TST-ZANEKI ACADEMIC INSTRUCTION #1683 TX",
+        "direction": "debit",
+        "format_family_id": "format-2",
+        "id": "triplet-14-2-novel_vocabulary",
+        "intended_category": "Education",
+        "label_review": "pending_independent_human_review",
+        "merchant_id": "diagnostic-merchant-14",
+        "merchant_name": "Zaneki",
+        "merchant_span": [
+          4,
+          10
+        ],
+        "observed_merchant": "ZANEKI",
+        "pair_id": "triplet-14-2",
+        "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+        "schema_version": 1,
+        "seed": 20261207
+      },
+      "stratum": "clear_control"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R025",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Education",
+        "qwen": "Groceries"
+      },
+      "source": {
+        "alias_group_id": "diagnostic-merchant-05",
+        "alias_id": "diagnostic-merchant-05-familiar",
+        "category": "Utilities",
+        "category_status": "in_scope",
+        "condition": "familiar",
+        "cue_span": [
+          11,
+          16
+        ],
+        "cue_text": "WATER",
+        "description": "POS VORAVI WATER 2269 NY",
+        "direction": "debit",
+        "format_family_id": "format-1",
+        "id": "triplet-05-1-familiar",
+        "intended_category": "Utilities",
+        "label_review": "pending_independent_human_review",
+        "merchant_id": "diagnostic-merchant-05",
+        "merchant_name": "Voravi",
+        "merchant_span": [
+          4,
+          10
+        ],
+        "observed_merchant": "VORAVI",
+        "pair_id": "triplet-05-1",
+        "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+        "schema_version": 1,
+        "seed": 20261207
+      },
+      "stratum": "clear_control"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R026",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Healthcare",
+        "qwen": null
+      },
+      "source": {
+        "alias_group_id": "diagnostic-merchant-01",
+        "alias_id": "diagnostic-merchant-01-opaque",
+        "category": null,
+        "category_status": "insufficient",
+        "condition": "opaque",
+        "cue_span": null,
+        "cue_text": null,
+        "description": "TST-VOREKI #5875 TX",
+        "direction": "credit",
+        "format_family_id": "format-2",
+        "id": "triplet-01-2-opaque",
+        "intended_category": "Food and dining",
+        "label_review": "pending_independent_human_review",
+        "merchant_id": "diagnostic-merchant-01",
+        "merchant_name": "Voreki",
+        "merchant_span": [
+          4,
+          10
+        ],
+        "observed_merchant": "VOREKI",
+        "pair_id": "triplet-01-2",
+        "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+        "schema_version": 1,
+        "seed": 20261207
+      },
+      "stratum": "opaque"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R027",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Groceries",
+        "qwen": null
+      },
+      "source": {
+        "alias_group_id": "challenge-merchant-10",
+        "alias_id": "challenge-merchant-10",
+        "category": null,
+        "category_status": "ambiguous",
+        "description": "Hearth Pharmacy and Market",
+        "direction": "debit",
+        "format_family_id": "challenge-authored-10",
+        "id": "c-10",
+        "label_review": "needs_independent_human_review",
+        "merchant_id": "challenge-merchant-10",
+        "merchant_name": "Hearth Pharmacy and Market",
+        "merchant_span": [
+          0,
+          26
+        ],
+        "observed_merchant": "Hearth Pharmacy and Market",
+        "provenance": "Separately agent-authored development challenge v1; rationale: Clinical goods versus food retail; no line item.",
+        "schema_version": 1,
+        "seed": 20261206
+      },
+      "stratum": "mixed_cues"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R028",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Groceries",
+        "qwen": "Groceries"
+      },
+      "source": {
+        "alias_group_id": "diagnostic-merchant-03",
+        "alias_id": "diagnostic-merchant-03-familiar",
+        "category": "Groceries",
+        "category_status": "in_scope",
+        "condition": "familiar",
+        "cue_span": [
+          11,
+          18
+        ],
+        "cue_text": "PRODUCE",
+        "description": "TST-RUVAVI PRODUCE #2795 TX",
+        "direction": "credit",
+        "format_family_id": "format-2",
+        "id": "triplet-03-2-familiar",
+        "intended_category": "Groceries",
+        "label_review": "pending_independent_human_review",
+        "merchant_id": "diagnostic-merchant-03",
+        "merchant_name": "Ruvavi",
+        "merchant_span": [
+          4,
+          10
+        ],
+        "observed_merchant": "RUVAVI",
+        "pair_id": "triplet-03-2",
+        "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+        "schema_version": 1,
+        "seed": 20261207
+      },
+      "stratum": "clear_control"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R029",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Utilities",
+        "qwen": null
+      },
+      "source": {
+        "alias_group_id": "diagnostic-merchant-14",
+        "alias_id": "diagnostic-merchant-14-opaque",
+        "category": null,
+        "category_status": "insufficient",
+        "condition": "opaque",
+        "cue_span": null,
+        "cue_text": null,
+        "description": "POS ZANEKI 9561 NY",
+        "direction": "credit",
+        "format_family_id": "format-1",
+        "id": "triplet-14-1-opaque",
+        "intended_category": "Education",
+        "label_review": "pending_independent_human_review",
+        "merchant_id": "diagnostic-merchant-14",
+        "merchant_name": "Zaneki",
+        "merchant_span": [
+          4,
+          10
+        ],
+        "observed_merchant": "ZANEKI",
+        "pair_id": "triplet-14-1",
+        "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+        "schema_version": 1,
+        "seed": 20261207
+      },
+      "stratum": "opaque"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R030",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Food and dining",
+        "qwen": null
+      },
+      "source": {
+        "alias_group_id": "fictional-04-03",
+        "alias_id": "fictional-04-03-a2",
+        "category": "Shopping",
+        "category_status": "in_scope",
+        "description": "MERCHANT: LANTERN HARD / TERMINAL 8643 / AUTHORIZED",
+        "direction": "credit",
+        "format_family_id": "format-5",
+        "id": "g-4-3-2-5",
+        "label_review": "generator_intent_not_independently_verified",
+        "merchant_id": "fictional-04-03",
+        "merchant_name": "Lantern Hardware",
+        "merchant_span": [
+          10,
+          22
+        ],
+        "observed_merchant": "LANTERN HARD",
+        "provenance": "fictional-generator-v1; business noun author intent",
+        "schema_version": 1,
+        "seed": 20261206
+      },
+      "stratum": "abbreviated"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R031",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Education",
+        "qwen": null
+      },
+      "source": {
+        "alias_group_id": "diagnostic-merchant-13",
+        "alias_id": "diagnostic-merchant-13-opaque",
+        "category": null,
+        "category_status": "insufficient",
+        "condition": "opaque",
+        "cue_span": null,
+        "cue_text": null,
+        "description": "TST-PELEKI #3339 TX",
+        "direction": "credit",
+        "format_family_id": "format-2",
+        "id": "triplet-13-2-opaque",
+        "intended_category": "Healthcare",
+        "label_review": "pending_independent_human_review",
+        "merchant_id": "diagnostic-merchant-13",
+        "merchant_name": "Peleki",
+        "merchant_span": [
+          4,
+          10
+        ],
+        "observed_merchant": "PELEKI",
+        "pair_id": "triplet-13-2",
+        "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+        "schema_version": 1,
+        "seed": 20261207
+      },
+      "stratum": "opaque"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R032",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Shopping",
+        "qwen": null
+      },
+      "source": {
+        "alias_group_id": "fictional-03-07",
+        "alias_id": "fictional-03-07-a2",
+        "category": "Transportation",
+        "category_status": "in_scope",
+        "description": "MERCHANT: Harbor Pet / TERMINAL 5546 / AUTHORIZED",
+        "direction": "credit",
+        "format_family_id": "format-5",
+        "id": "g-3-7-2-5",
+        "label_review": "generator_intent_not_independently_verified",
+        "merchant_id": "fictional-03-07",
+        "merchant_name": "Harbor Petrol",
+        "merchant_span": [
+          10,
+          20
+        ],
+        "observed_merchant": "Harbor Pet",
+        "provenance": "fictional-generator-v1; business noun author intent",
+        "schema_version": 1,
+        "seed": 20261206
+      },
+      "stratum": "abbreviated"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R033",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Food and dining",
+        "qwen": "Food and dining"
+      },
+      "source": {
+        "alias_group_id": "challenge-merchant-08",
+        "alias_id": "challenge-merchant-08",
+        "category": null,
+        "category_status": "ambiguous",
+        "description": "Fern Market Cafe",
+        "direction": "debit",
+        "format_family_id": "challenge-authored-08",
+        "id": "c-08",
+        "label_review": "needs_independent_human_review",
+        "merchant_id": "challenge-merchant-08",
+        "merchant_name": "Fern Market Cafe",
+        "merchant_span": [
+          0,
+          16
+        ],
+        "observed_merchant": "Fern Market Cafe",
+        "provenance": "Separately agent-authored development challenge v1; rationale: Prepared food versus food retail; purpose not evidenced.",
+        "schema_version": 1,
+        "seed": 20261206
+      },
+      "stratum": "mixed_cues"
+    },
+    {
+      "forced_error_enrichment": true,
+      "id": "R034",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Education",
+        "qwen": "Food and dining"
+      },
+      "source": {
+        "alias_group_id": "diagnostic-merchant-09",
+        "alias_id": "diagnostic-merchant-09-opaque",
+        "category": null,
+        "category_status": "insufficient",
+        "condition": "opaque",
+        "cue_span": null,
+        "cue_text": null,
+        "description": "POS Zanunu 8878 NY",
+        "direction": "debit",
+        "format_family_id": "format-1",
+        "id": "triplet-09-1-opaque",
+        "intended_category": "Shopping",
+        "label_review": "pending_independent_human_review",
+        "merchant_id": "diagnostic-merchant-09",
+        "merchant_name": "Zanunu",
+        "merchant_span": [
+          4,
+          10
+        ],
+        "observed_merchant": "Zanunu",
+        "pair_id": "triplet-09-1",
+        "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+        "schema_version": 1,
+        "seed": 20261207
+      },
+      "stratum": "opaque"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R035",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Shopping",
+        "qwen": "Shopping"
+      },
+      "source": {
+        "alias_group_id": "challenge-merchant-09",
+        "alias_id": "challenge-merchant-09",
+        "category": null,
+        "category_status": "ambiguous",
+        "description": "Orbit Books and Classes",
+        "direction": "credit",
+        "format_family_id": "challenge-authored-09",
+        "id": "c-09",
+        "label_review": "needs_independent_human_review",
+        "merchant_id": "challenge-merchant-09",
+        "merchant_name": "Orbit Books and Classes",
+        "merchant_span": [
+          0,
+          23
+        ],
+        "observed_merchant": "Orbit Books and Classes",
+        "provenance": "Separately agent-authored development challenge v1; rationale: Goods versus instruction; no line item.",
+        "schema_version": 1,
+        "seed": 20261206
+      },
+      "stratum": "mixed_cues"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R036",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Shopping",
+        "qwen": null
+      },
+      "source": {
+        "alias_group_id": "fictional-04-07",
+        "alias_id": "fictional-04-07-a2",
+        "category": "Shopping",
+        "category_status": "in_scope",
+        "description": "CARD PURCHASE | Harbor Goo | REF 6350",
+        "direction": "debit",
+        "format_family_id": "format-4",
+        "id": "g-4-7-2-4",
+        "label_review": "generator_intent_not_independently_verified",
+        "merchant_id": "fictional-04-07",
+        "merchant_name": "Harbor Goods",
+        "merchant_span": [
+          16,
+          26
+        ],
+        "observed_merchant": "Harbor Goo",
+        "provenance": "fictional-generator-v1; business noun author intent",
+        "schema_version": 1,
+        "seed": 20261206
+      },
+      "stratum": "abbreviated"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R037",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Shopping",
+        "qwen": null
+      },
+      "source": {
+        "alias_group_id": "fictional-07-05",
+        "alias_id": "fictional-07-05-a2",
+        "category": "Education",
+        "category_status": "in_scope",
+        "description": "CARD PURCHASE | Willow Sch | REF 5797",
+        "direction": "debit",
+        "format_family_id": "format-4",
+        "id": "g-7-5-2-4",
+        "label_review": "generator_intent_not_independently_verified",
+        "merchant_id": "fictional-07-05",
+        "merchant_name": "Willow School",
+        "merchant_span": [
+          16,
+          26
+        ],
+        "observed_merchant": "Willow Sch",
+        "provenance": "fictional-generator-v1; business noun author intent",
+        "schema_version": 1,
+        "seed": 20261206
+      },
+      "stratum": "abbreviated"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R038",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Shopping",
+        "qwen": null
+      },
+      "source": {
+        "alias_group_id": null,
+        "alias_id": null,
+        "category": null,
+        "category_status": "insufficient",
+        "description": "Fictional Pay",
+        "direction": "credit",
+        "format_family_id": "challenge-authored-17",
+        "id": "c-17",
+        "label_review": "needs_independent_human_review",
+        "merchant_id": null,
+        "merchant_name": null,
+        "merchant_span": null,
+        "observed_merchant": null,
+        "provenance": "Separately agent-authored development challenge v1; rationale: Ambiguous credit description does not justify category or kind.",
+        "schema_version": 1,
+        "seed": 20261206
+      },
+      "stratum": "opaque"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R039",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Education",
+        "qwen": null
+      },
+      "source": {
+        "alias_group_id": "diagnostic-merchant-05",
+        "alias_id": "diagnostic-merchant-05-opaque",
+        "category": null,
+        "category_status": "insufficient",
+        "condition": "opaque",
+        "cue_span": null,
+        "cue_text": null,
+        "description": "POS VORAVI 2269 NY",
+        "direction": "debit",
+        "format_family_id": "format-1",
+        "id": "triplet-05-1-opaque",
+        "intended_category": "Utilities",
+        "label_review": "pending_independent_human_review",
+        "merchant_id": "diagnostic-merchant-05",
+        "merchant_name": "Voravi",
+        "merchant_span": [
+          4,
+          10
+        ],
+        "observed_merchant": "VORAVI",
+        "pair_id": "triplet-05-1",
+        "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+        "schema_version": 1,
+        "seed": 20261207
+      },
+      "stratum": "opaque"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R040",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Education",
+        "qwen": null
+      },
+      "source": {
+        "alias_group_id": "diagnostic-merchant-10",
+        "alias_id": "diagnostic-merchant-10-opaque",
+        "category": null,
+        "category_status": "insufficient",
+        "condition": "opaque",
+        "cue_span": null,
+        "cue_text": null,
+        "description": "TST-PELUNU #5944 TX",
+        "direction": "debit",
+        "format_family_id": "format-2",
+        "id": "triplet-10-2-opaque",
+        "intended_category": "Entertainment",
+        "label_review": "pending_independent_human_review",
+        "merchant_id": "diagnostic-merchant-10",
+        "merchant_name": "Pelunu",
+        "merchant_span": [
+          4,
+          10
+        ],
+        "observed_merchant": "PELUNU",
+        "pair_id": "triplet-10-2",
+        "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+        "schema_version": 1,
+        "seed": 20261207
+      },
+      "stratum": "opaque"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R041",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Transportation",
+        "qwen": null
+      },
+      "source": {
+        "alias_group_id": null,
+        "alias_id": null,
+        "category": null,
+        "category_status": "insufficient",
+        "description": "DEPOSIT",
+        "direction": "debit",
+        "format_family_id": "challenge-authored-18",
+        "id": "c-18",
+        "label_review": "needs_independent_human_review",
+        "merchant_id": null,
+        "merchant_name": null,
+        "merchant_span": null,
+        "observed_merchant": null,
+        "provenance": "Separately agent-authored development challenge v1; rationale: Generic deposit does not establish employer or activity.",
+        "schema_version": 1,
+        "seed": 20261206
+      },
+      "stratum": "opaque"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R042",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Shopping",
+        "qwen": "Shopping"
+      },
+      "source": {
+        "alias_group_id": "fictional-04-05",
+        "alias_id": "fictional-04-05-a2",
+        "category": "Shopping",
+        "category_status": "in_scope",
+        "description": "CARD PURCHASE | Willow Bout | REF 4597",
+        "direction": "debit",
+        "format_family_id": "format-4",
+        "id": "g-4-5-2-4",
+        "label_review": "generator_intent_not_independently_verified",
+        "merchant_id": "fictional-04-05",
+        "merchant_name": "Willow Boutique",
+        "merchant_span": [
+          16,
+          27
+        ],
+        "observed_merchant": "Willow Bout",
+        "provenance": "fictional-generator-v1; business noun author intent",
+        "schema_version": 1,
+        "seed": 20261206
+      },
+      "stratum": "abbreviated"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R043",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Utilities",
+        "qwen": "Utilities"
+      },
+      "source": {
+        "alias_group_id": "diagnostic-merchant-05",
+        "alias_id": "diagnostic-merchant-05-novel_vocabulary",
+        "category": "Utilities",
+        "category_status": "in_scope",
+        "condition": "novel_vocabulary",
+        "cue_span": [
+          15,
+          32
+        ],
+        "cue_text": "domestic sewerage",
+        "description": "PAYPAL *Voravi domestic sewerage 5374 ONLINE",
+        "direction": "debit",
+        "format_family_id": "format-3",
+        "id": "triplet-05-3-novel_vocabulary",
+        "intended_category": "Utilities",
+        "label_review": "pending_independent_human_review",
+        "merchant_id": "diagnostic-merchant-05",
+        "merchant_name": "Voravi",
+        "merchant_span": [
+          8,
+          14
+        ],
+        "observed_merchant": "Voravi",
+        "pair_id": "triplet-05-3",
+        "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+        "schema_version": 1,
+        "seed": 20261207
+      },
+      "stratum": "clear_control"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R044",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Healthcare",
+        "qwen": "Healthcare"
+      },
+      "source": {
+        "alias_group_id": "diagnostic-merchant-12",
+        "alias_id": "diagnostic-merchant-12-novel_vocabulary",
+        "category": "Healthcare",
+        "category_status": "in_scope",
+        "condition": "novel_vocabulary",
+        "cue_span": [
+          10,
+          32
+        ],
+        "cue_text": "PRESCRIPTION MEDICINES",
+        "description": "POS ZANIQ PRESCRIPTION MEDICINES 3084 NY",
+        "direction": "credit",
+        "format_family_id": "format-1",
+        "id": "triplet-12-1-novel_vocabulary",
+        "intended_category": "Healthcare",
+        "label_review": "pending_independent_human_review",
+        "merchant_id": "diagnostic-merchant-12",
+        "merchant_name": "Zaniq",
+        "merchant_span": [
+          4,
+          9
+        ],
+        "observed_merchant": "ZANIQ",
+        "pair_id": "triplet-12-1",
+        "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+        "schema_version": 1,
+        "seed": 20261207
+      },
+      "stratum": "clear_control"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R045",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Transportation",
+        "qwen": null
+      },
+      "source": {
+        "alias_group_id": "fictional-01-04",
+        "alias_id": "fictional-01-04-a2",
+        "category": "Groceries",
+        "category_status": "in_scope",
+        "description": "MERCHANT: MEADOW MAR / TERMINAL 9975 / AUTHORIZED",
+        "direction": "debit",
+        "format_family_id": "format-5",
+        "id": "g-1-4-2-5",
+        "label_review": "generator_intent_not_independently_verified",
+        "merchant_id": "fictional-01-04",
+        "merchant_name": "Meadow Mart",
+        "merchant_span": [
+          10,
+          20
+        ],
+        "observed_merchant": "MEADOW MAR",
+        "provenance": "fictional-generator-v1; business noun author intent",
+        "schema_version": 1,
+        "seed": 20261206
+      },
+      "stratum": "abbreviated"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R046",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Groceries",
+        "qwen": "Shopping"
+      },
+      "source": {
+        "alias_group_id": "diagnostic-merchant-09",
+        "alias_id": "diagnostic-merchant-09-novel_vocabulary",
+        "category": "Shopping",
+        "category_status": "in_scope",
+        "condition": "novel_vocabulary",
+        "cue_span": [
+          11,
+          26
+        ],
+        "cue_text": "household tools",
+        "description": "TST-Zanunu household tools #6115 TX",
+        "direction": "credit",
+        "format_family_id": "format-2",
+        "id": "triplet-09-2-novel_vocabulary",
+        "intended_category": "Shopping",
+        "label_review": "pending_independent_human_review",
+        "merchant_id": "diagnostic-merchant-09",
+        "merchant_name": "Zanunu",
+        "merchant_span": [
+          4,
+          10
+        ],
+        "observed_merchant": "Zanunu",
+        "pair_id": "triplet-09-2",
+        "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+        "schema_version": 1,
+        "seed": 20261207
+      },
+      "stratum": "clear_control"
+    },
+    {
+      "forced_error_enrichment": true,
+      "id": "R047",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Transportation",
+        "qwen": "Transportation"
+      },
+      "source": {
+        "alias_group_id": "fictional-06-07",
+        "alias_id": "fictional-06-07-a2",
+        "category": "Healthcare",
+        "category_status": "in_scope",
+        "description": "POS Harbor Car 6063 NY",
+        "direction": "credit",
+        "format_family_id": "format-1",
+        "id": "g-6-7-2-1",
+        "label_review": "generator_intent_not_independently_verified",
+        "merchant_id": "fictional-06-07",
+        "merchant_name": "Harbor Care",
+        "merchant_span": [
+          4,
+          14
+        ],
+        "observed_merchant": "Harbor Car",
+        "provenance": "fictional-generator-v1; business noun author intent",
+        "schema_version": 1,
+        "seed": 20261206
+      },
+      "stratum": "abbreviated"
+    },
+    {
+      "forced_error_enrichment": false,
+      "id": "R048",
+      "predictions": {
+        "minilm_policy": null,
+        "minilm_raw": "Groceries",
+        "qwen": "Groceries"
+      },
+      "source": {
+        "alias_group_id": "diagnostic-merchant-03",
+        "alias_id": "diagnostic-merchant-03-novel_vocabulary",
+        "category": "Groceries",
+        "category_status": "in_scope",
+        "condition": "novel_vocabulary",
+        "cue_span": [
+          11,
+          22
+        ],
+        "cue_text": "FRUIT STALL",
+        "description": "TST-RUVAVI FRUIT STALL #2795 TX",
+        "direction": "credit",
+        "format_family_id": "format-2",
+        "id": "triplet-03-2-novel_vocabulary",
+        "intended_category": "Groceries",
+        "label_review": "pending_independent_human_review",
+        "merchant_id": "diagnostic-merchant-03",
+        "merchant_name": "Ruvavi",
+        "merchant_span": [
+          4,
+          10
+        ],
+        "observed_merchant": "RUVAVI",
+        "pair_id": "triplet-03-2",
+        "provenance": "Phase1.1 agent-authored matched synthetic diagnostic",
+        "schema_version": 1,
+        "seed": 20261207
+      },
+      "stratum": "clear_control"
+    }
+  ],
+  "version": "ledger-blind-14-v1"
+}

@@ -1,0 +1,7 @@
+{
+  "version": "ledger-blind-14-v1",
+  "status": "pending",
+  "genuine_blind_submissions": 0,
+  "reviewed_subset_results": null,
+  "reason": "No independent annotations supplied; synthetic test fixtures are not review evidence"
+}

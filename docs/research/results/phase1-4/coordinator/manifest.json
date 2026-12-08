@@ -1,0 +1,63 @@
+{
+  "annotations": "none supplied; no independent review claimed",
+  "category_support_proposed": {
+    "<abstain>": 20,
+    "Education": 3,
+    "Entertainment": 3,
+    "Food and dining": 2,
+    "Groceries": 3,
+    "Healthcare": 4,
+    "Shopping": 6,
+    "Transportation": 4,
+    "Utilities": 3
+  },
+  "coordinator_sha256": "014f4f0356ff038c91e74c2b6a4406d707a82302b803764f34fbb27b6a24e51f",
+  "enrichment": "two forced errors plus census of four mixed and four out-of-scope cases",
+  "format_support": {
+    "challenge-authored-08": 1,
+    "challenge-authored-09": 1,
+    "challenge-authored-10": 1,
+    "challenge-authored-11": 1,
+    "challenge-authored-12": 1,
+    "challenge-authored-13": 1,
+    "challenge-authored-14": 1,
+    "challenge-authored-15": 1,
+    "challenge-authored-16": 1,
+    "challenge-authored-17": 1,
+    "challenge-authored-18": 1,
+    "challenge-authored-19": 1,
+    "format-0": 2,
+    "format-1": 12,
+    "format-2": 10,
+    "format-3": 3,
+    "format-4": 4,
+    "format-5": 5
+  },
+  "merchant_groups": 33,
+  "review": "pending",
+  "rows": 48,
+  "sampling": "balanced diagnostic subset, not population accuracy; see frozen plan",
+  "seed": 1401,
+  "shared_sha256": {
+    "annotations.csv": "2f289078d4ecc477f24c6b21a48a729b2be680d319d85a99ffc98752716fa656",
+    "inputs.json": "d8ac4b08cbfdaff4a9a133301f83ff046fd1cc5999b90ef9e30876d4321c615d",
+    "instructions.md": "b74800f9fbeee258037ed774f1540cb1b22116e48c7da9305151cd18abbecd63",
+    "packet.md": "6846b93dd7b855d7d3f69144ef6ea5fd450a21dcb50f41c719f1568df1ac949b"
+  },
+  "source_sha256": {
+    "docs/research/results/local-llm/qwen/results.json": "bd17690f0de079a20789571f0a0645715de92361fa3006fea2f7e577ffebecc2",
+    "docs/research/results/phase1-1/diagnostic.jsonl": "294f24a39ced7680b9e2eeaff70fdb76520e3e2c2c624e1967223bf643a6a281",
+    "docs/research/results/phase1-1/review-inputs.json": "36756b83818f7db6d99818b3c9bb929acea6e50bb6d4b09dd5a7e94c308efdb6",
+    "docs/research/results/phase1-2/results.json": "294dccbeb0784aeb6c1e04916cea7372996328f44365b9a771ea5ec198da0062",
+    "docs/research/results/phase1/manifest.json": "dddd4bc399df0910980dfe28aa298064e389fb454ab894552e63c1e83cd82db2",
+    "research/phase1/challenge.json": "693ae2e620c3e734a70a33c91ece382115cc73c117bb03ff48a3f9a51855606b"
+  },
+  "stratum_support": {
+    "abbreviated": 12,
+    "clear_control": 16,
+    "mixed_cues": 4,
+    "opaque": 12,
+    "out_of_scope": 4
+  },
+  "version": "ledger-blind-14-v1"
+}
