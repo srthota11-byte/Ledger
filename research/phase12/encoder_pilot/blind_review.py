@@ -184,7 +184,10 @@ def make_packet():
         "category_support_proposed": dict(
             Counter(r["source"]["category"] or "<abstain>" for r in key)
         ),
-        "merchant_groups": len({r["source"]["merchant_id"] for r in key}),
+        "merchant_groups": len(
+            {r["source"]["merchant_id"] for r in key if r["source"]["merchant_id"] is not None}
+        ),
+        "ungrouped_rows": sum(r["source"]["merchant_id"] is None for r in key),
         "format_support": dict(Counter(r["source"]["format_family_id"] or "<none>" for r in key)),
         "source_sha256": {p: digest((ROOT / p).read_bytes()) for p in SOURCES},
         "shared_sha256": {name: digest(data) for name, data in shared.items()},

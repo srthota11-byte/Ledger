@@ -20,7 +20,8 @@
     "packet": "48 unique normalized descriptions; deterministic bytes and ZIP; exact model input text; four reviewer files only",
     "scorer": "synthetic hand-count fixture only; labels/keys/source hashes unchanged; no human metrics invented",
     "publication": "History scan passed. File scan false positives were computed coordinator content hashes named like keys, including a checksum map keyed by answer-key filename. Used coordinator_sha256 and path/sha256 records; no credential, no scan suppression.",
-    "reproduction": "Fresh documented CLI invocation in a temporary directory reproduced all7 generated packet/key/archive files byte-for-byte"
+    "reproduction": "Fresh documented CLI invocation in a temporary directory reproduced all7 generated packet/key/archive files byte-for-byte",
+    "group_support": "32 non-null merchant groups; four rows without merchant IDs are reported separately, not counted as one group"
   },
   "artifact_sha256": [
     {
@@ -29,7 +30,7 @@
     },
     {
       "path": "coordinator/manifest.json",
-      "sha256": "0e975bd32db0e6a42d54850eb747393d597020f0f0d22c43923d9a0c3321075c"
+      "sha256": "75c8ee5d5c8256b8ea4d4fe5eeb38561111bbbd66134957bbf1b123cb6998ad8"
     },
     {
       "path": "review-packet.zip",

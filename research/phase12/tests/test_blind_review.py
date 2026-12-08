@@ -65,6 +65,8 @@ def test_deterministic_share_bundle_is_blind_and_matches_checked_in_files():
         "out_of_scope": 4,
         "clear_control": 16,
     }
+    assert manifest["merchant_groups"] == 32
+    assert manifest["ungrouped_rows"] == 4
     assert sum(r["forced_error_enrichment"] for r in key["items"]) == 2
     assert all(
         r["source"]["description"] == i["description"]
