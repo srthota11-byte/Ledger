@@ -1,0 +1,81 @@
+{
+  "base": "855da37c2bc7f381180569764683b5dcef6b6367",
+  "evidence": "synthetic development only; labels pending independent review",
+  "local_checks": {
+    "backend_tests": 86,
+    "existing_research_original_and_supplemental_verifiers": "passed",
+    "existing_research_tests": 35,
+    "frontend_initial": "34 passed; unchanged App.test.tsx needs_review credit test timed out (5000 ms); worker termination warning",
+    "frontend_rerun": "35/35 passed; lint and production build passed; no app/test changes",
+    "frontend_source_changes": false,
+    "new_contract_tests": 10,
+    "ruff": "passed"
+  },
+  "local_real_model": {
+    "encoder_state_unchanged": true,
+    "model_weights_external_and_not_committed": true,
+    "original_description_only_tfidf_reproduced": true,
+    "predictions_sha256": "6fb925bbd3d921fc68e698048453b47e589027daf2287f4cd8d35a51f9f892bf",
+    "repeated_in_fresh_process": true,
+    "scores_sha256": "730bdfb5c8868000bf6a6a410fce447d52fb6e5caa817839bcb0c267d85604da",
+    "selections_predictions_scores_identical": true
+  },
+  "ordinary_ci": {
+    "core_environment_has_sentence_transformers": false,
+    "core_environment_has_torch": false,
+    "kind": "contract and metric tests with fake encoders; no real model inference",
+    "new_contract_tests": 10
+  },
+  "plan_commit": "047b16e",
+  "repeat_performance": {
+    "cold_load_note": "first load in fresh process; OS page cache may be warm",
+    "cold_local_model_load_including_imports_seconds": 2.809323833003873,
+    "embedding_batch_size_for_fitting_and_scoring": 32,
+    "final_head_fit_seconds": 0.013172541992389597,
+    "head_artifact_bytes": 25839,
+    "inference": {
+      "encoder_end_to_end": {
+        "batch_size": 1,
+        "cached_embeddings_used": false,
+        "includes": "raw text validation, tokenization/feature transform, encoding and classification",
+        "p50_ms": 3.0253125,
+        "p95_ms": 3.8002643,
+        "passes": 3,
+        "samples": 300,
+        "throughput_rows_per_second": 320.06593358259306,
+        "unique_rows": 100,
+        "warmup_predictions": 10
+      },
+      "tfidf_description_end_to_end": {
+        "batch_size": 1,
+        "cached_embeddings_used": false,
+        "includes": "raw text validation, tokenization/feature transform, encoding and classification",
+        "p50_ms": 0.346271,
+        "p95_ms": 0.35981040000000003,
+        "passes": 3,
+        "samples": 300,
+        "throughput_rows_per_second": 2874.796627478889,
+        "unique_rows": 100,
+        "warmup_predictions": 10
+      }
+    },
+    "safetensors_bytes": 90868376,
+    "snapshot_file_bytes": 91578415,
+    "tfidf_artifact_bytes": 242828,
+    "tfidf_final_fit_seconds": 0.03561325000191573,
+    "total_wall_seconds": 5.756208000006154,
+    "training_encoding_seconds": 0.8192283749958733,
+    "training_grouped_selection_seconds": 0.07256233399675693
+  },
+  "review": {
+    "independent_annotations_supplied": false,
+    "status": "pending; no reviewed subset"
+  },
+  "scope": {
+    "app_or_existing_fixture_changes": false,
+    "encoder_fine_tuning": false,
+    "final_holdout_created_or_accessed": false,
+    "llm_download_or_training": false
+  },
+  "verified_on": "2026-12-07"
+}

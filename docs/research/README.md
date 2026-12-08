@@ -2,7 +2,9 @@
 
 > Historical Phase 0 baseline. The invalid-commit response and flagged frontend dependencies are remediated in [Phase 0.1](PHASE0-1.md); original result JSON remains unchanged.
 
-**Current diagnostic:** [Phase 1.1 matched cue diagnostic and blind review packet](PHASE1-1.md). Review is pending; the fitted policy is unchanged.
+**Current pilot:** [Phase 1.2 frozen MiniLM head-only comparison](PHASE1-2.md). Local real-model evidence is separate from weight-free CI; all labels remain pending review and no policy passes the coverage gate.
+
+**Phase 1.1 diagnostic:** [Phase 1.1 matched cue diagnostic and blind review packet](PHASE1-1.md). Review is pending; the fitted policy is unchanged.
 
 **Phase 1 research:** [Phase 1 synthetic dataset and CPU results](PHASE1.md), with its [frozen first-experiment plan](PHASE1-PLAN.md). No candidate meets the integration gate. Production behavior and master remain unchanged.
 
