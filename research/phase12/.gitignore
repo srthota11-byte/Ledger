@@ -1,0 +1,6 @@
+.venv/
+results/
+artifacts/
+*.safetensors
+*.bin
+*.pt
