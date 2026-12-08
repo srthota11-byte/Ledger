@@ -1,0 +1,341 @@
+{
+  "feasible": true,
+  "identity": {
+    "binary_sha256": "1eefc728420bc6926adedfc9d5dc9ed7fa063c3203e299f5c2cd0f8b1dd98758",
+    "blob_manifest": {
+      "config": {
+        "digest": "sha256:08f9698c1116d2ba3d2c1751f6e98919823e13bb28ff5eb7451c7bc9b40907c5",
+        "mediaType": "application/vnd.docker.container.image.v1+json",
+        "size": 177
+      },
+      "format": "gguf",
+      "layers": [
+        {
+          "digest": "sha256:f836f08f921193f4d6b6a6952dba0a6fb116759d26a757bcb395d570d73976ca",
+          "from": "mmproj.gguf",
+          "mediaType": "application/vnd.ollama.image.projector",
+          "size": 921704832
+        },
+        {
+          "digest": "sha256:02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+          "from": "model.gguf",
+          "mediaType": "application/vnd.ollama.image.model",
+          "size": 5629109120
+        },
+        {
+          "digest": "sha256:b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+          "mediaType": "application/vnd.ollama.image.template",
+          "size": 13
+        },
+        {
+          "digest": "sha256:50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+          "mediaType": "application/vnd.ollama.image.license",
+          "size": 11343
+        },
+        {
+          "digest": "sha256:9371364b27a52acac9d87f88bd93c9db1174d8d6ec57f6888925cdc1788871ff",
+          "mediaType": "application/vnd.ollama.image.params",
+          "size": 65
+        }
+      ],
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "runner": "llamacpp",
+      "schemaVersion": 2
+    },
+    "bytes": 6550825550,
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "details": {
+      "families": [
+        "qwen35"
+      ],
+      "family": "qwen35",
+      "format": "gguf",
+      "parameter_size": "9.0B",
+      "parent_model": "model.gguf",
+      "quantization_level": "Q4_K_M"
+    },
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "manifest_sha256": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "name": "qwen3.5:9b-q4_K_M",
+    "prompt_sha256": "b51ba9abdb5639d1ac3b4b0474cd21810b9949bdc3f564e4eea00f43214303d4",
+    "runtime": "0.34.4",
+    "thinking": {
+      "default": true,
+      "values": [
+        false,
+        true
+      ]
+    }
+  },
+  "ledger_open": "visibly confirmed fictional Ledger on port5189; disposable /tmp/ledger-phase13-ui/fictional.db",
+  "memory": {
+    "baseline": {
+      "compressed_bytes": 646217728,
+      "loaded_names": [],
+      "ollama_allocation_bytes": 0,
+      "ollama_rss_bytes": 24543232,
+      "ollama_vram_bytes": 0,
+      "pressure_level": 1,
+      "swap_used_bytes": 4606268538
+    },
+    "max_ollama_rss_bytes": 7003045888,
+    "max_ollama_vram_bytes": 6129681693,
+    "max_pressure": 1,
+    "note": "shared RSS/Metal allocations overlap; never sum as independent RAM",
+    "samples": [
+      {
+        "compressed_bytes": 646201344,
+        "loaded_names": [],
+        "ollama_allocation_bytes": 0,
+        "ollama_rss_bytes": 37601280,
+        "ollama_vram_bytes": 0,
+        "pressure_level": 1,
+        "swap_used_bytes": 4606268538
+      },
+      {
+        "compressed_bytes": 645332992,
+        "loaded_names": [],
+        "ollama_allocation_bytes": 0,
+        "ollama_rss_bytes": 811499520,
+        "ollama_vram_bytes": 0,
+        "pressure_level": 1,
+        "swap_used_bytes": 4606268538
+      },
+      {
+        "compressed_bytes": 645791744,
+        "loaded_names": [],
+        "ollama_allocation_bytes": 0,
+        "ollama_rss_bytes": 1984380928,
+        "ollama_vram_bytes": 0,
+        "pressure_level": 1,
+        "swap_used_bytes": 4606268538
+      },
+      {
+        "compressed_bytes": 644513792,
+        "loaded_names": [],
+        "ollama_allocation_bytes": 0,
+        "ollama_rss_bytes": 3203579904,
+        "ollama_vram_bytes": 0,
+        "pressure_level": 1,
+        "swap_used_bytes": 4606268538
+      },
+      {
+        "compressed_bytes": 643022848,
+        "loaded_names": [],
+        "ollama_allocation_bytes": 0,
+        "ollama_rss_bytes": 4306386944,
+        "ollama_vram_bytes": 0,
+        "pressure_level": 1,
+        "swap_used_bytes": 4606268538
+      },
+      {
+        "compressed_bytes": 642482176,
+        "loaded_names": [],
+        "ollama_allocation_bytes": 0,
+        "ollama_rss_bytes": 5430296576,
+        "ollama_vram_bytes": 0,
+        "pressure_level": 1,
+        "swap_used_bytes": 4606268538
+      },
+      {
+        "compressed_bytes": 642924544,
+        "loaded_names": [],
+        "ollama_allocation_bytes": 0,
+        "ollama_rss_bytes": 6835470336,
+        "ollama_vram_bytes": 0,
+        "pressure_level": 1,
+        "swap_used_bytes": 4606268538
+      },
+      {
+        "compressed_bytes": 571604992,
+        "loaded_names": [
+          "qwen3.5:9b-q4_K_M"
+        ],
+        "ollama_allocation_bytes": 6129681693,
+        "ollama_rss_bytes": 6965755904,
+        "ollama_vram_bytes": 6129681693,
+        "pressure_level": 1,
+        "swap_used_bytes": 4606268538
+      },
+      {
+        "compressed_bytes": 572063744,
+        "loaded_names": [
+          "qwen3.5:9b-q4_K_M"
+        ],
+        "ollama_allocation_bytes": 6129681693,
+        "ollama_rss_bytes": 6965755904,
+        "ollama_vram_bytes": 6129681693,
+        "pressure_level": 1,
+        "swap_used_bytes": 4597879930
+      },
+      {
+        "compressed_bytes": 573505536,
+        "loaded_names": [
+          "qwen3.5:9b-q4_K_M"
+        ],
+        "ollama_allocation_bytes": 6129681693,
+        "ollama_rss_bytes": 7002783744,
+        "ollama_vram_bytes": 6129681693,
+        "pressure_level": 1,
+        "swap_used_bytes": 4589491322
+      },
+      {
+        "compressed_bytes": 574324736,
+        "loaded_names": [
+          "qwen3.5:9b-q4_K_M"
+        ],
+        "ollama_allocation_bytes": 6129681693,
+        "ollama_rss_bytes": 7002783744,
+        "ollama_vram_bytes": 6129681693,
+        "pressure_level": 1,
+        "swap_used_bytes": 4589491322
+      },
+      {
+        "compressed_bytes": 574406656,
+        "loaded_names": [
+          "qwen3.5:9b-q4_K_M"
+        ],
+        "ollama_allocation_bytes": 6129681693,
+        "ollama_rss_bytes": 7002800128,
+        "ollama_vram_bytes": 6129681693,
+        "pressure_level": 1,
+        "swap_used_bytes": 4589491322
+      },
+      {
+        "compressed_bytes": 573816832,
+        "loaded_names": [
+          "qwen3.5:9b-q4_K_M"
+        ],
+        "ollama_allocation_bytes": 6129681693,
+        "ollama_rss_bytes": 7002882048,
+        "ollama_vram_bytes": 6129681693,
+        "pressure_level": 1,
+        "swap_used_bytes": 4589491322
+      },
+      {
+        "compressed_bytes": 574357504,
+        "loaded_names": [
+          "qwen3.5:9b-q4_K_M"
+        ],
+        "ollama_allocation_bytes": 6129681693,
+        "ollama_rss_bytes": 7002882048,
+        "ollama_vram_bytes": 6129681693,
+        "pressure_level": 1,
+        "swap_used_bytes": 4589491322
+      },
+      {
+        "compressed_bytes": 574308352,
+        "loaded_names": [
+          "qwen3.5:9b-q4_K_M"
+        ],
+        "ollama_allocation_bytes": 6129681693,
+        "ollama_rss_bytes": 7002882048,
+        "ollama_vram_bytes": 6129681693,
+        "pressure_level": 1,
+        "swap_used_bytes": 4589491322
+      },
+      {
+        "compressed_bytes": 574308352,
+        "loaded_names": [
+          "qwen3.5:9b-q4_K_M"
+        ],
+        "ollama_allocation_bytes": 6129681693,
+        "ollama_rss_bytes": 7003045888,
+        "ollama_vram_bytes": 6129681693,
+        "pressure_level": 1,
+        "swap_used_bytes": 4589491322
+      },
+      {
+        "compressed_bytes": 574226432,
+        "loaded_names": [
+          "qwen3.5:9b-q4_K_M"
+        ],
+        "ollama_allocation_bytes": 6129681693,
+        "ollama_rss_bytes": 7003045888,
+        "ollama_vram_bytes": 6129681693,
+        "pressure_level": 1,
+        "swap_used_bytes": 4589491322
+      },
+      {
+        "compressed_bytes": 574341120,
+        "loaded_names": [
+          "qwen3.5:9b-q4_K_M"
+        ],
+        "ollama_allocation_bytes": 6129681693,
+        "ollama_rss_bytes": 7003045888,
+        "ollama_vram_bytes": 6129681693,
+        "pressure_level": 1,
+        "swap_used_bytes": 4589491322
+      }
+    ],
+    "stop_reason": null,
+    "swap_growth_bytes": 0
+  },
+  "smoke": [
+    {
+      "description": "Alder Cafe",
+      "done_reason": "stop",
+      "eval_count": 9,
+      "eval_duration": 499953000,
+      "load_duration": 6562409875,
+      "prediction": "Food and dining",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 350,
+      "prompt_eval_duration": 2378411000,
+      "response": "{\"decision\": \"Food and dining\"}",
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 9.446986542010563
+    },
+    {
+      "description": "Copper Parking",
+      "done_reason": "stop",
+      "eval_count": 8,
+      "eval_duration": 424053000,
+      "load_duration": 2493708,
+      "prediction": "Transportation",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 350,
+      "prompt_eval_duration": 2373829000,
+      "response": "{\"decision\": \"Transportation\"}",
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 2.8079812499927357
+    },
+    {
+      "description": "Unspecified payment",
+      "done_reason": "stop",
+      "eval_count": 8,
+      "eval_duration": 439244000,
+      "load_duration": 1898167,
+      "prediction": null,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 350,
+      "prompt_eval_duration": 2375495000,
+      "response": "{\"decision\": \"Needs review\"}",
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 2.822460208000848
+    },
+    {
+      "description": "Cafe and Market",
+      "done_reason": "stop",
+      "eval_count": 8,
+      "eval_duration": 443039000,
+      "load_duration": 1103459,
+      "prediction": null,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 351,
+      "prompt_eval_duration": 2365818000,
+      "response": "{\"decision\": \"Needs review\"}",
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 2.8142558749968885
+    }
+  ]
+}

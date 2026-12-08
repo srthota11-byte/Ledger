@@ -1,0 +1,66 @@
+{
+  "scope": "provisional synthetic development; independent review pending; no final holdout",
+  "base": "695fa6837e0cad31d34125b92ae723b6f4c0205d",
+  "protected_files_unchanged_against_base": [
+    "backend",
+    "frontend",
+    "sample-data",
+    "research/phase1",
+    "docs/research/results/phase1",
+    "docs/research/results/phase1-1",
+    "docs/research/results/phase1-2",
+    "docs/research/PHASE1-2.md",
+    "docs/research/PHASE1-2-PLAN.md"
+  ],
+  "checks": {
+    "backend": "86 passed; Ruff passed",
+    "frontend": "initial unchanged InsightsPage focus failure at line47; full rerun35 passed; lint and build passed; npm ci0 vulnerabilities",
+    "phase1": "35 passed; Ruff passed; Phase1 and1.1 hashes and historical scores reproduced",
+    "phase12": "32 passed; Ruff passed; optional Torch and sentence_transformers absent in CI-equivalent environment",
+    "local_model": "Qwen788 rows complete; response validation, all metrics and paired comparisons recomputed offline; Gemma stopped after failed memory smoke",
+    "phase13": "two real offline CPU runs; predictions and scores match exactly, timings excluded; raw Phase1.2 predictions match",
+    "helper": "temporary SQLite path verified; income100000 expense5734 net94266 cents; process terminated"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "node": "22.23.5",
+    "ollama": "0.34.4",
+    "research_dependencies": "research/phase12/uv.lock; optional model group only for local MiniLM, absent from ordinary CI"
+  },
+  "sha256": {
+    "research/phase12/uv.lock": "ec8cc24dd3b45623d0812f46cc9e303fafa81b5f13169fd5b1102bb0125476a7",
+    "research/phase13/prompt.json": "b51ba9abdb5639d1ac3b4b0474cd21810b9949bdc3f564e4eea00f43214303d4",
+    "docs/research/results/phase1-3/results.json": "734f01dd03dae53aa1b95e398bdc69be531ccbaf196e07054d2e06057596faff",
+    "docs/research/results/phase1-3/calibration.json": "6c353b8f9bba6972794d27efd82df9fd2a4d9801d68e2c17a514c557735e2c75",
+    "docs/research/results/local-llm/qwen/results.json": "bd17690f0de079a20789571f0a0645715de92361fa3006fea2f7e577ffebecc2"
+  },
+  "commands": {
+    "backend": [
+      "uv sync --locked --group dev",
+      "uv run ruff check .",
+      "uv run pytest"
+    ],
+    "frontend": [
+      "npm ci",
+      "npm test",
+      "npm run lint",
+      "npm run build"
+    ],
+    "research/phase1": [
+      "uv sync --locked --group dev",
+      "uv run ruff check .",
+      "uv run pytest -q",
+      "uv run python -m ledger_research.data --output generated",
+      "uv run python -m ledger_research.run --data generated --output results/ci.json",
+      "uv run python -m ledger_research.verify --data generated --result results/ci.json",
+      "uv run python -m ledger_research.phase11_data --original generated --output generated/phase11",
+      "uv run python -m ledger_research.phase11_run --original generated --diagnostic generated/phase11 --output results/phase11-ci.json --verify"
+    ],
+    "research/phase12": [
+      "uv sync --locked --group dev",
+      "uv run ruff check .",
+      "uv run pytest -q",
+      "uv run python -m encoder_pilot.llm_verify --original ../phase1/generated --result ../../docs/research/results/local-llm/qwen/results.json"
+    ]
+  }
+}

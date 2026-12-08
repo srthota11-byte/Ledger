@@ -1,0 +1,467 @@
+{
+  "evidence": "provisional synthetic development; all labels pending independent review",
+  "models": {
+    "gemma": {
+      "complete": false,
+      "gate": {
+        "passes": false
+      },
+      "identity": {
+        "binary_sha256": "1eefc728420bc6926adedfc9d5dc9ed7fa063c3203e299f5c2cd0f8b1dd98758",
+        "blob_manifest": {
+          "config": {
+            "digest": "sha256:e5ca99f918964e7d5a912f974eae708ae59370883a5b182fc0660fe7adf3f0e4",
+            "mediaType": "application/vnd.docker.container.image.v1+json",
+            "size": 242
+          },
+          "format": "gguf",
+          "layers": [
+            {
+              "digest": "sha256:0cb0cd0a5c499d92942caa22fe5abb98f6e8874868d590e2b094ece4ac8e6d28",
+              "from": "12b/gguf/mmproj-bf16.gguf",
+              "mediaType": "application/vnd.ollama.image.projector",
+              "size": 175115616
+            },
+            {
+              "digest": "sha256:bb722270d54346adc198f213851dbe0207e87c3ecf2a0aff4d92262726215391",
+              "from": "imatrix-20260927-12b/model-q4_K_M.gguf",
+              "mediaType": "application/vnd.ollama.image.model",
+              "size": 7381383680
+            },
+            {
+              "digest": "sha256:7008a656050bed18f6741406a631e83fa75ee1a02308f2e4f40d978cfbb3ce4b",
+              "from": "12b.gguf",
+              "mediaType": "application/vnd.ollama.image.draft",
+              "size": 465109152
+            },
+            {
+              "digest": "sha256:b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+              "mediaType": "application/vnd.ollama.image.template",
+              "size": 13
+            },
+            {
+              "digest": "sha256:0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+              "mediaType": "application/vnd.ollama.image.license",
+              "size": 10174
+            },
+            {
+              "digest": "sha256:2365fbb6d97bf654fdda0353b7505baa2254c662122cff0f153e4b47e6220ded",
+              "mediaType": "application/vnd.ollama.image.params",
+              "size": 64
+            }
+          ],
+          "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+          "runner": "llamacpp",
+          "schemaVersion": 2
+        },
+        "bytes": 8021618941,
+        "capabilities": [
+          "completion",
+          "vision",
+          "audio",
+          "tools",
+          "thinking"
+        ],
+        "details": {
+          "families": [
+            "gemma4"
+          ],
+          "family": "gemma4",
+          "format": "gguf",
+          "parameter_size": "11.9B",
+          "parent_model": "imatrix-20260927-12b/model-q4_K_M.gguf",
+          "quantization_level": "Q4_K_M"
+        },
+        "digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+        "manifest_sha256": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+        "name": "gemma4:12b-it-q4_K_M",
+        "prompt_sha256": "b51ba9abdb5639d1ac3b4b0474cd21810b9949bdc3f564e4eea00f43214303d4",
+        "runtime": "0.34.4",
+        "thinking": {
+          "default": true,
+          "values": [
+            false,
+            true
+          ]
+        }
+      },
+      "reason": "full quality not scored: failed feasibility smoke",
+      "rows": 0,
+      "smoke_feasible": false,
+      "smoke_memory": {
+        "max_ollama_rss_bytes": 8871854080,
+        "max_ollama_vram_bytes": 1121913404,
+        "max_pressure": 4,
+        "stop_reason": "swap growth >=1 GiB",
+        "swap_growth_bytes": 4180347453
+      },
+      "smoke_seconds": [
+        17.40146325000387
+      ]
+    },
+    "qwen": {
+      "complete": true,
+      "gate": {
+        "complete": true,
+        "passes": false
+      },
+      "identity": {
+        "binary_sha256": "1eefc728420bc6926adedfc9d5dc9ed7fa063c3203e299f5c2cd0f8b1dd98758",
+        "blob_manifest": {
+          "config": {
+            "digest": "sha256:08f9698c1116d2ba3d2c1751f6e98919823e13bb28ff5eb7451c7bc9b40907c5",
+            "mediaType": "application/vnd.docker.container.image.v1+json",
+            "size": 177
+          },
+          "format": "gguf",
+          "layers": [
+            {
+              "digest": "sha256:f836f08f921193f4d6b6a6952dba0a6fb116759d26a757bcb395d570d73976ca",
+              "from": "mmproj.gguf",
+              "mediaType": "application/vnd.ollama.image.projector",
+              "size": 921704832
+            },
+            {
+              "digest": "sha256:02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+              "from": "model.gguf",
+              "mediaType": "application/vnd.ollama.image.model",
+              "size": 5629109120
+            },
+            {
+              "digest": "sha256:b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+              "mediaType": "application/vnd.ollama.image.template",
+              "size": 13
+            },
+            {
+              "digest": "sha256:50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+              "mediaType": "application/vnd.ollama.image.license",
+              "size": 11343
+            },
+            {
+              "digest": "sha256:9371364b27a52acac9d87f88bd93c9db1174d8d6ec57f6888925cdc1788871ff",
+              "mediaType": "application/vnd.ollama.image.params",
+              "size": 65
+            }
+          ],
+          "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+          "runner": "llamacpp",
+          "schemaVersion": 2
+        },
+        "bytes": 6550825550,
+        "capabilities": [
+          "completion",
+          "vision",
+          "tools",
+          "thinking"
+        ],
+        "details": {
+          "families": [
+            "qwen35"
+          ],
+          "family": "qwen35",
+          "format": "gguf",
+          "parameter_size": "9.0B",
+          "parent_model": "model.gguf",
+          "quantization_level": "Q4_K_M"
+        },
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "manifest_sha256": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "name": "qwen3.5:9b-q4_K_M",
+        "prompt_sha256": "b51ba9abdb5639d1ac3b4b0474cd21810b9949bdc3f564e4eea00f43214303d4",
+        "runtime": "0.34.4",
+        "thinking": {
+          "default": true,
+          "values": [
+            false,
+            true
+          ]
+        }
+      },
+      "invalid_n": 0,
+      "memory": {
+        "max_ollama_rss_bytes": 7004258304,
+        "max_ollama_vram_bytes": 6129681693,
+        "max_pressure": 1,
+        "stop_reason": null,
+        "swap_growth_bytes": 0
+      },
+      "p50_seconds": 4.3587161879986525,
+      "p95_seconds": 5.479278893746959,
+      "rows": 788,
+      "slices": {
+        "all_rows": {
+          "accuracy_among_valid_predictions": 0.9335604770017035,
+          "all_accepted_accuracy": 0.9256756756756757,
+          "all_valid_accepted_n": 592,
+          "classifiable_n": 712,
+          "counts": {
+            "correct_valid": 548,
+            "invalid_excluded": 0,
+            "invalid_in_scope": 0,
+            "null_excluded": 71,
+            "null_in_scope": 125,
+            "valid_excluded": 5,
+            "valid_in_scope": 587
+          },
+          "excluded_by_status": {
+            "ambiguous": {
+              "n": 4,
+              "non_null_false_accepts": 3,
+              "null_abstentions": 1,
+              "valid_false_accepts": 3
+            },
+            "insufficient": {
+              "n": 68,
+              "non_null_false_accepts": 1,
+              "null_abstentions": 67,
+              "valid_false_accepts": 1
+            },
+            "out_of_scope": {
+              "n": 4,
+              "non_null_false_accepts": 1,
+              "null_abstentions": 3,
+              "valid_false_accepts": 1
+            }
+          },
+          "full_set_accuracy": 0.7696629213483146,
+          "full_set_macro_f1": 0.8422850461601361,
+          "invalid_outputs": 0,
+          "latency": {
+            "n": 788,
+            "p50_seconds": 4.3587161879986525,
+            "p95_seconds": 5.479278893746959
+          },
+          "n": 788,
+          "valid_label_coverage": 0.824438202247191
+        },
+        "diagnostic/familiar": {
+          "accuracy_among_valid_predictions": 0.9841269841269841,
+          "all_accepted_accuracy": 0.9841269841269841,
+          "all_valid_accepted_n": 63,
+          "classifiable_n": 64,
+          "counts": {
+            "correct_valid": 62,
+            "invalid_excluded": 0,
+            "invalid_in_scope": 0,
+            "null_excluded": 0,
+            "null_in_scope": 1,
+            "valid_excluded": 0,
+            "valid_in_scope": 63
+          },
+          "excluded_by_status": {},
+          "full_set_accuracy": 0.96875,
+          "full_set_macro_f1": 0.9747899159663865,
+          "invalid_outputs": 0,
+          "latency": {
+            "n": 64,
+            "p50_seconds": 4.364464854494145,
+            "p95_seconds": 4.511875597298785
+          },
+          "n": 64,
+          "valid_label_coverage": 0.984375
+        },
+        "diagnostic/novel_vocabulary": {
+          "accuracy_among_valid_predictions": 1.0,
+          "all_accepted_accuracy": 1.0,
+          "all_valid_accepted_n": 64,
+          "classifiable_n": 64,
+          "counts": {
+            "correct_valid": 64,
+            "invalid_excluded": 0,
+            "invalid_in_scope": 0,
+            "null_excluded": 0,
+            "null_in_scope": 0,
+            "valid_excluded": 0,
+            "valid_in_scope": 64
+          },
+          "excluded_by_status": {},
+          "full_set_accuracy": 1.0,
+          "full_set_macro_f1": 1.0,
+          "invalid_outputs": 0,
+          "latency": {
+            "n": 64,
+            "p50_seconds": 5.355940896006359,
+            "p95_seconds": 5.560225631305366
+          },
+          "n": 64,
+          "valid_label_coverage": 1.0
+        },
+        "diagnostic/opaque": {
+          "accuracy_among_valid_predictions": null,
+          "all_accepted_accuracy": 0.0,
+          "all_valid_accepted_n": 1,
+          "classifiable_n": 0,
+          "counts": {
+            "correct_valid": 0,
+            "invalid_excluded": 0,
+            "invalid_in_scope": 0,
+            "null_excluded": 63,
+            "null_in_scope": 0,
+            "valid_excluded": 1,
+            "valid_in_scope": 0
+          },
+          "excluded_by_status": {
+            "insufficient": {
+              "n": 64,
+              "non_null_false_accepts": 1,
+              "null_abstentions": 63,
+              "valid_false_accepts": 1
+            }
+          },
+          "full_set_accuracy": null,
+          "full_set_macro_f1": null,
+          "invalid_outputs": 0,
+          "latency": {
+            "n": 64,
+            "p50_seconds": 5.45094377049827,
+            "p95_seconds": 5.965253218799625
+          },
+          "n": 64,
+          "valid_label_coverage": null
+        },
+        "original/challenge": {
+          "accuracy_among_valid_predictions": 1.0,
+          "all_accepted_accuracy": 0.6666666666666666,
+          "all_valid_accepted_n": 12,
+          "classifiable_n": 8,
+          "counts": {
+            "correct_valid": 8,
+            "invalid_excluded": 0,
+            "invalid_in_scope": 0,
+            "null_excluded": 8,
+            "null_in_scope": 0,
+            "valid_excluded": 4,
+            "valid_in_scope": 8
+          },
+          "excluded_by_status": {
+            "ambiguous": {
+              "n": 4,
+              "non_null_false_accepts": 3,
+              "null_abstentions": 1,
+              "valid_false_accepts": 3
+            },
+            "insufficient": {
+              "n": 4,
+              "non_null_false_accepts": 0,
+              "null_abstentions": 4,
+              "valid_false_accepts": 0
+            },
+            "out_of_scope": {
+              "n": 4,
+              "non_null_false_accepts": 1,
+              "null_abstentions": 3,
+              "valid_false_accepts": 1
+            }
+          },
+          "full_set_accuracy": 1.0,
+          "full_set_macro_f1": 1.0,
+          "invalid_outputs": 0,
+          "latency": {
+            "n": 20,
+            "p50_seconds": 3.0896180834970437,
+            "p95_seconds": 3.175697371152637
+          },
+          "n": 20,
+          "valid_label_coverage": 1.0
+        },
+        "original/joint": {
+          "accuracy_among_valid_predictions": 0.881578947368421,
+          "all_accepted_accuracy": 0.881578947368421,
+          "all_valid_accepted_n": 76,
+          "classifiable_n": 96,
+          "counts": {
+            "correct_valid": 67,
+            "invalid_excluded": 0,
+            "invalid_in_scope": 0,
+            "null_excluded": 0,
+            "null_in_scope": 20,
+            "valid_excluded": 0,
+            "valid_in_scope": 76
+          },
+          "excluded_by_status": {},
+          "full_set_accuracy": 0.6979166666666666,
+          "full_set_macro_f1": 0.7788603558912484,
+          "invalid_outputs": 0,
+          "latency": {
+            "n": 96,
+            "p50_seconds": 4.1205697285040515,
+            "p95_seconds": 4.41165952125084
+          },
+          "n": 96,
+          "valid_label_coverage": 0.7916666666666666
+        },
+        "original/unseen_formats": {
+          "accuracy_among_valid_predictions": 0.9587155963302753,
+          "all_accepted_accuracy": 0.9587155963302753,
+          "all_valid_accepted_n": 218,
+          "classifiable_n": 288,
+          "counts": {
+            "correct_valid": 209,
+            "invalid_excluded": 0,
+            "invalid_in_scope": 0,
+            "null_excluded": 0,
+            "null_in_scope": 70,
+            "valid_excluded": 0,
+            "valid_in_scope": 218
+          },
+          "excluded_by_status": {},
+          "full_set_accuracy": 0.7256944444444444,
+          "full_set_macro_f1": 0.8234185526751107,
+          "invalid_outputs": 0,
+          "latency": {
+            "n": 288,
+            "p50_seconds": 4.351548791499226,
+            "p95_seconds": 4.524333989697333
+          },
+          "n": 288,
+          "valid_label_coverage": 0.7569444444444444
+        },
+        "original/unseen_merchants": {
+          "accuracy_among_valid_predictions": 0.8734177215189873,
+          "all_accepted_accuracy": 0.8734177215189873,
+          "all_valid_accepted_n": 158,
+          "classifiable_n": 192,
+          "counts": {
+            "correct_valid": 138,
+            "invalid_excluded": 0,
+            "invalid_in_scope": 0,
+            "null_excluded": 0,
+            "null_in_scope": 34,
+            "valid_excluded": 0,
+            "valid_in_scope": 158
+          },
+          "excluded_by_status": {},
+          "full_set_accuracy": 0.71875,
+          "full_set_macro_f1": 0.7859360629349861,
+          "invalid_outputs": 0,
+          "latency": {
+            "n": 192,
+            "p50_seconds": 4.3530240210020565,
+            "p95_seconds": 4.6964042837047595
+          },
+          "n": 192,
+          "valid_label_coverage": 0.8229166666666666
+        }
+      },
+      "smoke_feasible": true,
+      "smoke_memory": {
+        "max_ollama_rss_bytes": 7003045888,
+        "max_ollama_vram_bytes": 6129681693,
+        "max_pressure": 1,
+        "stop_reason": null,
+        "swap_growth_bytes": 0
+      },
+      "smoke_seconds": [
+        9.446986542010563,
+        2.8079812499927357,
+        2.822460208000848,
+        2.8142558749968885
+      ],
+      "thinking_emitted_n": 0,
+      "throughput_rows_per_second": 0.2246434280528358
+    }
+  },
+  "quality_head_to_head": "Gemma full quality unverified after failed memory smoke",
+  "verdict": "neither candidate meets feasibility plus 95/80 quality gate",
+  "winner": null
+}
