@@ -1,0 +1,313 @@
+{
+  "base_commit": "6d48d546a2e122f19a2e9d753c9b7b9c025d2312",
+  "idle_baseline": {
+    "method": "Windows GetPerformanceInfo, 13 readings at 5-second intervals",
+    "local_end": "2026-12-09T04:36:10-06:00",
+    "samples": [
+      {
+        "elapsed_seconds": 0.0,
+        "commit_limit_bytes": 35555504128,
+        "committed_bytes": 21021360128,
+        "commit_headroom_bytes": 14534144000,
+        "available_physical_bytes": 17082478592,
+        "visible_physical_bytes": 33408020480,
+        "kernel_paged_bytes": 1736540160,
+        "kernel_nonpaged_bytes": 1139093504
+      },
+      {
+        "elapsed_seconds": 5.0,
+        "commit_limit_bytes": 35555504128,
+        "committed_bytes": 20989476864,
+        "commit_headroom_bytes": 14566027264,
+        "available_physical_bytes": 17108049920,
+        "visible_physical_bytes": 33408020480,
+        "kernel_paged_bytes": 1735270400,
+        "kernel_nonpaged_bytes": 1138020352
+      },
+      {
+        "elapsed_seconds": 10.0,
+        "commit_limit_bytes": 35555504128,
+        "committed_bytes": 20963393536,
+        "commit_headroom_bytes": 14592110592,
+        "available_physical_bytes": 17120317440,
+        "visible_physical_bytes": 33408020480,
+        "kernel_paged_bytes": 1734197248,
+        "kernel_nonpaged_bytes": 1139113984
+      },
+      {
+        "elapsed_seconds": 15.0,
+        "commit_limit_bytes": 35555504128,
+        "committed_bytes": 21011931136,
+        "commit_headroom_bytes": 14543572992,
+        "available_physical_bytes": 17098305536,
+        "visible_physical_bytes": 33408020480,
+        "kernel_paged_bytes": 1734000640,
+        "kernel_nonpaged_bytes": 1138667520
+      },
+      {
+        "elapsed_seconds": 20.0,
+        "commit_limit_bytes": 35555504128,
+        "committed_bytes": 20946284544,
+        "commit_headroom_bytes": 14609219584,
+        "available_physical_bytes": 17132429312,
+        "visible_physical_bytes": 33408020480,
+        "kernel_paged_bytes": 1733951488,
+        "kernel_nonpaged_bytes": 1138741248
+      },
+      {
+        "elapsed_seconds": 25.0,
+        "commit_limit_bytes": 35555504128,
+        "committed_bytes": 20951699456,
+        "commit_headroom_bytes": 14603804672,
+        "available_physical_bytes": 17132761088,
+        "visible_physical_bytes": 33408020480,
+        "kernel_paged_bytes": 1734033408,
+        "kernel_nonpaged_bytes": 1138352128
+      },
+      {
+        "elapsed_seconds": 30.0,
+        "commit_limit_bytes": 35555504128,
+        "committed_bytes": 20950560768,
+        "commit_headroom_bytes": 14604943360,
+        "available_physical_bytes": 17128853504,
+        "visible_physical_bytes": 33408020480,
+        "kernel_paged_bytes": 1733939200,
+        "kernel_nonpaged_bytes": 1139580928
+      },
+      {
+        "elapsed_seconds": 35.0,
+        "commit_limit_bytes": 35555504128,
+        "committed_bytes": 20939104256,
+        "commit_headroom_bytes": 14616399872,
+        "available_physical_bytes": 17137135616,
+        "visible_physical_bytes": 33408020480,
+        "kernel_paged_bytes": 1734049792,
+        "kernel_nonpaged_bytes": 1139408896
+      },
+      {
+        "elapsed_seconds": 40.0,
+        "commit_limit_bytes": 35555504128,
+        "committed_bytes": 20938985472,
+        "commit_headroom_bytes": 14616518656,
+        "available_physical_bytes": 17139322880,
+        "visible_physical_bytes": 33408020480,
+        "kernel_paged_bytes": 1734119424,
+        "kernel_nonpaged_bytes": 1139793920
+      },
+      {
+        "elapsed_seconds": 45.0,
+        "commit_limit_bytes": 35555504128,
+        "committed_bytes": 20949561344,
+        "commit_headroom_bytes": 14605942784,
+        "available_physical_bytes": 17137840128,
+        "visible_physical_bytes": 33408020480,
+        "kernel_paged_bytes": 1734139904,
+        "kernel_nonpaged_bytes": 1139863552
+      },
+      {
+        "elapsed_seconds": 50.0,
+        "commit_limit_bytes": 35555504128,
+        "committed_bytes": 20951588864,
+        "commit_headroom_bytes": 14603915264,
+        "available_physical_bytes": 17135558656,
+        "visible_physical_bytes": 33408020480,
+        "kernel_paged_bytes": 1734254592,
+        "kernel_nonpaged_bytes": 1139777536
+      },
+      {
+        "elapsed_seconds": 55.0,
+        "commit_limit_bytes": 35555504128,
+        "committed_bytes": 20933328896,
+        "commit_headroom_bytes": 14622175232,
+        "available_physical_bytes": 17147654144,
+        "visible_physical_bytes": 33408020480,
+        "kernel_paged_bytes": 1734021120,
+        "kernel_nonpaged_bytes": 1139597312
+      },
+      {
+        "elapsed_seconds": 60.0,
+        "commit_limit_bytes": 35555504128,
+        "committed_bytes": 20941680640,
+        "commit_headroom_bytes": 14613823488,
+        "available_physical_bytes": 17149571072,
+        "visible_physical_bytes": 33408020480,
+        "kernel_paged_bytes": 1734062080,
+        "kernel_nonpaged_bytes": 1139372032
+      }
+    ],
+    "summary_bytes": {
+      "commit_limit": [
+        35555504128,
+        35555504128
+      ],
+      "committed_range": [
+        20933328896,
+        21021360128
+      ],
+      "commit_headroom_range": [
+        14534144000,
+        14622175232
+      ],
+      "median_commit_headroom": 14604943360,
+      "available_physical_range": [
+        17082478592,
+        17149571072
+      ],
+      "kernel_paged_range": [
+        1733939200,
+        1736540160
+      ],
+      "kernel_nonpaged_range": [
+        1138020352,
+        1139863552
+      ]
+    }
+  },
+  "counters_after_idle_window": {
+    "local_time": "2026-12-09T04:36:39.4325268-06:00",
+    "process_counter": "Win32_PerfFormattedData_PerfProc_Process",
+    "reported_process_count": 332,
+    "aggregate_observable_private_bytes": 14507872256,
+    "top_process_groups": [
+      {
+        "image": "ChatGPT",
+        "instances": 13,
+        "private_bytes": 1864790016,
+        "private_working_set_bytes": 974024704
+      },
+      {
+        "image": "vmmemWSL",
+        "instances": 1,
+        "private_bytes": 1744371712,
+        "private_working_set_bytes": 1673273344
+      },
+      {
+        "image": "python",
+        "instances": 4,
+        "private_bytes": 1152331776,
+        "private_working_set_bytes": 349507584
+      },
+      {
+        "image": "codex",
+        "instances": 2,
+        "private_bytes": 924688384,
+        "private_working_set_bytes": 750215168
+      },
+      {
+        "image": "Discord",
+        "instances": 6,
+        "private_bytes": 921333760,
+        "private_working_set_bytes": 310501376
+      },
+      {
+        "image": "svchost",
+        "instances": 90,
+        "private_bytes": 703844352,
+        "private_working_set_bytes": 367972352
+      },
+      {
+        "image": "chrome",
+        "instances": 11,
+        "private_bytes": 697417728,
+        "private_working_set_bytes": 426848256
+      },
+      {
+        "image": "parsecd",
+        "instances": 2,
+        "private_bytes": 588943360,
+        "private_working_set_bytes": 203014144
+      },
+      {
+        "image": "MsMpEng",
+        "instances": 1,
+        "private_bytes": 538337280,
+        "private_working_set_bytes": 343158784
+      }
+    ],
+    "system_commit_bytes": 21113651200,
+    "system_commit_limit_bytes": 35555504128,
+    "system_available_physical_bytes": 17028435968,
+    "pagefiles_system_managed": true,
+    "active_pagefiles": [
+      {
+        "volume": "C:",
+        "AllocatedBaseSize": 2048,
+        "CurrentUsage": 114,
+        "PeakUsage": 166,
+        "TempPageFile": false
+      }
+    ],
+    "explicit_pagefile_settings": [],
+    "historical_event_query": {
+      "count": 0,
+      "status": "no_matching_events",
+      "event_id": 2004,
+      "local_window": "2026-12-09 02:45\u201302:55 CST"
+    }
+  },
+  "offline_runtime_and_gpu": {
+    "ollama_version_previously_verified": "0.34.4",
+    "binary_sha256": "d571e4cf0ad4456fccd33d5b985b6d63ba5669c6e5a812391704083952aae3d5",
+    "model": "qwen3.5:9b-q4_K_M",
+    "manifest_sha256": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "all_cached_blob_digests_verified": true,
+    "verified_blobs": 6,
+    "installed_server_loaded_models": 0,
+    "dedicated_server_listening": false,
+    "host": {
+      "os": "Windows 11 Home x64",
+      "build": "26300",
+      "execution": "native Windows"
+    },
+    "gpu_snapshot": {
+      "source": "nvidia-smi",
+      "name": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "total_mib": 12288,
+      "used_mib": 45,
+      "free_mib": 12069
+    }
+  },
+  "decision": {
+    "status": "blocked_before_live_inference",
+    "prior_stop_reason": "host commit headroom below 4 GiB",
+    "prior_evaluation_responses": 48,
+    "scheduled_calibration_evaluation_responses": 96,
+    "prior_start_headroom_bytes": 12701937664,
+    "prior_min_headroom_bytes": 2355290112,
+    "prior_observed_drawdown_bytes": 10346647552,
+    "existing_commit_floor_bytes": 4294967296,
+    "drawdown_blocks_budgeted": 2,
+    "idle_headroom_swing_bytes": 88031232,
+    "additional_idle_reserve_bytes": 1073741824,
+    "required_preflight_headroom_bytes": 26062004224,
+    "measured_min_headroom_bytes": 14534144000,
+    "shortfall_bytes": 11527860224,
+    "projected_remaining_after_one_observed_drawdown_bytes": 4187496448
+  },
+  "retry": {
+    "calibration": {
+      "attempts": 0,
+      "response_counts": {
+        "cold_load": 0,
+        "warmup": 0,
+        "evaluation": 0
+      },
+      "quality": null,
+      "latency": null,
+      "quality_gate": null
+    },
+    "comparison": {
+      "attempts": 0,
+      "response_counts": {
+        "cold_load": 0,
+        "warmup": 0,
+        "evaluation": 0
+      },
+      "quality": null,
+      "latency": null,
+      "quality_gate": null
+    }
+  },
+  "final_holdout_accessed": false
+}
