@@ -126,6 +126,29 @@ def request(arm, description, config):
         }
 
 
+# Runner bytes used by the v1 artifacts at 26bd119 (including shallow CI checkouts).
+V1_RUNNER_SHA256 = "46b25df3dbf65663e28cb604cec9382a5942c0cbf781b2a2784ab398d3dadb4a"
+
+
+def schedule(rows):
+    yield "cold_load", None, None, None
+    for text in ["SQ *ALDER CAFE #4807 CA", "SQ *Alder Course #5827 CA"]:
+        for arm in ("original", "evidence"):
+            yield "warmup", arm, text, None
+    for index, row in enumerate(rows):
+        arms = ("original", "evidence") if index % 2 == 0 else ("evidence", "original")
+        for arm in arms:
+            yield "evaluation", arm, row["description"], row["id"]
+
+
+def response_counts(result):
+    return {
+        "cold_load": int(result["cold_model_load_seconds"] is not None),
+        "warmup": sum("response" in item for item in result["warmup"]),
+        "evaluation": sum("response" in item for item in result["records"]),
+    }
+
+
 def verify(result):
     rows = load_rows(result["part"])
     lookup = {r["id"]: r for r in rows}
@@ -139,16 +162,42 @@ def verify(result):
             )
             if any(record[k] != v for k, v in checked.items()):
                 raise ValueError("Saved validation drift")
-    if score(rows, result["records"]) != result["scores"]:
-        raise ValueError("Saved score drift")
-    if result["source_sha256"] != {
-        str(p.relative_to(ROOT)): digest(p.read_bytes()) for p in FROZEN
-    }:
+    version = result.get("artifact_version", 1)
+    hashes = {str(p.relative_to(ROOT)): digest(p.read_bytes()) for p in FROZEN}
+    if version == 1:
+        hashes[str(Path(__file__).resolve().relative_to(ROOT))] = V1_RUNNER_SHA256
+    elif version == 2:
+        if result["response_counts"] != response_counts(result):
+            raise ValueError("Saved response count drift")
+        expected = [(stage, arm, row_id) for stage, arm, _, row_id in schedule(rows)]
+        observed = []
+        if result["cold_model_load_seconds"] is not None:
+            observed.append(("cold_load", None, None))
+        observed.extend(("warmup", r["arm"], None) for r in result["warmup"])
+        observed.extend(("evaluation", r["arm"], r["id"]) for r in result["records"])
+        if observed != expected[: len(observed)]:
+            raise ValueError("Saved request order drift")
+        reason = result["memory"]["stop_reason"]
+        stop = result["stop"]
+        if reason:
+            # A stop can be observed during the last call or before the next one.
+            nearby = expected[max(0, len(observed) - 1) : len(observed) + 1]
+            if not stop or stop["reason"] != reason or stop["stage"] not in {x[0] for x in nearby}:
+                raise ValueError("Invalid stop record")
+        elif stop is not None or len(observed) != len(expected):
+            raise ValueError("Missing or unexpected stop")
+    else:
+        raise ValueError("Unknown artifact version")
+    if result["source_sha256"] != hashes:
         raise ValueError("Frozen source changed")
+    measured = version == 1 or response_counts(result)["evaluation"] > 0
+    scores = score(rows, result["records"]) if measured else None
+    if scores != result["scores"]:
+        raise ValueError("Saved score drift")
     return {
         "records": len(result["records"]),
-        "scores_recomputed": True,
-        "complete": result["scores"]["complete"],
+        "scores_recomputed": measured,
+        "complete": scores["complete"] if measured else False,
     }
 
 
@@ -170,53 +219,55 @@ def run(part, output):
     records, warmup = [], []
     started = time.perf_counter()
     try:
-        cold = time.perf_counter()
-        api("/api/generate", {"model": MODEL, "keep_alive": "30m"})
-        cold_seconds = time.perf_counter() - cold
-        for text in ["SQ *ALDER CAFE #4807 CA", "SQ *Alder Course #5827 CA"]:
-            for arm in ["original", "evidence"]:
-                item = request(arm, text, configs[arm])
-                warmup.append({"arm": arm, **item})
-                if item.get("error") or item["wall_seconds"] > 60 or monitor.reason:
-                    monitor.reason = monitor.reason or "warmup runtime failure"
-                    break
-            if monitor.reason:
-                break
+        cold_seconds = None
         with (output / "journal.jsonl").open("x") as journal:
-            for index, row in enumerate(rows):
-                if monitor.reason:
+            for stage, arm, text, row_id in schedule(rows):
+                if reason := monitor.reason:
                     break
-                arms = ["original", "evidence"] if index % 2 == 0 else ["evidence", "original"]
-                for arm in arms:
-                    item = {
-                        "id": row["id"],
-                        "arm": arm,
-                        **request(arm, row["description"], configs[arm]),
-                    }
-                    records.append(item)
-                    journal.write(json.dumps(item, ensure_ascii=False) + "\n")
-                    journal.flush()
-                    if len(records) % 8 == 0:
-                        print(part, len(records), "/96 calls", flush=True)
-                    if item.get("error") or item["wall_seconds"] > 60 or monitor.reason:
-                        monitor.reason = monitor.reason or "runtime failure or timeout"
-                        break
-                if monitor.reason:
+                if stage == "cold_load":
+                    cold = time.perf_counter()
+                    api("/api/generate", {"model": MODEL, "keep_alive": "30m"})
+                    cold_seconds = time.perf_counter() - cold
+                else:
+                    item = {"arm": arm, **request(arm, text, configs[arm])}
+                    if stage == "warmup":
+                        warmup.append(item)
+                    else:
+                        item["id"] = row_id
+                        records.append(item)
+                        journal.write(json.dumps(item, ensure_ascii=False) + "\n")
+                        journal.flush()
+                        if len(records) % 8 == 0:
+                            print(part, len(records), "/96 calls", flush=True)
+                    if item.get("error") or item["wall_seconds"] > 60:
+                        failure = (
+                            "warmup runtime failure"
+                            if stage == "warmup"
+                            else "runtime failure or timeout"
+                        )
+                        monitor.reason = monitor.reason or failure
+                if reason := monitor.reason:
                     break
         memory = monitor.finish()
+        reason = reason or memory["stop_reason"]
+        memory["stop_reason"] = reason
         result = {
+            "artifact_version": 2,
+            "stop": {"stage": stage, "reason": reason} if reason else None,
             "part": part,
             "identity": info,
             "cold_model_load_seconds": cold_seconds,
             "warmup": warmup,
             "records": records,
-            "scores": score(rows, records),
             "memory": memory,
             "run_wall_seconds": time.perf_counter() - started,
             "review": "agent-authored proposals; independent human review pending",
             "source_sha256": {str(p.relative_to(ROOT)): digest(p.read_bytes()) for p in FROZEN},
             "cache_note": "interleaved arms; common prefix KV reuse possible; counts if supplied",
         }
+        result["response_counts"] = response_counts(result)
+        # Null covers both quality and evaluation latency when no answers arrived.
+        result["scores"] = score(rows, records) if result["response_counts"]["evaluation"] else None
         (output / "results.json").write_bytes(encoded(result))
         print(json.dumps(verify(result)), flush=True)
     finally:
