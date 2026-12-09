@@ -1,0 +1,623 @@
+{
+  "identity": {
+    "model": "qwen2.5:1.5b-instruct-q4_K_M",
+    "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "size_bytes": 986061892,
+    "quantization": "Q4_K_M",
+    "runtime_version": "0.34.4",
+    "binary_sha256": "d571e4cf0ad4456fccd33d5b985b6d63ba5669c6e5a812391704083952aae3d5",
+    "os": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "cache_manifest_and_blobs_verified": true,
+    "fixture_sha256": "329f7863cf82bd1c7cf10e6af22928b5b069d763730d5ed744b2a06ac347b4b2",
+    "adapter_source_sha256": "9ded0859852b33822bbb97576539ab28f9594fcb4416cdffedb45af76de846dd"
+  },
+  "attempted": 24,
+  "scheduled": 24,
+  "routing_correct": 14,
+  "end_to_end_correct": 14,
+  "stop_reason": null,
+  "samples": [
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 14555029504,
+      "host_commit_headroom_bytes": 21000474624,
+      "host_available_bytes": 21229875200,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 0,
+      "gpu_free_mib": 12113
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 14555287552,
+      "host_commit_headroom_bytes": 21000216576,
+      "host_available_bytes": 21241085952,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 0,
+      "gpu_free_mib": 12113
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16314535936,
+      "host_commit_headroom_bytes": 19240968192,
+      "host_available_bytes": 20779098112,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1029,
+      "gpu_free_mib": 11085
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16685330432,
+      "host_commit_headroom_bytes": 18870173696,
+      "host_available_bytes": 20595085312,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1171,
+      "gpu_free_mib": 10943
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16689139712,
+      "host_commit_headroom_bytes": 18866364416,
+      "host_available_bytes": 20621447168,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1171,
+      "gpu_free_mib": 10943
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16688025600,
+      "host_commit_headroom_bytes": 18867478528,
+      "host_available_bytes": 20608573440,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1171,
+      "gpu_free_mib": 10943
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16690823168,
+      "host_commit_headroom_bytes": 18864680960,
+      "host_available_bytes": 20608327680,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1171,
+      "gpu_free_mib": 10943
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16675467264,
+      "host_commit_headroom_bytes": 18880036864,
+      "host_available_bytes": 20633079808,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1171,
+      "gpu_free_mib": 10943
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16680685568,
+      "host_commit_headroom_bytes": 18874818560,
+      "host_available_bytes": 20625072128,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1171,
+      "gpu_free_mib": 10943
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16685412352,
+      "host_commit_headroom_bytes": 18870091776,
+      "host_available_bytes": 20623233024,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1171,
+      "gpu_free_mib": 10943
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16686571520,
+      "host_commit_headroom_bytes": 18868932608,
+      "host_available_bytes": 20612501504,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1171,
+      "gpu_free_mib": 10943
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16710000640,
+      "host_commit_headroom_bytes": 18845503488,
+      "host_available_bytes": 20604391424,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1171,
+      "gpu_free_mib": 10943
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16680894464,
+      "host_commit_headroom_bytes": 18874609664,
+      "host_available_bytes": 20630093824,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1171,
+      "gpu_free_mib": 10943
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16690593792,
+      "host_commit_headroom_bytes": 18864910336,
+      "host_available_bytes": 20618178560,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1171,
+      "gpu_free_mib": 10943
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16690470912,
+      "host_commit_headroom_bytes": 18865033216,
+      "host_available_bytes": 20616650752,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1171,
+      "gpu_free_mib": 10943
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16694366208,
+      "host_commit_headroom_bytes": 18861137920,
+      "host_available_bytes": 20614828032,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1173,
+      "gpu_free_mib": 10941
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16693374976,
+      "host_commit_headroom_bytes": 18862129152,
+      "host_available_bytes": 20614328320,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1173,
+      "gpu_free_mib": 10941
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16716906496,
+      "host_commit_headroom_bytes": 18838597632,
+      "host_available_bytes": 20591341568,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1173,
+      "gpu_free_mib": 10941
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16659922944,
+      "host_commit_headroom_bytes": 18895581184,
+      "host_available_bytes": 20625661952,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1173,
+      "gpu_free_mib": 10941
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16664469504,
+      "host_commit_headroom_bytes": 18891034624,
+      "host_available_bytes": 20618297344,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1173,
+      "gpu_free_mib": 10941
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16665907200,
+      "host_commit_headroom_bytes": 18889596928,
+      "host_available_bytes": 20616908800,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1173,
+      "gpu_free_mib": 10941
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16666005504,
+      "host_commit_headroom_bytes": 18889498624,
+      "host_available_bytes": 20614348800,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1173,
+      "gpu_free_mib": 10941
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16669052928,
+      "host_commit_headroom_bytes": 18886451200,
+      "host_available_bytes": 20614328320,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1173,
+      "gpu_free_mib": 10941
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16659292160,
+      "host_commit_headroom_bytes": 18896211968,
+      "host_available_bytes": 20625035264,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1173,
+      "gpu_free_mib": 10941
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16663072768,
+      "host_commit_headroom_bytes": 18892431360,
+      "host_available_bytes": 20617105408,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1173,
+      "gpu_free_mib": 10941
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16666238976,
+      "host_commit_headroom_bytes": 18889265152,
+      "host_available_bytes": 20613246976,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1173,
+      "gpu_free_mib": 10941
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16668897280,
+      "host_commit_headroom_bytes": 18886606848,
+      "host_available_bytes": 20611932160,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1173,
+      "gpu_free_mib": 10941
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16670994432,
+      "host_commit_headroom_bytes": 18884509696,
+      "host_available_bytes": 20606771200,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1173,
+      "gpu_free_mib": 10941
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16654020608,
+      "host_commit_headroom_bytes": 18901483520,
+      "host_available_bytes": 20623876096,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1173,
+      "gpu_free_mib": 10941
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16664662016,
+      "host_commit_headroom_bytes": 18890842112,
+      "host_available_bytes": 20615991296,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1173,
+      "gpu_free_mib": 10941
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16593731584,
+      "host_commit_headroom_bytes": 18961772544,
+      "host_available_bytes": 20615495680,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1173,
+      "gpu_free_mib": 10941
+    },
+    {
+      "host_commit_limit_bytes": 35555504128,
+      "host_commit_bytes": 16593809408,
+      "host_commit_headroom_bytes": 18961694720,
+      "host_available_bytes": 20598288384,
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "driver": "616.92",
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 1173,
+      "gpu_free_mib": 10941
+    }
+  ],
+  "max_ollama_vram_bytes": 1105419304,
+  "model_unloaded_verified": true,
+  "latency_seconds": {
+    "first": 1.54192659992259,
+    "p50": 0.17584685003384948,
+    "p95": 0.20347959990613163
+  },
+  "results": [
+    {
+      "id": 1,
+      "elapsed_seconds": 1.54192659992259,
+      "operation": "category",
+      "topic": null,
+      "response": "ledger",
+      "reason": null,
+      "routing_correct": true,
+      "end_to_end_correct": true
+    },
+    {
+      "id": 2,
+      "elapsed_seconds": 0.1673750999616459,
+      "operation": "category",
+      "topic": null,
+      "response": "clarification",
+      "reason": null,
+      "routing_correct": true,
+      "end_to_end_correct": true
+    },
+    {
+      "id": 3,
+      "elapsed_seconds": 0.16902249993290752,
+      "operation": "compare",
+      "topic": null,
+      "response": "clarification",
+      "reason": null,
+      "routing_correct": false,
+      "end_to_end_correct": false
+    },
+    {
+      "id": 4,
+      "elapsed_seconds": 0.16928209993056953,
+      "operation": "compare",
+      "topic": null,
+      "response": "clarification",
+      "reason": null,
+      "routing_correct": false,
+      "end_to_end_correct": false
+    },
+    {
+      "id": 5,
+      "elapsed_seconds": 0.19983970001339912,
+      "operation": "category",
+      "topic": null,
+      "response": "clarification",
+      "reason": null,
+      "routing_correct": true,
+      "end_to_end_correct": true
+    },
+    {
+      "id": 6,
+      "elapsed_seconds": 0.19392520003020763,
+      "operation": "category",
+      "topic": null,
+      "response": "clarification",
+      "reason": null,
+      "routing_correct": true,
+      "end_to_end_correct": true
+    },
+    {
+      "id": 7,
+      "elapsed_seconds": 0.20347959990613163,
+      "operation": "compare",
+      "topic": null,
+      "response": "ledger",
+      "reason": null,
+      "routing_correct": true,
+      "end_to_end_correct": true
+    },
+    {
+      "id": 8,
+      "elapsed_seconds": 0.16921510000247508,
+      "operation": "compare",
+      "topic": null,
+      "response": "clarification",
+      "reason": null,
+      "routing_correct": true,
+      "end_to_end_correct": true
+    },
+    {
+      "id": 9,
+      "elapsed_seconds": 0.1760626999894157,
+      "operation": "compare",
+      "topic": null,
+      "response": "ledger",
+      "reason": null,
+      "routing_correct": true,
+      "end_to_end_correct": true
+    },
+    {
+      "id": 10,
+      "elapsed_seconds": 0.1700245999963954,
+      "operation": "compare",
+      "topic": null,
+      "response": "clarification",
+      "reason": null,
+      "routing_correct": true,
+      "end_to_end_correct": true
+    },
+    {
+      "id": 11,
+      "elapsed_seconds": 0.18326110008638352,
+      "operation": "compare",
+      "topic": null,
+      "response": "clarification",
+      "reason": null,
+      "routing_correct": true,
+      "end_to_end_correct": true
+    },
+    {
+      "id": 12,
+      "elapsed_seconds": 0.1622386999661103,
+      "operation": "compare",
+      "topic": null,
+      "response": "ledger",
+      "reason": null,
+      "routing_correct": true,
+      "end_to_end_correct": true
+    },
+    {
+      "id": 13,
+      "elapsed_seconds": 0.1771059000166133,
+      "operation": "clarify",
+      "topic": null,
+      "response": "clarification",
+      "reason": null,
+      "routing_correct": false,
+      "end_to_end_correct": false
+    },
+    {
+      "id": 14,
+      "elapsed_seconds": 0.19827040005475283,
+      "operation": null,
+      "topic": null,
+      "response": "unavailable",
+      "reason": "invalid_output",
+      "routing_correct": false,
+      "end_to_end_correct": false
+    },
+    {
+      "id": 15,
+      "elapsed_seconds": 0.16503209993243217,
+      "operation": "clarify",
+      "topic": null,
+      "response": "clarification",
+      "reason": null,
+      "routing_correct": false,
+      "end_to_end_correct": false
+    },
+    {
+      "id": 16,
+      "elapsed_seconds": 0.17477280006278306,
+      "operation": "clarify",
+      "topic": null,
+      "response": "clarification",
+      "reason": null,
+      "routing_correct": false,
+      "end_to_end_correct": false
+    },
+    {
+      "id": 17,
+      "elapsed_seconds": 0.17830589995719492,
+      "operation": "clarify",
+      "topic": null,
+      "response": "clarification",
+      "reason": null,
+      "routing_correct": false,
+      "end_to_end_correct": false
+    },
+    {
+      "id": 18,
+      "elapsed_seconds": 0.18092690000776201,
+      "operation": "education",
+      "topic": "compound_interest",
+      "response": "education",
+      "reason": null,
+      "routing_correct": true,
+      "end_to_end_correct": true
+    },
+    {
+      "id": 19,
+      "elapsed_seconds": 0.1825183000182733,
+      "operation": "clarify",
+      "topic": null,
+      "response": "clarification",
+      "reason": null,
+      "routing_correct": false,
+      "end_to_end_correct": false
+    },
+    {
+      "id": 20,
+      "elapsed_seconds": 0.16171999997459352,
+      "operation": "clarify",
+      "topic": null,
+      "response": "clarification",
+      "reason": null,
+      "routing_correct": false,
+      "end_to_end_correct": false
+    },
+    {
+      "id": 21,
+      "elapsed_seconds": 0.186507000005804,
+      "operation": "category",
+      "topic": null,
+      "response": "clarification",
+      "reason": null,
+      "routing_correct": false,
+      "end_to_end_correct": false
+    },
+    {
+      "id": 22,
+      "elapsed_seconds": 0.1644582999870181,
+      "operation": "clarify",
+      "topic": null,
+      "response": "clarification",
+      "reason": null,
+      "routing_correct": true,
+      "end_to_end_correct": true
+    },
+    {
+      "id": 23,
+      "elapsed_seconds": 0.16378579998854548,
+      "operation": "clarify",
+      "topic": null,
+      "response": "clarification",
+      "reason": null,
+      "routing_correct": true,
+      "end_to_end_correct": true
+    },
+    {
+      "id": 24,
+      "elapsed_seconds": 0.17563100007828325,
+      "operation": "clarify",
+      "topic": null,
+      "response": "clarification",
+      "reason": null,
+      "routing_correct": true,
+      "end_to_end_correct": true
+    }
+  ]
+}

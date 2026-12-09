@@ -83,6 +83,14 @@ Settings → **Export all transactions** downloads every stored transaction, ind
 
 For spreadsheet safety, Ledger prefixes a risky description, category, account, or notes cell with the visible text `Text: `. Detection looks past leading whitespace and invisible controls and recognizes formula starters such as `=`, `+`, `-`, `@`, and their full-width forms. Ordinary text is unchanged, and numeric amount cells remain numeric. Re-importing an exported CSV preserves that visible prefix; this export is intended for viewing and analysis rather than a byte-for-byte restore. A complete Ledger restore would also need custom categories, merchant rules, import history, and saved review decisions, which are not included.
 
+## Ask AI
+
+Open **Ask AI** to see spending by category, compare two periods, or ask about one of the supported general concepts. Use explicit start and end dates in `YYYY-MM-DD` format. **Spending presets** query the local database directly and work without a model.
+
+For free-text questions, run Ollama locally with cloud features disabled and pull `qwen2.5:1.5b-instruct-q4_K_M`. Ledger connects to `127.0.0.1:11434` by default and checks the exact model manifest. Set `LEDGER_OLLAMA_PORT` before starting the backend to use a different local port. Ledger sends the question, routing instructions, and schema to Ollama. It calculates answers from SQLite and never sends ledger rows or balances to the model.
+
+Ask AI reports expenses, refunds, refund reversals, transfers, and unresolved credits separately. Net spending is expenses minus refunds plus refund reversals, including when a period or category has a negative net amount. See the [Phase 1 evaluation results](docs/ASK-AI-PHASE1-RESULTS.md) for the measured routing limitations.
+
 ## Test and verify
 
 ```bash
