@@ -1,0 +1,16 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Exact public Qwen revision and tokenizer digests in the router pilot evidence"
+condition = "AND"
+regexTarget = "secret"
+paths = [
+  '(^|[/\\])backend[/\\]benchmarks[/\\]router_lora\.py$',
+  '(^|[/\\])docs[/\\]ask-ai[/\\]router-lora-pilot\.json$',
+]
+regexes = [
+  '^989aa7980e4cf806f80c7fef2b1adb7bc71aa306$',
+  '^c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539$',
+  '^5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583$',
+]
