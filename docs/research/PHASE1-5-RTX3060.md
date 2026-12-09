@@ -48,6 +48,8 @@ The last three background samples before the stop were at 3.584, 2.219 and 2.194
 
 ## Verification
 
+The Phase 1 CPU verifier recognizes the exact digest of the reviewed Windows RSS compatibility change. It still checks the historical artifact, every other source digest, the dataset, grouped selections and scores.
+
 The four historical Mac preflight artifacts and the Windows calibration artifact passed offline verification. The Windows verifier recomputed the incomplete scorer output and matched all 48 saved evaluation records to the flushed journal. The raw artifact retains missing-row placeholders for the complete-partition audit. The table above counts only responses on the 24 complete pairs.
 
 From `research/phase12`:

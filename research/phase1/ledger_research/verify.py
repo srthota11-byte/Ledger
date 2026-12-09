@@ -8,6 +8,8 @@ from pathlib import Path
 from .data import digest
 
 EVIDENCE = Path(__file__).resolve().parents[3] / "docs/research/results/phase1"
+FROZEN_RUN_SHA256 = "51d848defabbe48ca16e0d56eb65d3c8bd0e6abf9912a509743dce92878d7656"
+WINDOWS_COMPAT_RUN_SHA256 = "8f13c6653d919ef545bfc021407da05ed564235a04b5cb2e648ef65ca12ac2d0"
 
 
 def compare(actual, expected, path="root"):
@@ -47,9 +49,17 @@ def verify(data, result, evidence=EVIDENCE):
         "rules_file_sha256",
         "selection",
         "description_only_selection",
-        "research_inputs_sha256",
     ):
         compare(actual[field], expected[field], field)
+    inputs = actual["research_inputs_sha256"].copy()
+    frozen_inputs = expected["research_inputs_sha256"]
+    # The reviewed Windows change only makes the Unix RSS counter optional.
+    if (frozen_inputs.get("run.py"), inputs.get("run.py")) == (
+        FROZEN_RUN_SHA256,
+        WINDOWS_COMPAT_RUN_SHA256,
+    ):
+        inputs["run.py"] = FROZEN_RUN_SHA256
+    compare(inputs, frozen_inputs, "research_inputs_sha256")
     print(
         "PASS: all five dataset hashes, manifest, grouped selections and baseline scores reproduce"
     )
