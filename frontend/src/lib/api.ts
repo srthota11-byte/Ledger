@@ -1,4 +1,7 @@
 import type {
+  AskResult,
+  SpendingOperation,
+  SpendingRange,
   Dashboard,
   Duplicate,
   DuplicateComparison,
@@ -54,6 +57,14 @@ async function apiError(response: Response) {
 }
 
 export const api = {
+  askQuestion: (question: string) => request<AskResult>('/ask-ai/question', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question }),
+  }),
+  askPreset: (operation: SpendingOperation, first: SpendingRange, second?: SpendingRange) =>
+    request<AskResult>('/ask-ai/preset', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ operation, first, second }),
+    }),
   dashboard: (query = '') => request<Dashboard>(`/dashboard${query ? `?${query}` : ''}`),
   transactions: (query = '') => request<TransactionPage>(`/transactions${query ? `?${query}` : ''}`),
   categories: () => request<string[]>('/categories'),
