@@ -73,3 +73,8 @@ def test_equal_prompt_baseline_cannot_promote_an_adapter():
     assert promotion(ids, arms, scores)["eligible"] is False
     arms["lora"][-1]["end_to_end_correct"] = False
     assert promotion(ids, arms, scores)["spending_pairs"]["prompt"]["spending_lost"] == ["3"]
+
+
+def test_checkpoint_digest_pins_are_well_formed():
+    assert len(router_lora.FILES) == 7
+    assert all(len(digest) == 64 and int(digest, 16) > 0 for digest in router_lora.FILES.values())
