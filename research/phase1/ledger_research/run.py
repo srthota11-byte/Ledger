@@ -6,7 +6,6 @@ import json
 import os
 import pickle
 import platform
-import resource
 import subprocess
 import sys
 import time
@@ -25,6 +24,9 @@ from threadpoolctl import threadpool_info, threadpool_limits
 
 from .data import LABELS, SEED, digest, encoded, normalized, validate
 from .metrics import bootstrap, category_metrics, merchant_metrics
+
+if sys.platform != "win32":
+    import resource
 
 ROOT = Path(__file__).resolve().parents[3]
 RULES_PATH = ROOT / "backend/app/categorization.py"
@@ -322,8 +324,12 @@ def run(data_path, output):
             "selection_and_fit_seconds": selection_seconds,
             "in_memory_artifact_load_seconds": cold_load_seconds,
             "artifact_bytes": len(artifact),
-            "peak_process_rss_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-            * (1 if sys.platform == "darwin" else 1024),
+            "peak_process_rss_bytes": (
+                None
+                if sys.platform == "win32"
+                else resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+                * (1 if sys.platform == "darwin" else 1024)
+            ),
             "warm": timings,
             "total_seconds": time.perf_counter() - started,
         },
