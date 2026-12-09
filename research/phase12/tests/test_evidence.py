@@ -109,3 +109,26 @@ def test_hand_counted_paired_metrics_and_lost_correct_suggestion():
     assert not score(rows, records[:-1])["complete"]
     with pytest.raises(ValueError):
         score(rows, records + records[:1])
+
+
+def test_runtime_sends_only_description_and_checks_quote(monkeypatch):
+    from encoder_pilot import evidence_pilot
+
+    seen = []
+
+    def fake(path, body):
+        seen.append((path, body))
+        return {
+            "message": {"content": '{"decision":"Food and dining","evidence":"cafe"}'},
+            "done_reason": "stop",
+        }
+
+    monkeypatch.setattr(evidence_pilot, "api", fake)
+    cfg = json.loads((ROOT / "research/phase15/prompt.json").read_text())
+    record = evidence_pilot.request("evidence", "Newname cafe", cfg)
+    assert record["valid"] and record["quote"] == "cafe"
+    path, payload = seen[0]
+    assert path == "/api/chat"
+    assert json.loads(payload["messages"][1]["content"]) == {"description": "Newname cafe"}
+    assert payload["think"] is False and "tools" not in payload
+    assert payload["options"] == cfg["options"]
