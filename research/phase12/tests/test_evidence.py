@@ -132,3 +132,13 @@ def test_runtime_sends_only_description_and_checks_quote(monkeypatch):
     assert json.loads(payload["messages"][1]["content"]) == {"description": "Newname cafe"}
     assert payload["think"] is False and "tools" not in payload
     assert payload["options"] == cfg["options"]
+
+
+@pytest.mark.parametrize("name", ["preflight-load-failure", "preflight-retry-failure"])
+def test_failed_preflight_artifacts_do_not_invent_evaluation(name):
+    from encoder_pilot.evidence_pilot import verify
+
+    result = json.loads((ROOT / f"docs/research/results/phase1-5/{name}.json").read_text())
+    assert verify(result) == {"records": 0, "scores_recomputed": True, "complete": False}
+    assert result["memory"]["stop_reason"]
+    assert not result["scores"]["arms"]["evidence"]["all"]["gate_passes"]
