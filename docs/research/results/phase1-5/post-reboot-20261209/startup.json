@@ -1,0 +1,14 @@
+{
+  "user_report": "Mac reboot; one controlled attempt authorized, unchanged memory limits",
+  "reboot_verification": "Not independently established; preserve raw kernel boot timestamp",
+  "pressure_level": 1,
+  "swap_raw": "vm.swapusage: total = 4096.00M  used = 2578.88M  free = 1517.12M  (encrypted)",
+  "kernel_boot_raw": "kern.boottime: { sec = 1796617079, usec = 797361 } Sun Dec  6 20:17:59 2026",
+  "vm_stat_raw": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    11924.\nPages active:                                 350189.\nPages inactive:                               351725.\nPages speculative:                              1632.\nPages throttled:                                   0.\nPages wired down:                             149155.\nPages purgeable:                                4489.\n\"Translation faults\":                      394513404.\nPages copy-on-write:                        18341873.\nPages zero filled:                         235653036.\nPages reactivated:                          17494655.\nPages purged:                                2719505.\nFile-backed pages:                            255214.\nAnonymous pages:                              448332.\nPages stored in compressor:                   546077.\nPages occupied by compressor:                 144338.\nDecompressions:                             12548579.\nCompressions:                               15580021.\nPageins:                                    26112504.\nPageouts:                                     887664.\nSwapins:                                      296387.\nSwapouts:                                     484301.",
+  "memory_bytes": 17179869184,
+  "frozen_base": "2463d25da822f5099a7f5bffe8579ece2c22ef56",
+  "no_builds_or_tests_during_timed_run": true,
+  "agent_closed_user_apps": false,
+  "agent_restarted_mac": false,
+  "runtime_binary_sha256": "1eefc728420bc6926adedfc9d5dc9ed7fa063c3203e299f5c2cd0f8b1dd98758"
+}

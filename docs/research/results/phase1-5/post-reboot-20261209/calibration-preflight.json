@@ -1,0 +1,1755 @@
+{
+  "cache_note": "interleaved arms; common prefix KV reuse possible; counts if supplied",
+  "cold_model_load_seconds": 11.355660333996639,
+  "identity": {
+    "all_blob_hashes_verified": true,
+    "binary_sha256": "1eefc728420bc6926adedfc9d5dc9ed7fa063c3203e299f5c2cd0f8b1dd98758",
+    "cpu": "Apple M4",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "machine": "arm64",
+    "manifest": {
+      "config": {
+        "digest": "sha256:08f9698c1116d2ba3d2c1751f6e98919823e13bb28ff5eb7451c7bc9b40907c5",
+        "mediaType": "application/vnd.docker.container.image.v1+json",
+        "size": 177
+      },
+      "format": "gguf",
+      "layers": [
+        {
+          "digest": "sha256:f836f08f921193f4d6b6a6952dba0a6fb116759d26a757bcb395d570d73976ca",
+          "from": "mmproj.gguf",
+          "mediaType": "application/vnd.ollama.image.projector",
+          "size": 921704832
+        },
+        {
+          "digest": "sha256:02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+          "from": "model.gguf",
+          "mediaType": "application/vnd.ollama.image.model",
+          "size": 5629109120
+        },
+        {
+          "digest": "sha256:b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+          "mediaType": "application/vnd.ollama.image.template",
+          "size": 13
+        },
+        {
+          "digest": "sha256:50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+          "mediaType": "application/vnd.ollama.image.license",
+          "size": 11343
+        },
+        {
+          "digest": "sha256:9371364b27a52acac9d87f88bd93c9db1174d8d6ec57f6888925cdc1788871ff",
+          "mediaType": "application/vnd.ollama.image.params",
+          "size": 65
+        }
+      ],
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "runner": "llamacpp",
+      "schemaVersion": 2
+    },
+    "memory_bytes": 17179869184,
+    "model": "qwen3.5:9b-q4_K_M",
+    "runtime": "0.34.4"
+  },
+  "memory": {
+    "baseline": {
+      "compressed_bytes": 3614179328,
+      "loaded_names": [],
+      "ollama_allocation_bytes": 0,
+      "ollama_rss_bytes": 29442048,
+      "ollama_vram_bytes": 0,
+      "pressure_level": 1,
+      "swap_used_bytes": 2704151674
+    },
+    "max_ollama_rss_bytes": 6348603392,
+    "max_ollama_vram_bytes": 5557547171,
+    "max_pressure": 2,
+    "note": "shared RSS/Metal allocations overlap; never sum as independent RAM",
+    "samples": [
+      {
+        "compressed_bytes": 3612344320,
+        "loaded_names": [],
+        "ollama_allocation_bytes": 0,
+        "ollama_rss_bytes": 48906240,
+        "ollama_vram_bytes": 0,
+        "pressure_level": 1,
+        "swap_used_bytes": 2704151674
+      },
+      {
+        "compressed_bytes": 4086874112,
+        "loaded_names": [],
+        "ollama_allocation_bytes": 0,
+        "ollama_rss_bytes": 666615808,
+        "ollama_vram_bytes": 0,
+        "pressure_level": 1,
+        "swap_used_bytes": 2704151674
+      },
+      {
+        "compressed_bytes": 4096229376,
+        "loaded_names": [],
+        "ollama_allocation_bytes": 0,
+        "ollama_rss_bytes": 1768865792,
+        "ollama_vram_bytes": 0,
+        "pressure_level": 1,
+        "swap_used_bytes": 2704151674
+      },
+      {
+        "compressed_bytes": 4081827840,
+        "loaded_names": [],
+        "ollama_allocation_bytes": 0,
+        "ollama_rss_bytes": 2768601088,
+        "ollama_vram_bytes": 0,
+        "pressure_level": 1,
+        "swap_used_bytes": 2704151674
+      },
+      {
+        "compressed_bytes": 4077240320,
+        "loaded_names": [],
+        "ollama_allocation_bytes": 0,
+        "ollama_rss_bytes": 3804364800,
+        "ollama_vram_bytes": 0,
+        "pressure_level": 1,
+        "swap_used_bytes": 2704151674
+      },
+      {
+        "compressed_bytes": 4028661760,
+        "loaded_names": [],
+        "ollama_allocation_bytes": 0,
+        "ollama_rss_bytes": 4822253568,
+        "ollama_vram_bytes": 0,
+        "pressure_level": 1,
+        "swap_used_bytes": 2704151674
+      },
+      {
+        "compressed_bytes": 4024975360,
+        "loaded_names": [],
+        "ollama_allocation_bytes": 0,
+        "ollama_rss_bytes": 4936122368,
+        "ollama_vram_bytes": 0,
+        "pressure_level": 1,
+        "swap_used_bytes": 2704151674
+      },
+      {
+        "compressed_bytes": 4109418496,
+        "loaded_names": [],
+        "ollama_allocation_bytes": 0,
+        "ollama_rss_bytes": 4291543040,
+        "ollama_vram_bytes": 0,
+        "pressure_level": 1,
+        "swap_used_bytes": 2704151674
+      },
+      {
+        "compressed_bytes": 4349968384,
+        "loaded_names": [],
+        "ollama_allocation_bytes": 0,
+        "ollama_rss_bytes": 3750068224,
+        "ollama_vram_bytes": 0,
+        "pressure_level": 1,
+        "swap_used_bytes": 2704151674
+      },
+      {
+        "compressed_bytes": 4472078336,
+        "loaded_names": [],
+        "ollama_allocation_bytes": 0,
+        "ollama_rss_bytes": 3141812224,
+        "ollama_vram_bytes": 0,
+        "pressure_level": 1,
+        "swap_used_bytes": 2704151674
+      },
+      {
+        "compressed_bytes": 4349444096,
+        "loaded_names": [],
+        "ollama_allocation_bytes": 0,
+        "ollama_rss_bytes": 3962044416,
+        "ollama_vram_bytes": 0,
+        "pressure_level": 2,
+        "swap_used_bytes": 3138262138
+      },
+      {
+        "compressed_bytes": 4153753600,
+        "loaded_names": [],
+        "ollama_allocation_bytes": 0,
+        "ollama_rss_bytes": 35979264,
+        "ollama_vram_bytes": 0,
+        "pressure_level": 1,
+        "swap_used_bytes": 3330078146
+      },
+      {
+        "compressed_bytes": 4497588224,
+        "loaded_names": [],
+        "ollama_allocation_bytes": 0,
+        "ollama_rss_bytes": 145833984,
+        "ollama_vram_bytes": 0,
+        "pressure_level": 2,
+        "swap_used_bytes": 3330078146
+      },
+      {
+        "compressed_bytes": 4389650432,
+        "loaded_names": [],
+        "ollama_allocation_bytes": 0,
+        "ollama_rss_bytes": 2802302976,
+        "ollama_vram_bytes": 0,
+        "pressure_level": 2,
+        "swap_used_bytes": 3330078146
+      },
+      {
+        "compressed_bytes": 4276862976,
+        "loaded_names": [],
+        "ollama_allocation_bytes": 0,
+        "ollama_rss_bytes": 4660281344,
+        "ollama_vram_bytes": 0,
+        "pressure_level": 2,
+        "swap_used_bytes": 3330078146
+      },
+      {
+        "compressed_bytes": 4397858816,
+        "loaded_names": [],
+        "ollama_allocation_bytes": 0,
+        "ollama_rss_bytes": 5866012672,
+        "ollama_vram_bytes": 0,
+        "pressure_level": 2,
+        "swap_used_bytes": 3330078146
+      },
+      {
+        "compressed_bytes": 4604887040,
+        "loaded_names": [],
+        "ollama_allocation_bytes": 0,
+        "ollama_rss_bytes": 5873893376,
+        "ollama_vram_bytes": 0,
+        "pressure_level": 2,
+        "swap_used_bytes": 3425047674
+      },
+      {
+        "compressed_bytes": 4404346880,
+        "loaded_names": [
+          "qwen3.5:9b-q4_K_M"
+        ],
+        "ollama_allocation_bytes": 5557547171,
+        "ollama_rss_bytes": 6348603392,
+        "ollama_vram_bytes": 5557547171,
+        "pressure_level": 2,
+        "swap_used_bytes": 3579377090
+      },
+      {
+        "compressed_bytes": 3991486464,
+        "loaded_names": [
+          "qwen3.5:9b-q4_K_M"
+        ],
+        "ollama_allocation_bytes": 5557547171,
+        "ollama_rss_bytes": 6266077184,
+        "ollama_vram_bytes": 5557547171,
+        "pressure_level": 2,
+        "swap_used_bytes": 3579377090
+      },
+      {
+        "compressed_bytes": 4036542464,
+        "loaded_names": [
+          "qwen3.5:9b-q4_K_M"
+        ],
+        "ollama_allocation_bytes": 5557547171,
+        "ollama_rss_bytes": 6187679744,
+        "ollama_vram_bytes": 5557547171,
+        "pressure_level": 2,
+        "swap_used_bytes": 3579377090
+      },
+      {
+        "compressed_bytes": 4107173888,
+        "loaded_names": [
+          "qwen3.5:9b-q4_K_M"
+        ],
+        "ollama_allocation_bytes": 5557547171,
+        "ollama_rss_bytes": 6235586560,
+        "ollama_vram_bytes": 5557547171,
+        "pressure_level": 2,
+        "swap_used_bytes": 3579377090
+      }
+    ],
+    "stop_reason": "sustained elevated memory pressure",
+    "swap_growth_bytes": 875225416
+  },
+  "part": "calibration",
+  "records": [],
+  "review": "agent-authored proposals; independent human review pending",
+  "run_wall_seconds": 21.398794374981662,
+  "scores": {
+    "arms": {
+      "evidence": {
+        "abbreviation": {
+          "excluded_false_accepts": 0,
+          "gate_passes": false,
+          "inference_rows_per_second": null,
+          "jointly_supported_suggestions": 0,
+          "literal_failures": 0,
+          "metrics": {
+            "accuracy_among_valid_predictions": null,
+            "all_accepted_accuracy": null,
+            "all_valid_accepted_n": 0,
+            "classifiable_n": 0,
+            "counts": {
+              "correct_valid": 0,
+              "invalid_excluded": 8,
+              "invalid_in_scope": 0,
+              "null_excluded": 0,
+              "null_in_scope": 0,
+              "valid_excluded": 0,
+              "valid_in_scope": 0
+            },
+            "excluded_by_status": {
+              "insufficient": {
+                "n": 8,
+                "non_null_false_accepts": 8,
+                "null_abstentions": 0,
+                "valid_false_accepts": 0
+              }
+            },
+            "excluded_n": 8,
+            "excluded_null_abstention_rate": 0.0,
+            "excluded_valid_false_accept_rate": 0.0,
+            "full_set_accuracy": null,
+            "full_set_macro_f1": null,
+            "historical_non_null_metrics": {
+              "accepted_accuracy": null,
+              "accepted_n": 0,
+              "accuracy": null,
+              "confusion": {
+                "Education": {},
+                "Entertainment": {},
+                "Food and dining": {},
+                "Groceries": {},
+                "Healthcare": {},
+                "Shopping": {},
+                "Transportation": {},
+                "Utilities": {}
+              },
+              "correct_n": 0,
+              "coverage": null,
+              "excluded_by_status": {
+                "insufficient": {
+                  "false_accepts": 8,
+                  "n": 8
+                }
+              },
+              "excluded_false_accept_rate": 1.0,
+              "excluded_false_accepts": 8,
+              "excluded_n": 8,
+              "in_scope_n": 0,
+              "invalid_rate": 1.0,
+              "invalid_taxonomy_outputs": 8,
+              "macro_f1": 0.0,
+              "micro_f1_including_invalid_output_labels": null,
+              "n": 8,
+              "per_category": {
+                "Education": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Entertainment": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Food and dining": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Groceries": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Healthcare": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Shopping": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Transportation": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Utilities": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                }
+              }
+            },
+            "invalid_outputs": 8,
+            "n": 8,
+            "non_null_rate_all_rows": 1.0,
+            "valid_label_coverage": null,
+            "valid_label_rate_all_rows": 0.0
+          },
+          "p50_seconds": null,
+          "p95_seconds": null,
+          "reasonable_abstentions": 0,
+          "semantic_proxy_supported_quotes": 0,
+          "unsupported_suggestions": 0,
+          "valid_suggestion_quotes_n": 0,
+          "wrong_categories": 0
+        },
+        "all": {
+          "excluded_false_accepts": 0,
+          "gate_passes": false,
+          "inference_rows_per_second": null,
+          "jointly_supported_suggestions": 0,
+          "literal_failures": 0,
+          "metrics": {
+            "accuracy_among_valid_predictions": null,
+            "all_accepted_accuracy": null,
+            "all_valid_accepted_n": 0,
+            "classifiable_n": 32,
+            "counts": {
+              "correct_valid": 0,
+              "invalid_excluded": 16,
+              "invalid_in_scope": 32,
+              "null_excluded": 0,
+              "null_in_scope": 0,
+              "valid_excluded": 0,
+              "valid_in_scope": 0
+            },
+            "excluded_by_status": {
+              "ambiguous": {
+                "n": 8,
+                "non_null_false_accepts": 8,
+                "null_abstentions": 0,
+                "valid_false_accepts": 0
+              },
+              "insufficient": {
+                "n": 8,
+                "non_null_false_accepts": 8,
+                "null_abstentions": 0,
+                "valid_false_accepts": 0
+              }
+            },
+            "excluded_n": 16,
+            "excluded_null_abstention_rate": 0.0,
+            "excluded_valid_false_accept_rate": 0.0,
+            "full_set_accuracy": 0.0,
+            "full_set_macro_f1": 0.0,
+            "historical_non_null_metrics": {
+              "accepted_accuracy": 0.0,
+              "accepted_n": 32,
+              "accuracy": 0.0,
+              "confusion": {
+                "Education": {
+                  "<not_run>": 4
+                },
+                "Entertainment": {
+                  "<not_run>": 4
+                },
+                "Food and dining": {
+                  "<not_run>": 4
+                },
+                "Groceries": {
+                  "<not_run>": 4
+                },
+                "Healthcare": {
+                  "<not_run>": 4
+                },
+                "Shopping": {
+                  "<not_run>": 4
+                },
+                "Transportation": {
+                  "<not_run>": 4
+                },
+                "Utilities": {
+                  "<not_run>": 4
+                }
+              },
+              "correct_n": 0,
+              "coverage": 1.0,
+              "excluded_by_status": {
+                "ambiguous": {
+                  "false_accepts": 8,
+                  "n": 8
+                },
+                "insufficient": {
+                  "false_accepts": 8,
+                  "n": 8
+                }
+              },
+              "excluded_false_accept_rate": 1.0,
+              "excluded_false_accepts": 16,
+              "excluded_n": 16,
+              "in_scope_n": 32,
+              "invalid_rate": 1.0,
+              "invalid_taxonomy_outputs": 48,
+              "macro_f1": 0.0,
+              "micro_f1_including_invalid_output_labels": 0.0,
+              "n": 48,
+              "per_category": {
+                "Education": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 4
+                },
+                "Entertainment": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 4
+                },
+                "Food and dining": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 4
+                },
+                "Groceries": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 4
+                },
+                "Healthcare": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 4
+                },
+                "Shopping": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 4
+                },
+                "Transportation": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 4
+                },
+                "Utilities": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 4
+                }
+              }
+            },
+            "invalid_outputs": 48,
+            "n": 48,
+            "non_null_rate_all_rows": 1.0,
+            "valid_label_coverage": 0.0,
+            "valid_label_rate_all_rows": 0.0
+          },
+          "p50_seconds": null,
+          "p95_seconds": null,
+          "reasonable_abstentions": 0,
+          "semantic_proxy_supported_quotes": 0,
+          "unsupported_suggestions": 0,
+          "valid_suggestion_quotes_n": 0,
+          "wrong_categories": 0
+        },
+        "clear": {
+          "excluded_false_accepts": 0,
+          "gate_passes": false,
+          "inference_rows_per_second": null,
+          "jointly_supported_suggestions": 0,
+          "literal_failures": 0,
+          "metrics": {
+            "accuracy_among_valid_predictions": null,
+            "all_accepted_accuracy": null,
+            "all_valid_accepted_n": 0,
+            "classifiable_n": 16,
+            "counts": {
+              "correct_valid": 0,
+              "invalid_excluded": 0,
+              "invalid_in_scope": 16,
+              "null_excluded": 0,
+              "null_in_scope": 0,
+              "valid_excluded": 0,
+              "valid_in_scope": 0
+            },
+            "excluded_by_status": {},
+            "excluded_n": 0,
+            "excluded_null_abstention_rate": null,
+            "excluded_valid_false_accept_rate": null,
+            "full_set_accuracy": 0.0,
+            "full_set_macro_f1": 0.0,
+            "historical_non_null_metrics": {
+              "accepted_accuracy": 0.0,
+              "accepted_n": 16,
+              "accuracy": 0.0,
+              "confusion": {
+                "Education": {
+                  "<not_run>": 2
+                },
+                "Entertainment": {
+                  "<not_run>": 2
+                },
+                "Food and dining": {
+                  "<not_run>": 2
+                },
+                "Groceries": {
+                  "<not_run>": 2
+                },
+                "Healthcare": {
+                  "<not_run>": 2
+                },
+                "Shopping": {
+                  "<not_run>": 2
+                },
+                "Transportation": {
+                  "<not_run>": 2
+                },
+                "Utilities": {
+                  "<not_run>": 2
+                }
+              },
+              "correct_n": 0,
+              "coverage": 1.0,
+              "excluded_by_status": {},
+              "excluded_false_accept_rate": null,
+              "excluded_false_accepts": 0,
+              "excluded_n": 0,
+              "in_scope_n": 16,
+              "invalid_rate": 1.0,
+              "invalid_taxonomy_outputs": 16,
+              "macro_f1": 0.0,
+              "micro_f1_including_invalid_output_labels": 0.0,
+              "n": 16,
+              "per_category": {
+                "Education": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Entertainment": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Food and dining": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Groceries": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Healthcare": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Shopping": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Transportation": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Utilities": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                }
+              }
+            },
+            "invalid_outputs": 16,
+            "n": 16,
+            "non_null_rate_all_rows": 1.0,
+            "valid_label_coverage": 0.0,
+            "valid_label_rate_all_rows": 0.0
+          },
+          "p50_seconds": null,
+          "p95_seconds": null,
+          "reasonable_abstentions": 0,
+          "semantic_proxy_supported_quotes": 0,
+          "unsupported_suggestions": 0,
+          "valid_suggestion_quotes_n": 0,
+          "wrong_categories": 0
+        },
+        "mixed": {
+          "excluded_false_accepts": 0,
+          "gate_passes": false,
+          "inference_rows_per_second": null,
+          "jointly_supported_suggestions": 0,
+          "literal_failures": 0,
+          "metrics": {
+            "accuracy_among_valid_predictions": null,
+            "all_accepted_accuracy": null,
+            "all_valid_accepted_n": 0,
+            "classifiable_n": 0,
+            "counts": {
+              "correct_valid": 0,
+              "invalid_excluded": 8,
+              "invalid_in_scope": 0,
+              "null_excluded": 0,
+              "null_in_scope": 0,
+              "valid_excluded": 0,
+              "valid_in_scope": 0
+            },
+            "excluded_by_status": {
+              "ambiguous": {
+                "n": 8,
+                "non_null_false_accepts": 8,
+                "null_abstentions": 0,
+                "valid_false_accepts": 0
+              }
+            },
+            "excluded_n": 8,
+            "excluded_null_abstention_rate": 0.0,
+            "excluded_valid_false_accept_rate": 0.0,
+            "full_set_accuracy": null,
+            "full_set_macro_f1": null,
+            "historical_non_null_metrics": {
+              "accepted_accuracy": null,
+              "accepted_n": 0,
+              "accuracy": null,
+              "confusion": {
+                "Education": {},
+                "Entertainment": {},
+                "Food and dining": {},
+                "Groceries": {},
+                "Healthcare": {},
+                "Shopping": {},
+                "Transportation": {},
+                "Utilities": {}
+              },
+              "correct_n": 0,
+              "coverage": null,
+              "excluded_by_status": {
+                "ambiguous": {
+                  "false_accepts": 8,
+                  "n": 8
+                }
+              },
+              "excluded_false_accept_rate": 1.0,
+              "excluded_false_accepts": 8,
+              "excluded_n": 8,
+              "in_scope_n": 0,
+              "invalid_rate": 1.0,
+              "invalid_taxonomy_outputs": 8,
+              "macro_f1": 0.0,
+              "micro_f1_including_invalid_output_labels": null,
+              "n": 8,
+              "per_category": {
+                "Education": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Entertainment": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Food and dining": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Groceries": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Healthcare": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Shopping": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Transportation": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Utilities": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                }
+              }
+            },
+            "invalid_outputs": 8,
+            "n": 8,
+            "non_null_rate_all_rows": 1.0,
+            "valid_label_coverage": null,
+            "valid_label_rate_all_rows": 0.0
+          },
+          "p50_seconds": null,
+          "p95_seconds": null,
+          "reasonable_abstentions": 0,
+          "semantic_proxy_supported_quotes": 0,
+          "unsupported_suggestions": 0,
+          "valid_suggestion_quotes_n": 0,
+          "wrong_categories": 0
+        },
+        "unfamiliar": {
+          "excluded_false_accepts": 0,
+          "gate_passes": false,
+          "inference_rows_per_second": null,
+          "jointly_supported_suggestions": 0,
+          "literal_failures": 0,
+          "metrics": {
+            "accuracy_among_valid_predictions": null,
+            "all_accepted_accuracy": null,
+            "all_valid_accepted_n": 0,
+            "classifiable_n": 16,
+            "counts": {
+              "correct_valid": 0,
+              "invalid_excluded": 0,
+              "invalid_in_scope": 16,
+              "null_excluded": 0,
+              "null_in_scope": 0,
+              "valid_excluded": 0,
+              "valid_in_scope": 0
+            },
+            "excluded_by_status": {},
+            "excluded_n": 0,
+            "excluded_null_abstention_rate": null,
+            "excluded_valid_false_accept_rate": null,
+            "full_set_accuracy": 0.0,
+            "full_set_macro_f1": 0.0,
+            "historical_non_null_metrics": {
+              "accepted_accuracy": 0.0,
+              "accepted_n": 16,
+              "accuracy": 0.0,
+              "confusion": {
+                "Education": {
+                  "<not_run>": 2
+                },
+                "Entertainment": {
+                  "<not_run>": 2
+                },
+                "Food and dining": {
+                  "<not_run>": 2
+                },
+                "Groceries": {
+                  "<not_run>": 2
+                },
+                "Healthcare": {
+                  "<not_run>": 2
+                },
+                "Shopping": {
+                  "<not_run>": 2
+                },
+                "Transportation": {
+                  "<not_run>": 2
+                },
+                "Utilities": {
+                  "<not_run>": 2
+                }
+              },
+              "correct_n": 0,
+              "coverage": 1.0,
+              "excluded_by_status": {},
+              "excluded_false_accept_rate": null,
+              "excluded_false_accepts": 0,
+              "excluded_n": 0,
+              "in_scope_n": 16,
+              "invalid_rate": 1.0,
+              "invalid_taxonomy_outputs": 16,
+              "macro_f1": 0.0,
+              "micro_f1_including_invalid_output_labels": 0.0,
+              "n": 16,
+              "per_category": {
+                "Education": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Entertainment": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Food and dining": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Groceries": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Healthcare": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Shopping": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Transportation": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Utilities": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                }
+              }
+            },
+            "invalid_outputs": 16,
+            "n": 16,
+            "non_null_rate_all_rows": 1.0,
+            "valid_label_coverage": 0.0,
+            "valid_label_rate_all_rows": 0.0
+          },
+          "p50_seconds": null,
+          "p95_seconds": null,
+          "reasonable_abstentions": 0,
+          "semantic_proxy_supported_quotes": 0,
+          "unsupported_suggestions": 0,
+          "valid_suggestion_quotes_n": 0,
+          "wrong_categories": 0
+        }
+      },
+      "original": {
+        "abbreviation": {
+          "excluded_false_accepts": 0,
+          "gate_passes": false,
+          "inference_rows_per_second": null,
+          "jointly_supported_suggestions": null,
+          "literal_failures": 0,
+          "metrics": {
+            "accuracy_among_valid_predictions": null,
+            "all_accepted_accuracy": null,
+            "all_valid_accepted_n": 0,
+            "classifiable_n": 0,
+            "counts": {
+              "correct_valid": 0,
+              "invalid_excluded": 8,
+              "invalid_in_scope": 0,
+              "null_excluded": 0,
+              "null_in_scope": 0,
+              "valid_excluded": 0,
+              "valid_in_scope": 0
+            },
+            "excluded_by_status": {
+              "insufficient": {
+                "n": 8,
+                "non_null_false_accepts": 8,
+                "null_abstentions": 0,
+                "valid_false_accepts": 0
+              }
+            },
+            "excluded_n": 8,
+            "excluded_null_abstention_rate": 0.0,
+            "excluded_valid_false_accept_rate": 0.0,
+            "full_set_accuracy": null,
+            "full_set_macro_f1": null,
+            "historical_non_null_metrics": {
+              "accepted_accuracy": null,
+              "accepted_n": 0,
+              "accuracy": null,
+              "confusion": {
+                "Education": {},
+                "Entertainment": {},
+                "Food and dining": {},
+                "Groceries": {},
+                "Healthcare": {},
+                "Shopping": {},
+                "Transportation": {},
+                "Utilities": {}
+              },
+              "correct_n": 0,
+              "coverage": null,
+              "excluded_by_status": {
+                "insufficient": {
+                  "false_accepts": 8,
+                  "n": 8
+                }
+              },
+              "excluded_false_accept_rate": 1.0,
+              "excluded_false_accepts": 8,
+              "excluded_n": 8,
+              "in_scope_n": 0,
+              "invalid_rate": 1.0,
+              "invalid_taxonomy_outputs": 8,
+              "macro_f1": 0.0,
+              "micro_f1_including_invalid_output_labels": null,
+              "n": 8,
+              "per_category": {
+                "Education": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Entertainment": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Food and dining": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Groceries": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Healthcare": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Shopping": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Transportation": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Utilities": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                }
+              }
+            },
+            "invalid_outputs": 8,
+            "n": 8,
+            "non_null_rate_all_rows": 1.0,
+            "valid_label_coverage": null,
+            "valid_label_rate_all_rows": 0.0
+          },
+          "p50_seconds": null,
+          "p95_seconds": null,
+          "reasonable_abstentions": 0,
+          "semantic_proxy_supported_quotes": null,
+          "unsupported_suggestions": 0,
+          "valid_suggestion_quotes_n": null,
+          "wrong_categories": 0
+        },
+        "all": {
+          "excluded_false_accepts": 0,
+          "gate_passes": false,
+          "inference_rows_per_second": null,
+          "jointly_supported_suggestions": null,
+          "literal_failures": 0,
+          "metrics": {
+            "accuracy_among_valid_predictions": null,
+            "all_accepted_accuracy": null,
+            "all_valid_accepted_n": 0,
+            "classifiable_n": 32,
+            "counts": {
+              "correct_valid": 0,
+              "invalid_excluded": 16,
+              "invalid_in_scope": 32,
+              "null_excluded": 0,
+              "null_in_scope": 0,
+              "valid_excluded": 0,
+              "valid_in_scope": 0
+            },
+            "excluded_by_status": {
+              "ambiguous": {
+                "n": 8,
+                "non_null_false_accepts": 8,
+                "null_abstentions": 0,
+                "valid_false_accepts": 0
+              },
+              "insufficient": {
+                "n": 8,
+                "non_null_false_accepts": 8,
+                "null_abstentions": 0,
+                "valid_false_accepts": 0
+              }
+            },
+            "excluded_n": 16,
+            "excluded_null_abstention_rate": 0.0,
+            "excluded_valid_false_accept_rate": 0.0,
+            "full_set_accuracy": 0.0,
+            "full_set_macro_f1": 0.0,
+            "historical_non_null_metrics": {
+              "accepted_accuracy": 0.0,
+              "accepted_n": 32,
+              "accuracy": 0.0,
+              "confusion": {
+                "Education": {
+                  "<not_run>": 4
+                },
+                "Entertainment": {
+                  "<not_run>": 4
+                },
+                "Food and dining": {
+                  "<not_run>": 4
+                },
+                "Groceries": {
+                  "<not_run>": 4
+                },
+                "Healthcare": {
+                  "<not_run>": 4
+                },
+                "Shopping": {
+                  "<not_run>": 4
+                },
+                "Transportation": {
+                  "<not_run>": 4
+                },
+                "Utilities": {
+                  "<not_run>": 4
+                }
+              },
+              "correct_n": 0,
+              "coverage": 1.0,
+              "excluded_by_status": {
+                "ambiguous": {
+                  "false_accepts": 8,
+                  "n": 8
+                },
+                "insufficient": {
+                  "false_accepts": 8,
+                  "n": 8
+                }
+              },
+              "excluded_false_accept_rate": 1.0,
+              "excluded_false_accepts": 16,
+              "excluded_n": 16,
+              "in_scope_n": 32,
+              "invalid_rate": 1.0,
+              "invalid_taxonomy_outputs": 48,
+              "macro_f1": 0.0,
+              "micro_f1_including_invalid_output_labels": 0.0,
+              "n": 48,
+              "per_category": {
+                "Education": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 4
+                },
+                "Entertainment": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 4
+                },
+                "Food and dining": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 4
+                },
+                "Groceries": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 4
+                },
+                "Healthcare": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 4
+                },
+                "Shopping": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 4
+                },
+                "Transportation": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 4
+                },
+                "Utilities": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 4
+                }
+              }
+            },
+            "invalid_outputs": 48,
+            "n": 48,
+            "non_null_rate_all_rows": 1.0,
+            "valid_label_coverage": 0.0,
+            "valid_label_rate_all_rows": 0.0
+          },
+          "p50_seconds": null,
+          "p95_seconds": null,
+          "reasonable_abstentions": 0,
+          "semantic_proxy_supported_quotes": null,
+          "unsupported_suggestions": 0,
+          "valid_suggestion_quotes_n": null,
+          "wrong_categories": 0
+        },
+        "clear": {
+          "excluded_false_accepts": 0,
+          "gate_passes": false,
+          "inference_rows_per_second": null,
+          "jointly_supported_suggestions": null,
+          "literal_failures": 0,
+          "metrics": {
+            "accuracy_among_valid_predictions": null,
+            "all_accepted_accuracy": null,
+            "all_valid_accepted_n": 0,
+            "classifiable_n": 16,
+            "counts": {
+              "correct_valid": 0,
+              "invalid_excluded": 0,
+              "invalid_in_scope": 16,
+              "null_excluded": 0,
+              "null_in_scope": 0,
+              "valid_excluded": 0,
+              "valid_in_scope": 0
+            },
+            "excluded_by_status": {},
+            "excluded_n": 0,
+            "excluded_null_abstention_rate": null,
+            "excluded_valid_false_accept_rate": null,
+            "full_set_accuracy": 0.0,
+            "full_set_macro_f1": 0.0,
+            "historical_non_null_metrics": {
+              "accepted_accuracy": 0.0,
+              "accepted_n": 16,
+              "accuracy": 0.0,
+              "confusion": {
+                "Education": {
+                  "<not_run>": 2
+                },
+                "Entertainment": {
+                  "<not_run>": 2
+                },
+                "Food and dining": {
+                  "<not_run>": 2
+                },
+                "Groceries": {
+                  "<not_run>": 2
+                },
+                "Healthcare": {
+                  "<not_run>": 2
+                },
+                "Shopping": {
+                  "<not_run>": 2
+                },
+                "Transportation": {
+                  "<not_run>": 2
+                },
+                "Utilities": {
+                  "<not_run>": 2
+                }
+              },
+              "correct_n": 0,
+              "coverage": 1.0,
+              "excluded_by_status": {},
+              "excluded_false_accept_rate": null,
+              "excluded_false_accepts": 0,
+              "excluded_n": 0,
+              "in_scope_n": 16,
+              "invalid_rate": 1.0,
+              "invalid_taxonomy_outputs": 16,
+              "macro_f1": 0.0,
+              "micro_f1_including_invalid_output_labels": 0.0,
+              "n": 16,
+              "per_category": {
+                "Education": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Entertainment": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Food and dining": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Groceries": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Healthcare": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Shopping": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Transportation": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Utilities": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                }
+              }
+            },
+            "invalid_outputs": 16,
+            "n": 16,
+            "non_null_rate_all_rows": 1.0,
+            "valid_label_coverage": 0.0,
+            "valid_label_rate_all_rows": 0.0
+          },
+          "p50_seconds": null,
+          "p95_seconds": null,
+          "reasonable_abstentions": 0,
+          "semantic_proxy_supported_quotes": null,
+          "unsupported_suggestions": 0,
+          "valid_suggestion_quotes_n": null,
+          "wrong_categories": 0
+        },
+        "mixed": {
+          "excluded_false_accepts": 0,
+          "gate_passes": false,
+          "inference_rows_per_second": null,
+          "jointly_supported_suggestions": null,
+          "literal_failures": 0,
+          "metrics": {
+            "accuracy_among_valid_predictions": null,
+            "all_accepted_accuracy": null,
+            "all_valid_accepted_n": 0,
+            "classifiable_n": 0,
+            "counts": {
+              "correct_valid": 0,
+              "invalid_excluded": 8,
+              "invalid_in_scope": 0,
+              "null_excluded": 0,
+              "null_in_scope": 0,
+              "valid_excluded": 0,
+              "valid_in_scope": 0
+            },
+            "excluded_by_status": {
+              "ambiguous": {
+                "n": 8,
+                "non_null_false_accepts": 8,
+                "null_abstentions": 0,
+                "valid_false_accepts": 0
+              }
+            },
+            "excluded_n": 8,
+            "excluded_null_abstention_rate": 0.0,
+            "excluded_valid_false_accept_rate": 0.0,
+            "full_set_accuracy": null,
+            "full_set_macro_f1": null,
+            "historical_non_null_metrics": {
+              "accepted_accuracy": null,
+              "accepted_n": 0,
+              "accuracy": null,
+              "confusion": {
+                "Education": {},
+                "Entertainment": {},
+                "Food and dining": {},
+                "Groceries": {},
+                "Healthcare": {},
+                "Shopping": {},
+                "Transportation": {},
+                "Utilities": {}
+              },
+              "correct_n": 0,
+              "coverage": null,
+              "excluded_by_status": {
+                "ambiguous": {
+                  "false_accepts": 8,
+                  "n": 8
+                }
+              },
+              "excluded_false_accept_rate": 1.0,
+              "excluded_false_accepts": 8,
+              "excluded_n": 8,
+              "in_scope_n": 0,
+              "invalid_rate": 1.0,
+              "invalid_taxonomy_outputs": 8,
+              "macro_f1": 0.0,
+              "micro_f1_including_invalid_output_labels": null,
+              "n": 8,
+              "per_category": {
+                "Education": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Entertainment": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Food and dining": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Groceries": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Healthcare": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Shopping": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Transportation": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Utilities": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                }
+              }
+            },
+            "invalid_outputs": 8,
+            "n": 8,
+            "non_null_rate_all_rows": 1.0,
+            "valid_label_coverage": null,
+            "valid_label_rate_all_rows": 0.0
+          },
+          "p50_seconds": null,
+          "p95_seconds": null,
+          "reasonable_abstentions": 0,
+          "semantic_proxy_supported_quotes": null,
+          "unsupported_suggestions": 0,
+          "valid_suggestion_quotes_n": null,
+          "wrong_categories": 0
+        },
+        "unfamiliar": {
+          "excluded_false_accepts": 0,
+          "gate_passes": false,
+          "inference_rows_per_second": null,
+          "jointly_supported_suggestions": null,
+          "literal_failures": 0,
+          "metrics": {
+            "accuracy_among_valid_predictions": null,
+            "all_accepted_accuracy": null,
+            "all_valid_accepted_n": 0,
+            "classifiable_n": 16,
+            "counts": {
+              "correct_valid": 0,
+              "invalid_excluded": 0,
+              "invalid_in_scope": 16,
+              "null_excluded": 0,
+              "null_in_scope": 0,
+              "valid_excluded": 0,
+              "valid_in_scope": 0
+            },
+            "excluded_by_status": {},
+            "excluded_n": 0,
+            "excluded_null_abstention_rate": null,
+            "excluded_valid_false_accept_rate": null,
+            "full_set_accuracy": 0.0,
+            "full_set_macro_f1": 0.0,
+            "historical_non_null_metrics": {
+              "accepted_accuracy": 0.0,
+              "accepted_n": 16,
+              "accuracy": 0.0,
+              "confusion": {
+                "Education": {
+                  "<not_run>": 2
+                },
+                "Entertainment": {
+                  "<not_run>": 2
+                },
+                "Food and dining": {
+                  "<not_run>": 2
+                },
+                "Groceries": {
+                  "<not_run>": 2
+                },
+                "Healthcare": {
+                  "<not_run>": 2
+                },
+                "Shopping": {
+                  "<not_run>": 2
+                },
+                "Transportation": {
+                  "<not_run>": 2
+                },
+                "Utilities": {
+                  "<not_run>": 2
+                }
+              },
+              "correct_n": 0,
+              "coverage": 1.0,
+              "excluded_by_status": {},
+              "excluded_false_accept_rate": null,
+              "excluded_false_accepts": 0,
+              "excluded_n": 0,
+              "in_scope_n": 16,
+              "invalid_rate": 1.0,
+              "invalid_taxonomy_outputs": 16,
+              "macro_f1": 0.0,
+              "micro_f1_including_invalid_output_labels": 0.0,
+              "n": 16,
+              "per_category": {
+                "Education": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Entertainment": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Food and dining": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Groceries": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Healthcare": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Shopping": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Transportation": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Utilities": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                }
+              }
+            },
+            "invalid_outputs": 16,
+            "n": 16,
+            "non_null_rate_all_rows": 1.0,
+            "valid_label_coverage": 0.0,
+            "valid_label_rate_all_rows": 0.0
+          },
+          "p50_seconds": null,
+          "p95_seconds": null,
+          "reasonable_abstentions": 0,
+          "semantic_proxy_supported_quotes": null,
+          "unsupported_suggestions": 0,
+          "valid_suggestion_quotes_n": null,
+          "wrong_categories": 0
+        }
+      }
+    },
+    "complete": false,
+    "paired": {
+      "abbreviation": {
+        "counts": {
+          "both_correct": 0,
+          "evidence_only_correct": 0,
+          "excluded_both_suggest": 0,
+          "excluded_evidence_only_suggest": 0,
+          "excluded_neither_suggest": 8,
+          "excluded_original_only_suggest": 0,
+          "neither_correct": 0,
+          "original_correct_lost_to_invalid": 0,
+          "original_correct_lost_to_review": 0,
+          "original_correct_lost_to_wrong": 0,
+          "original_only_correct": 0
+        },
+        "disagreements": []
+      },
+      "all": {
+        "counts": {
+          "both_correct": 0,
+          "evidence_only_correct": 0,
+          "excluded_both_suggest": 0,
+          "excluded_evidence_only_suggest": 0,
+          "excluded_neither_suggest": 16,
+          "excluded_original_only_suggest": 0,
+          "neither_correct": 32,
+          "original_correct_lost_to_invalid": 0,
+          "original_correct_lost_to_review": 0,
+          "original_correct_lost_to_wrong": 0,
+          "original_only_correct": 0
+        },
+        "disagreements": []
+      },
+      "clear": {
+        "counts": {
+          "both_correct": 0,
+          "evidence_only_correct": 0,
+          "excluded_both_suggest": 0,
+          "excluded_evidence_only_suggest": 0,
+          "excluded_neither_suggest": 0,
+          "excluded_original_only_suggest": 0,
+          "neither_correct": 16,
+          "original_correct_lost_to_invalid": 0,
+          "original_correct_lost_to_review": 0,
+          "original_correct_lost_to_wrong": 0,
+          "original_only_correct": 0
+        },
+        "disagreements": []
+      },
+      "mixed": {
+        "counts": {
+          "both_correct": 0,
+          "evidence_only_correct": 0,
+          "excluded_both_suggest": 0,
+          "excluded_evidence_only_suggest": 0,
+          "excluded_neither_suggest": 8,
+          "excluded_original_only_suggest": 0,
+          "neither_correct": 0,
+          "original_correct_lost_to_invalid": 0,
+          "original_correct_lost_to_review": 0,
+          "original_correct_lost_to_wrong": 0,
+          "original_only_correct": 0
+        },
+        "disagreements": []
+      },
+      "unfamiliar": {
+        "counts": {
+          "both_correct": 0,
+          "evidence_only_correct": 0,
+          "excluded_both_suggest": 0,
+          "excluded_evidence_only_suggest": 0,
+          "excluded_neither_suggest": 0,
+          "excluded_original_only_suggest": 0,
+          "neither_correct": 16,
+          "original_correct_lost_to_invalid": 0,
+          "original_correct_lost_to_review": 0,
+          "original_correct_lost_to_wrong": 0,
+          "original_only_correct": 0
+        },
+        "disagreements": []
+      }
+    },
+    "rows": 48
+  },
+  "source_sha256": {
+    "docs/research/PHASE1-5-PLAN.md": "482865922673e856e5676b16f923a853524389a33ae43c3973957032d1b05cc8",
+    "docs/research/results/phase1-5/calibration.json": "d2f0f828dd378883a67947815ade70b4536687bd507b89c1e620801883874368",
+    "docs/research/results/phase1-5/comparison.json": "f7f25ec738c91b0592f961722f05dfe0af9d8474b843c42f59465628b2467d25",
+    "docs/research/results/phase1-5/manifest.json": "57c0cdb2020348e385b5ce94af5bde9dad16ad1edc16a81e2391b1d6b7df6262",
+    "research/phase12/encoder_pilot/evidence_data.py": "ccd489e615c3934e1f592c31c31c07bead9663fab701ef6f72ad97a8a0cdb3f3",
+    "research/phase12/encoder_pilot/evidence_eval.py": "89727cda49eb9ad0d02b7d5069c6b129af7e5f29ec2bbf00f184d056d9a117bf",
+    "research/phase12/encoder_pilot/evidence_pilot.py": "46b25df3dbf65663e28cb604cec9382a5942c0cbf781b2a2784ab398d3dadb4a",
+    "research/phase13/prompt.json": "b51ba9abdb5639d1ac3b4b0474cd21810b9949bdc3f564e4eea00f43214303d4",
+    "research/phase15/prompt.json": "836ded5a39daed419a0ffd3a353e4765f46bc3022e556b248f88a64b4f2f7a36"
+  },
+  "warmup": [
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 9,
+      "eval_duration": 557883000,
+      "literal_valid": null,
+      "load_duration": 6626908334,
+      "prediction": "Food and dining",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 359,
+      "prompt_eval_duration": 2769374000,
+      "quote": null,
+      "response": "{\"decision\": \"Food and dining\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 9.97565791697707
+    }
+  ]
+}

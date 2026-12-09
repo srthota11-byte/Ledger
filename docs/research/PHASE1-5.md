@@ -79,3 +79,7 @@ The runner alternates arm order per row, records token/cache/validation/timing m
 Local checks: backend86 tests/Ruff, frontend35 tests/lint/build on Node22.23.5 (`npm ci`:0 vulnerabilities), original research35 tests/Ruff, and61 research contract tests with no optional Torch/sentence-transformers installed. No focus-test flake occurred. Tests cover deterministic datasets, group/descriptor isolation, exact prompt options/training example reuse, literal contract, semantic-versus-context distinction, hand-counted paired metrics, fake API payloads and zero-row artifact preservation. Historical/production diffs are empty. [Verification record](results/phase1-5/verification.json).
 
 Remaining blocker is the preflight under current machine conditions. No measured abstention change is recommended from this phase. The evidence-required prompt remains a frozen hypothesis ready for a properly recorded execution, not an empirically supported improvement. No prompt, threshold, production change or holdout claim follows from these attempts.
+
+## Subsequent single controlled attempt
+
+The separately authorized [follow-up attempt](PHASE1-5-POST-REBOOT.md) from2463d25 preserved every frozen input and limit. It also stopped during startup, with zero evaluation responses; measurements are separate and quality remains unmeasured. This adds evidence without replacing the three attempts documented above.
