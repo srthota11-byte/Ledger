@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-09",
+  "policy_commit": "d064c8fe6ede9edb4c692ac8cfe4ecfe0882cf33",
+  "calibration": {
+    "attempts": 1,
+    "completed": false,
+    "scheduled_evaluation_responses": 96,
+    "response_counts": {
+      "cold_load": 1,
+      "warmup": 4,
+      "evaluation": 48
+    },
+    "evaluation_responses_by_arm": {
+      "original": 24,
+      "evidence": 24
+    },
+    "paired_rows_observed": 24,
+    "stop": {
+      "stage": "evaluation",
+      "reason": "host commit headroom below 4 GiB",
+      "headroom_gib_before_stop": [
+        3.584,
+        2.219,
+        2.194
+      ]
+    },
+    "server_chat_requests": 52,
+    "server_generate_requests": 2,
+    "model_unloaded_verified": true,
+    "dedicated_server_stopped": true,
+    "complete_partition_quality": null,
+    "complete_partition_latency": null,
+    "quality_gate": null
+  },
+  "comparison": {
+    "attempts": 0,
+    "response_counts": {
+      "cold_load": 0,
+      "warmup": 0,
+      "evaluation": 0
+    },
+    "complete_partition_quality": null,
+    "complete_partition_latency": null,
+    "quality_gate": null
+  },
+  "gpu_offload": {
+    "verified": true,
+    "backend": "CUDA",
+    "compute_capability": "8.6",
+    "layers_offloaded": 33,
+    "layers_total": 33
+  },
+  "final_holdout_accessed": false
+}

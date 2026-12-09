@@ -1,0 +1,3150 @@
+{
+  "artifact_version": 3,
+  "cache_note": "interleaved arms; common prefix KV reuse possible; counts if supplied",
+  "cold_model_load_seconds": 3.142520699999295,
+  "identity": {
+    "all_blob_hashes_verified": true,
+    "binary_sha256": "d571e4cf0ad4456fccd33d5b985b6d63ba5669c6e5a812391704083952aae3d5",
+    "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "machine": "AMD64",
+    "manifest": {
+      "config": {
+        "digest": "sha256:08f9698c1116d2ba3d2c1751f6e98919823e13bb28ff5eb7451c7bc9b40907c5",
+        "mediaType": "application/vnd.docker.container.image.v1+json",
+        "size": 177
+      },
+      "format": "gguf",
+      "layers": [
+        {
+          "digest": "sha256:f836f08f921193f4d6b6a6952dba0a6fb116759d26a757bcb395d570d73976ca",
+          "from": "mmproj.gguf",
+          "mediaType": "application/vnd.ollama.image.projector",
+          "size": 921704832
+        },
+        {
+          "digest": "sha256:02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+          "from": "model.gguf",
+          "mediaType": "application/vnd.ollama.image.model",
+          "size": 5629109120
+        },
+        {
+          "digest": "sha256:b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+          "mediaType": "application/vnd.ollama.image.template",
+          "size": 13
+        },
+        {
+          "digest": "sha256:50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+          "mediaType": "application/vnd.ollama.image.license",
+          "size": 11343
+        },
+        {
+          "digest": "sha256:9371364b27a52acac9d87f88bd93c9db1174d8d6ec57f6888925cdc1788871ff",
+          "mediaType": "application/vnd.ollama.image.params",
+          "size": 65
+        }
+      ],
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "runner": "llamacpp",
+      "schemaVersion": 2
+    },
+    "model": "qwen3.5:9b-q4_K_M",
+    "os": "Windows-11-10.0.26300-SP0",
+    "release_archive_sha256": "535193f38f3344e5b08f5d1c171c31ce11aa17f0124ff69ae26d8ec7fe06fa62",
+    "runtime": "0.34.4"
+  },
+  "memory": {
+    "baseline": {
+      "driver": "616.92",
+      "driver_model": "WDDM",
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "gpu_free_mib": 12069,
+      "gpu_total_mib": 12288,
+      "gpu_used_mib": 45,
+      "host_available_bytes": 16458493952,
+      "host_commit_bytes": 22853566464,
+      "host_commit_limit_bytes": 35555504128,
+      "host_total_bytes": 33408020480
+    },
+    "max_gpu_used_mib": 6326,
+    "max_ollama_vram_bytes": 5520354180,
+    "min_gpu_free_mib": 5788,
+    "min_host_available_bytes": 13675196416,
+    "min_host_commit_headroom_bytes": 2355290112,
+    "offload": [
+      {
+        "context_length": 2048,
+        "gpu_used_growth_mib": 6267,
+        "size_bytes": 5520354180,
+        "size_vram_bytes": 5520354180,
+        "stage": "cold_load"
+      },
+      {
+        "context_length": 2048,
+        "gpu_used_growth_mib": 6273,
+        "size_bytes": 5520354180,
+        "size_vram_bytes": 5520354180,
+        "stage": "warmup"
+      },
+      {
+        "context_length": 2048,
+        "gpu_used_growth_mib": 6273,
+        "size_bytes": 5520354180,
+        "size_vram_bytes": 5520354180,
+        "stage": "warmup"
+      },
+      {
+        "context_length": 2048,
+        "gpu_used_growth_mib": 6273,
+        "size_bytes": 5520354180,
+        "size_vram_bytes": 5520354180,
+        "stage": "warmup"
+      },
+      {
+        "context_length": 2048,
+        "gpu_used_growth_mib": 6273,
+        "size_bytes": 5520354180,
+        "size_vram_bytes": 5520354180,
+        "stage": "warmup"
+      }
+    ],
+    "samples": [
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 12069,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 45,
+        "host_available_bytes": 16458493952,
+        "host_commit_bytes": 22853566464,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 11976,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 138,
+        "host_available_bytes": 16235626496,
+        "host_commit_bytes": 23507095552,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 7162,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 4952,
+        "host_available_bytes": 15498592256,
+        "host_commit_bytes": 29532450816,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5802,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6312,
+        "host_available_bytes": 15406653440,
+        "host_commit_bytes": 31738306560,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 12069,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 45,
+        "host_available_bytes": 15382523904,
+        "host_commit_bytes": 31774015488,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 12005,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 109,
+        "host_available_bytes": 16217157632,
+        "host_commit_bytes": 23643262976,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 11976,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 138,
+        "host_available_bytes": 16299798528,
+        "host_commit_bytes": 23071367168,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 6060,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6054,
+        "host_available_bytes": 15643168768,
+        "host_commit_bytes": 30228275200,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5796,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6318,
+        "host_available_bytes": 15618584576,
+        "host_commit_bytes": 30636396544,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5796,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6318,
+        "host_available_bytes": 15560704000,
+        "host_commit_bytes": 30701817856,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5796,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6318,
+        "host_available_bytes": 15511011328,
+        "host_commit_bytes": 30737453056,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5796,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6318,
+        "host_available_bytes": 15483854848,
+        "host_commit_bytes": 30752632832,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5796,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6318,
+        "host_available_bytes": 15464275968,
+        "host_commit_bytes": 30777360384,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5796,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6318,
+        "host_available_bytes": 15498702848,
+        "host_commit_bytes": 30732378112,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5796,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6318,
+        "host_available_bytes": 15489978368,
+        "host_commit_bytes": 30745313280,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5796,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6318,
+        "host_available_bytes": 15513739264,
+        "host_commit_bytes": 30724558848,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5796,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6318,
+        "host_available_bytes": 15560089600,
+        "host_commit_bytes": 30678282240,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5796,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6318,
+        "host_available_bytes": 15571537920,
+        "host_commit_bytes": 30675021824,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5788,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6326,
+        "host_available_bytes": 15551504384,
+        "host_commit_bytes": 30686994432,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5788,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6326,
+        "host_available_bytes": 15550197760,
+        "host_commit_bytes": 30693838848,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5788,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6326,
+        "host_available_bytes": 15547183104,
+        "host_commit_bytes": 30696886272,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5788,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6326,
+        "host_available_bytes": 15565361152,
+        "host_commit_bytes": 30781599744,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5788,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6326,
+        "host_available_bytes": 15510175744,
+        "host_commit_bytes": 30827245568,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5788,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6326,
+        "host_available_bytes": 15573848064,
+        "host_commit_bytes": 30766764032,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5788,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6326,
+        "host_available_bytes": 15516844032,
+        "host_commit_bytes": 30821556224,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5788,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6326,
+        "host_available_bytes": 15514406912,
+        "host_commit_bytes": 30824402944,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5788,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6326,
+        "host_available_bytes": 15504617472,
+        "host_commit_bytes": 30841466880,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5788,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6326,
+        "host_available_bytes": 15577112576,
+        "host_commit_bytes": 30707322880,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5788,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6326,
+        "host_available_bytes": 15519494144,
+        "host_commit_bytes": 30768209920,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5788,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6326,
+        "host_available_bytes": 15562805248,
+        "host_commit_bytes": 30690566144,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5788,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6326,
+        "host_available_bytes": 15559786496,
+        "host_commit_bytes": 30691549184,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5788,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6326,
+        "host_available_bytes": 15565213696,
+        "host_commit_bytes": 30689050624,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5788,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6326,
+        "host_available_bytes": 15565680640,
+        "host_commit_bytes": 30690930688,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5788,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6326,
+        "host_available_bytes": 15561048064,
+        "host_commit_bytes": 30693916672,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5788,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6326,
+        "host_available_bytes": 15558418432,
+        "host_commit_bytes": 30694088704,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5788,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6326,
+        "host_available_bytes": 15558156288,
+        "host_commit_bytes": 30696841216,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5788,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6326,
+        "host_available_bytes": 14923395072,
+        "host_commit_bytes": 31706816512,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5788,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6326,
+        "host_available_bytes": 13944090624,
+        "host_commit_bytes": 33172525056,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5788,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6326,
+        "host_available_bytes": 13675196416,
+        "host_commit_bytes": 33200214016,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      },
+      {
+        "driver": "616.92",
+        "driver_model": "WDDM",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_free_mib": 5788,
+        "gpu_total_mib": 12288,
+        "gpu_used_mib": 6326,
+        "host_available_bytes": 14148300800,
+        "host_commit_bytes": 32654983168,
+        "host_commit_limit_bytes": 35555504128,
+        "host_total_bytes": 33408020480
+      }
+    ],
+    "stop_reason": "host commit headroom below 4 GiB"
+  },
+  "part": "calibration",
+  "records": [
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 8,
+      "eval_duration": 156096000,
+      "id": "p15-calibration-23-0",
+      "literal_valid": null,
+      "load_duration": 2000700,
+      "prediction": null,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 365,
+      "prompt_eval_duration": 255897000,
+      "quote": null,
+      "response": "{\"decision\": \"Needs review\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.4659702000208199
+    },
+    {
+      "arm": "evidence",
+      "claimed_decision": "Needs review",
+      "done_reason": "stop",
+      "eval_count": 14,
+      "eval_duration": 246513000,
+      "id": "p15-calibration-23-0",
+      "literal_valid": null,
+      "load_duration": 2000700,
+      "prediction": null,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 510,
+      "prompt_eval_duration": 331612000,
+      "quote": "",
+      "response": "{\"decision\": \"Needs review\", \"evidence\": \"\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.6321613999316469
+    },
+    {
+      "arm": "evidence",
+      "claimed_decision": "Needs review",
+      "done_reason": "stop",
+      "eval_count": 14,
+      "eval_duration": 247503000,
+      "id": "p15-calibration-16-1",
+      "literal_valid": null,
+      "load_duration": 2184500,
+      "prediction": null,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 509,
+      "prompt_eval_duration": 328688000,
+      "quote": "",
+      "response": "{\"decision\": \"Needs review\", \"evidence\": \"\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.6083333999849856
+    },
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 8,
+      "eval_duration": 153506000,
+      "id": "p15-calibration-16-1",
+      "literal_valid": null,
+      "load_duration": 1999500,
+      "prediction": "Healthcare",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 364,
+      "prompt_eval_duration": 255363000,
+      "quote": null,
+      "response": "{\"decision\": \"Healthcare\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.4606362000340596
+    },
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 8,
+      "eval_duration": 155345000,
+      "id": "p15-calibration-21-1",
+      "literal_valid": null,
+      "load_duration": 2501400,
+      "prediction": null,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 366,
+      "prompt_eval_duration": 255789000,
+      "quote": null,
+      "response": "{\"decision\": \"Needs review\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.44372869993094355
+    },
+    {
+      "arm": "evidence",
+      "claimed_decision": "Needs review",
+      "done_reason": "stop",
+      "eval_count": 14,
+      "eval_duration": 245652000,
+      "id": "p15-calibration-21-1",
+      "literal_valid": null,
+      "load_duration": 2499500,
+      "prediction": null,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 511,
+      "prompt_eval_duration": 332363000,
+      "quote": "",
+      "response": "{\"decision\": \"Needs review\", \"evidence\": \"\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.6102226000512019
+    },
+    {
+      "arm": "evidence",
+      "claimed_decision": "Transportation",
+      "done_reason": "stop",
+      "eval_count": 19,
+      "eval_duration": 342974000,
+      "id": "p15-calibration-11-1",
+      "literal_valid": true,
+      "load_duration": 2001800,
+      "prediction": "Transportation",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 510,
+      "prompt_eval_duration": 330862000,
+      "quote": "passenger conveyance fare",
+      "response": "{\"decision\": \"Transportation\", \"evidence\": \"passenger conveyance fare\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.7070253000129014
+    },
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 8,
+      "eval_duration": 154109000,
+      "id": "p15-calibration-11-1",
+      "literal_valid": null,
+      "load_duration": 1499000,
+      "prediction": "Transportation",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 365,
+      "prompt_eval_duration": 259630999,
+      "quote": null,
+      "response": "{\"decision\": \"Transportation\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.4423228999366984
+    },
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 7,
+      "eval_duration": 135099000,
+      "id": "p15-calibration-10-1",
+      "literal_valid": null,
+      "load_duration": 2000800,
+      "prediction": "Utilities",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 365,
+      "prompt_eval_duration": 260262000,
+      "quote": null,
+      "response": "{\"decision\": \"Utilities\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.4253030000254512
+    },
+    {
+      "arm": "evidence",
+      "claimed_decision": "Utilities",
+      "done_reason": "stop",
+      "eval_count": 17,
+      "eval_duration": 303863000,
+      "id": "p15-calibration-10-1",
+      "literal_valid": true,
+      "load_duration": 2000200,
+      "prediction": "Utilities",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 510,
+      "prompt_eval_duration": 332807000,
+      "quote": "wastewater supply",
+      "response": "{\"decision\": \"Utilities\", \"evidence\": \"wastewater supply\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.6695142999524251
+    },
+    {
+      "arm": "evidence",
+      "claimed_decision": "Utilities",
+      "done_reason": "stop",
+      "eval_count": 17,
+      "eval_duration": 304509000,
+      "id": "p15-calibration-10-0",
+      "literal_valid": true,
+      "load_duration": 2001100,
+      "prediction": "Utilities",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 507,
+      "prompt_eval_duration": 332076000,
+      "quote": "wastewater supply",
+      "response": "{\"decision\": \"Utilities\", \"evidence\": \"wastewater supply\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.6574110999936238
+    },
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 7,
+      "eval_duration": 134666000,
+      "id": "p15-calibration-10-0",
+      "literal_valid": null,
+      "load_duration": 1497300,
+      "prediction": "Utilities",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 362,
+      "prompt_eval_duration": 257053000,
+      "quote": null,
+      "response": "{\"decision\": \"Utilities\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.42223549995105714
+    },
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 9,
+      "eval_duration": 170690000,
+      "id": "p15-calibration-00-1",
+      "literal_valid": null,
+      "load_duration": 1999500,
+      "prediction": "Food and dining",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 363,
+      "prompt_eval_duration": 256233000,
+      "quote": null,
+      "response": "{\"decision\": \"Food and dining\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.4332521999021992
+    },
+    {
+      "arm": "evidence",
+      "claimed_decision": "Food and dining",
+      "done_reason": "stop",
+      "eval_count": 21,
+      "eval_duration": 378852000,
+      "id": "p15-calibration-00-1",
+      "literal_valid": true,
+      "load_duration": 2500000,
+      "prediction": "Food and dining",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 508,
+      "prompt_eval_duration": 330830000,
+      "quote": "Frovuseni cafe counter",
+      "response": "{\"decision\": \"Food and dining\", \"evidence\": \"Frovuseni cafe counter\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.7400838000467047
+    },
+    {
+      "arm": "evidence",
+      "claimed_decision": "Needs review",
+      "done_reason": "stop",
+      "eval_count": 14,
+      "eval_duration": 247867000,
+      "id": "p15-calibration-18-0",
+      "literal_valid": null,
+      "load_duration": 1999900,
+      "prediction": null,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 506,
+      "prompt_eval_duration": 334509000,
+      "quote": "",
+      "response": "{\"decision\": \"Needs review\", \"evidence\": \"\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.5887080000247806
+    },
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 8,
+      "eval_duration": 150521000,
+      "id": "p15-calibration-18-0",
+      "literal_valid": null,
+      "load_duration": 2001400,
+      "prediction": "Transportation",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 361,
+      "prompt_eval_duration": 256401000,
+      "quote": null,
+      "response": "{\"decision\": \"Transportation\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.46017169998958707
+    },
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 8,
+      "eval_duration": 152493000,
+      "id": "p15-calibration-05-0",
+      "literal_valid": null,
+      "load_duration": 2499600,
+      "prediction": "Entertainment",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 361,
+      "prompt_eval_duration": 257588000,
+      "quote": null,
+      "response": "{\"decision\": \"Entertainment\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.42971339996438473
+    },
+    {
+      "arm": "evidence",
+      "claimed_decision": "Entertainment",
+      "done_reason": "stop",
+      "eval_count": 17,
+      "eval_duration": 301907000,
+      "id": "p15-calibration-05-0",
+      "literal_valid": true,
+      "load_duration": 2001600,
+      "prediction": "Entertainment",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 506,
+      "prompt_eval_duration": 331837000,
+      "quote": "cinema tickets",
+      "response": "{\"decision\": \"Entertainment\", \"evidence\": \"cinema tickets\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.6796988000860438
+    },
+    {
+      "arm": "evidence",
+      "claimed_decision": "Needs review",
+      "done_reason": "stop",
+      "eval_count": 14,
+      "eval_duration": 247150000,
+      "id": "p15-calibration-17-1",
+      "literal_valid": null,
+      "load_duration": 2499800,
+      "prediction": null,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 510,
+      "prompt_eval_duration": 331282000,
+      "quote": "",
+      "response": "{\"decision\": \"Needs review\", \"evidence\": \"\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.6054034000262618
+    },
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 8,
+      "eval_duration": 151689000,
+      "id": "p15-calibration-17-1",
+      "literal_valid": null,
+      "load_duration": 2499100,
+      "prediction": null,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 365,
+      "prompt_eval_duration": 256922000,
+      "quote": null,
+      "response": "{\"decision\": \"Needs review\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.437827100045979
+    },
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 8,
+      "eval_duration": 153464000,
+      "id": "p15-calibration-14-1",
+      "literal_valid": null,
+      "load_duration": 2497600,
+      "prediction": "Healthcare",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 365,
+      "prompt_eval_duration": 258053999,
+      "quote": null,
+      "response": "{\"decision\": \"Healthcare\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.41829190007410944
+    },
+    {
+      "arm": "evidence",
+      "claimed_decision": "Healthcare",
+      "done_reason": "stop",
+      "eval_count": 18,
+      "eval_duration": 321001000,
+      "id": "p15-calibration-14-1",
+      "literal_valid": true,
+      "load_duration": 1998800,
+      "prediction": "Healthcare",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 510,
+      "prompt_eval_duration": 332209000,
+      "quote": "outpatient therapeutic consultation",
+      "response": "{\"decision\": \"Healthcare\", \"evidence\": \"outpatient therapeutic consultation\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.7008081999374554
+    },
+    {
+      "arm": "evidence",
+      "claimed_decision": "Needs review",
+      "done_reason": "stop",
+      "eval_count": 14,
+      "eval_duration": 248874000,
+      "id": "p15-calibration-22-0",
+      "literal_valid": null,
+      "load_duration": 2501700,
+      "prediction": null,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 508,
+      "prompt_eval_duration": 331458000,
+      "quote": "",
+      "response": "{\"decision\": \"Needs review\", \"evidence\": \"\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.6001024000579491
+    },
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 8,
+      "eval_duration": 151619000,
+      "id": "p15-calibration-22-0",
+      "literal_valid": null,
+      "load_duration": 2497400,
+      "prediction": null,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 363,
+      "prompt_eval_duration": 256290000,
+      "quote": null,
+      "response": "{\"decision\": \"Needs review\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.4367279999423772
+    },
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 7,
+      "eval_duration": 133411000,
+      "id": "p15-calibration-12-0",
+      "literal_valid": null,
+      "load_duration": 2505600,
+      "prediction": "Shopping",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 363,
+      "prompt_eval_duration": 257928999,
+      "quote": null,
+      "response": "{\"decision\": \"Shopping\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.41265489999204874
+    },
+    {
+      "arm": "evidence",
+      "claimed_decision": "Shopping",
+      "done_reason": "stop",
+      "eval_count": 17,
+      "eval_duration": 304154000,
+      "id": "p15-calibration-12-0",
+      "literal_valid": true,
+      "load_duration": 1998600,
+      "prediction": "Shopping",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 508,
+      "prompt_eval_duration": 331675000,
+      "quote": "wearable garment outlet",
+      "response": "{\"decision\": \"Shopping\", \"evidence\": \"wearable garment outlet\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.6642135001020506
+    },
+    {
+      "arm": "evidence",
+      "claimed_decision": "Needs review",
+      "done_reason": "stop",
+      "eval_count": 14,
+      "eval_duration": 248406000,
+      "id": "p15-calibration-19-0",
+      "literal_valid": null,
+      "load_duration": 2499800,
+      "prediction": null,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 506,
+      "prompt_eval_duration": 332598000,
+      "quote": "",
+      "response": "{\"decision\": \"Needs review\", \"evidence\": \"\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.5877495999448001
+    },
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 8,
+      "eval_duration": 151707000,
+      "id": "p15-calibration-19-0",
+      "literal_valid": null,
+      "load_duration": 2000900,
+      "prediction": null,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 361,
+      "prompt_eval_duration": 256637000,
+      "quote": null,
+      "response": "{\"decision\": \"Needs review\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.46168569999281317
+    },
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 8,
+      "eval_duration": 152333000,
+      "id": "p15-calibration-05-1",
+      "literal_valid": null,
+      "load_duration": 2000500,
+      "prediction": "Entertainment",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 364,
+      "prompt_eval_duration": 257000999,
+      "quote": null,
+      "response": "{\"decision\": \"Entertainment\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.42759710003156215
+    },
+    {
+      "arm": "evidence",
+      "claimed_decision": "Entertainment",
+      "done_reason": "stop",
+      "eval_count": 17,
+      "eval_duration": 304189000,
+      "id": "p15-calibration-05-1",
+      "literal_valid": true,
+      "load_duration": 1998900,
+      "prediction": "Entertainment",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 509,
+      "prompt_eval_duration": 331787000,
+      "quote": "cinema tickets",
+      "response": "{\"decision\": \"Entertainment\", \"evidence\": \"cinema tickets\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.6822113000089303
+    },
+    {
+      "arm": "evidence",
+      "claimed_decision": "Healthcare",
+      "done_reason": "stop",
+      "eval_count": 18,
+      "eval_duration": 320749000,
+      "id": "p15-calibration-14-0",
+      "literal_valid": true,
+      "load_duration": 1999400,
+      "prediction": "Healthcare",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 507,
+      "prompt_eval_duration": 332914000,
+      "quote": "outpatient therapeutic consultation",
+      "response": "{\"decision\": \"Healthcare\", \"evidence\": \"outpatient therapeutic consultation\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.6601426000706851
+    },
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 8,
+      "eval_duration": 152176000,
+      "id": "p15-calibration-14-0",
+      "literal_valid": null,
+      "load_duration": 1999500,
+      "prediction": "Healthcare",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 362,
+      "prompt_eval_duration": 256153000,
+      "quote": null,
+      "response": "{\"decision\": \"Healthcare\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.43733460002113134
+    },
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 9,
+      "eval_duration": 170037000,
+      "id": "p15-calibration-00-0",
+      "literal_valid": null,
+      "load_duration": 1996900,
+      "prediction": "Food and dining",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 361,
+      "prompt_eval_duration": 255215000,
+      "quote": null,
+      "response": "{\"decision\": \"Food and dining\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.4521171000087634
+    },
+    {
+      "arm": "evidence",
+      "claimed_decision": "Food and dining",
+      "done_reason": "stop",
+      "eval_count": 17,
+      "eval_duration": 302347000,
+      "id": "p15-calibration-00-0",
+      "literal_valid": true,
+      "load_duration": 2002100,
+      "prediction": "Food and dining",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 506,
+      "prompt_eval_duration": 331149000,
+      "quote": "cafe",
+      "response": "{\"decision\": \"Food and dining\", \"evidence\": \"cafe\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.6798091999953613
+    },
+    {
+      "arm": "evidence",
+      "claimed_decision": "Food and dining",
+      "done_reason": "stop",
+      "eval_count": 20,
+      "eval_duration": 357630000,
+      "id": "p15-calibration-08-0",
+      "literal_valid": true,
+      "load_duration": 2001900,
+      "prediction": "Food and dining",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 508,
+      "prompt_eval_duration": 332825000,
+      "quote": "ready-served luncheon",
+      "response": "{\"decision\": \"Food and dining\", \"evidence\": \"ready-served luncheon\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.6969035000074655
+    },
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 9,
+      "eval_duration": 170229000,
+      "id": "p15-calibration-08-0",
+      "literal_valid": null,
+      "load_duration": 1500300,
+      "prediction": "Food and dining",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 363,
+      "prompt_eval_duration": 255609000,
+      "quote": null,
+      "response": "{\"decision\": \"Food and dining\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.4542572000063956
+    },
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 8,
+      "eval_duration": 150786000,
+      "id": "p15-calibration-03-1",
+      "literal_valid": null,
+      "load_duration": 2500500,
+      "prediction": "Transportation",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 363,
+      "prompt_eval_duration": 256502000,
+      "quote": null,
+      "response": "{\"decision\": \"Transportation\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.4138128999620676
+    },
+    {
+      "arm": "evidence",
+      "claimed_decision": "Transportation",
+      "done_reason": "stop",
+      "eval_count": 17,
+      "eval_duration": 303129000,
+      "id": "p15-calibration-03-1",
+      "literal_valid": true,
+      "load_duration": 1998900,
+      "prediction": "Transportation",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 508,
+      "prompt_eval_duration": 331680000,
+      "quote": "taxi fare",
+      "response": "{\"decision\": \"Transportation\", \"evidence\": \"taxi fare\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.6640450999839231
+    },
+    {
+      "arm": "evidence",
+      "claimed_decision": "Healthcare",
+      "done_reason": "stop",
+      "eval_count": 17,
+      "eval_duration": 305089000,
+      "id": "p15-calibration-06-0",
+      "literal_valid": true,
+      "load_duration": 1998700,
+      "prediction": "Healthcare",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 506,
+      "prompt_eval_duration": 333060000,
+      "quote": "pharmacy purchase",
+      "response": "{\"decision\": \"Healthcare\", \"evidence\": \"pharmacy purchase\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.6447163999546319
+    },
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 8,
+      "eval_duration": 151238000,
+      "id": "p15-calibration-06-0",
+      "literal_valid": null,
+      "load_duration": 1999100,
+      "prediction": "Healthcare",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 361,
+      "prompt_eval_duration": 256365000,
+      "quote": null,
+      "response": "{\"decision\": \"Healthcare\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.45053169992752373
+    },
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 8,
+      "eval_duration": 154028000,
+      "id": "p15-calibration-09-1",
+      "literal_valid": null,
+      "load_duration": 2000100,
+      "prediction": "Groceries",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 366,
+      "prompt_eval_duration": 258254000,
+      "quote": null,
+      "response": "{\"decision\": \"Groceries\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.4315161000704393
+    },
+    {
+      "arm": "evidence",
+      "claimed_decision": "Groceries",
+      "done_reason": "stop",
+      "eval_count": 18,
+      "eval_duration": 324040000,
+      "id": "p15-calibration-09-1",
+      "literal_valid": true,
+      "load_duration": 2499400,
+      "prediction": "Groceries",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 511,
+      "prompt_eval_duration": 333237000,
+      "quote": "uncooked produce provisions",
+      "response": "{\"decision\": \"Groceries\", \"evidence\": \"uncooked produce provisions\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.6872062000911683
+    },
+    {
+      "arm": "evidence",
+      "claimed_decision": "Entertainment",
+      "done_reason": "stop",
+      "eval_count": 19,
+      "eval_duration": 348838000,
+      "id": "p15-calibration-13-1",
+      "literal_valid": true,
+      "load_duration": 3000300,
+      "prediction": "Entertainment",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 510,
+      "prompt_eval_duration": 335888000,
+      "quote": "dramatic performance entry",
+      "response": "{\"decision\": \"Entertainment\", \"evidence\": \"dramatic performance entry\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.7261532000266016
+    },
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 8,
+      "eval_duration": 183877000,
+      "id": "p15-calibration-13-1",
+      "literal_valid": null,
+      "load_duration": 12915700,
+      "prediction": "Entertainment",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 365,
+      "prompt_eval_duration": 260096000,
+      "quote": null,
+      "response": "{\"decision\": \"Entertainment\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.5266826000297442
+    },
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 7,
+      "eval_duration": 157467000,
+      "id": "p15-calibration-04-0",
+      "literal_valid": null,
+      "load_duration": 5005700,
+      "prediction": "Shopping",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 360,
+      "prompt_eval_duration": 258911999,
+      "quote": null,
+      "response": "{\"decision\": \"Shopping\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.42964190000202507
+    },
+    {
+      "arm": "evidence",
+      "claimed_decision": "Shopping",
+      "done_reason": "stop",
+      "eval_count": 16,
+      "eval_duration": 296443000,
+      "id": "p15-calibration-04-0",
+      "literal_valid": true,
+      "load_duration": 3502500,
+      "prediction": "Shopping",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 505,
+      "prompt_eval_duration": 336112000,
+      "quote": "clothing retailer",
+      "response": "{\"decision\": \"Shopping\", \"evidence\": \"clothing retailer\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.6886140999849886
+    },
+    {
+      "arm": "evidence",
+      "claimed_decision": "Groceries",
+      "done_reason": "stop",
+      "eval_count": 16,
+      "eval_duration": 296451000,
+      "id": "p15-calibration-01-1",
+      "literal_valid": true,
+      "load_duration": 3000300,
+      "prediction": "Groceries",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 508,
+      "prompt_eval_duration": 337735000,
+      "quote": "produce shop",
+      "response": "{\"decision\": \"Groceries\", \"evidence\": \"produce shop\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.645233100047335
+    },
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 8,
+      "eval_duration": 177687000,
+      "id": "p15-calibration-01-1",
+      "literal_valid": null,
+      "load_duration": 3000500,
+      "prediction": "Groceries",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 363,
+      "prompt_eval_duration": 260274000,
+      "quote": null,
+      "response": "{\"decision\": \"Groceries\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.4831048999913037
+    }
+  ],
+  "response_counts": {
+    "cold_load": 1,
+    "evaluation": 48,
+    "warmup": 4
+  },
+  "review": "agent-authored proposals; independent human review pending",
+  "run_wall_seconds": 35.90661539998837,
+  "scores": {
+    "arms": {
+      "evidence": {
+        "abbreviation": {
+          "excluded_false_accepts": 0,
+          "gate_passes": false,
+          "inference_rows_per_second": 1.6735040463788569,
+          "jointly_supported_suggestions": 0,
+          "literal_failures": 0,
+          "metrics": {
+            "accuracy_among_valid_predictions": null,
+            "all_accepted_accuracy": null,
+            "all_valid_accepted_n": 0,
+            "classifiable_n": 0,
+            "counts": {
+              "correct_valid": 0,
+              "invalid_excluded": 4,
+              "invalid_in_scope": 0,
+              "null_excluded": 4,
+              "null_in_scope": 0,
+              "valid_excluded": 0,
+              "valid_in_scope": 0
+            },
+            "excluded_by_status": {
+              "insufficient": {
+                "n": 8,
+                "non_null_false_accepts": 4,
+                "null_abstentions": 4,
+                "valid_false_accepts": 0
+              }
+            },
+            "excluded_n": 8,
+            "excluded_null_abstention_rate": 0.5,
+            "excluded_valid_false_accept_rate": 0.0,
+            "full_set_accuracy": null,
+            "full_set_macro_f1": null,
+            "historical_non_null_metrics": {
+              "accepted_accuracy": null,
+              "accepted_n": 0,
+              "accuracy": null,
+              "confusion": {
+                "Education": {},
+                "Entertainment": {},
+                "Food and dining": {},
+                "Groceries": {},
+                "Healthcare": {},
+                "Shopping": {},
+                "Transportation": {},
+                "Utilities": {}
+              },
+              "correct_n": 0,
+              "coverage": null,
+              "excluded_by_status": {
+                "insufficient": {
+                  "false_accepts": 4,
+                  "n": 8
+                }
+              },
+              "excluded_false_accept_rate": 0.5,
+              "excluded_false_accepts": 4,
+              "excluded_n": 8,
+              "in_scope_n": 0,
+              "invalid_rate": 0.5,
+              "invalid_taxonomy_outputs": 4,
+              "macro_f1": 0.0,
+              "micro_f1_including_invalid_output_labels": null,
+              "n": 8,
+              "per_category": {
+                "Education": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Entertainment": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Food and dining": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Groceries": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Healthcare": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Shopping": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Transportation": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Utilities": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                }
+              }
+            },
+            "invalid_outputs": 4,
+            "n": 8,
+            "non_null_rate_all_rows": 0.5,
+            "valid_label_coverage": null,
+            "valid_label_rate_all_rows": 0.0
+          },
+          "p50_seconds": 0.5970557000255212,
+          "p95_seconds": 0.607893899991177,
+          "reasonable_abstentions": 4,
+          "semantic_proxy_supported_quotes": 0,
+          "unsupported_suggestions": 0,
+          "valid_suggestion_quotes_n": 0,
+          "wrong_categories": 0
+        },
+        "all": {
+          "excluded_false_accepts": 0,
+          "gate_passes": false,
+          "inference_rows_per_second": 1.5164467655317584,
+          "jointly_supported_suggestions": 17,
+          "literal_failures": 0,
+          "metrics": {
+            "accuracy_among_valid_predictions": 1.0,
+            "all_accepted_accuracy": 1.0,
+            "all_valid_accepted_n": 17,
+            "classifiable_n": 32,
+            "counts": {
+              "correct_valid": 17,
+              "invalid_excluded": 9,
+              "invalid_in_scope": 15,
+              "null_excluded": 7,
+              "null_in_scope": 0,
+              "valid_excluded": 0,
+              "valid_in_scope": 17
+            },
+            "excluded_by_status": {
+              "ambiguous": {
+                "n": 8,
+                "non_null_false_accepts": 5,
+                "null_abstentions": 3,
+                "valid_false_accepts": 0
+              },
+              "insufficient": {
+                "n": 8,
+                "non_null_false_accepts": 4,
+                "null_abstentions": 4,
+                "valid_false_accepts": 0
+              }
+            },
+            "excluded_n": 16,
+            "excluded_null_abstention_rate": 0.4375,
+            "excluded_valid_false_accept_rate": 0.0,
+            "full_set_accuracy": 0.53125,
+            "full_set_macro_f1": 0.6547619047619048,
+            "historical_non_null_metrics": {
+              "accepted_accuracy": 0.53125,
+              "accepted_n": 32,
+              "accuracy": 0.53125,
+              "confusion": {
+                "Education": {
+                  "<not_run>": 4
+                },
+                "Entertainment": {
+                  "<not_run>": 1,
+                  "Entertainment": 3
+                },
+                "Food and dining": {
+                  "<not_run>": 1,
+                  "Food and dining": 3
+                },
+                "Groceries": {
+                  "<not_run>": 2,
+                  "Groceries": 2
+                },
+                "Healthcare": {
+                  "<not_run>": 1,
+                  "Healthcare": 3
+                },
+                "Shopping": {
+                  "<not_run>": 2,
+                  "Shopping": 2
+                },
+                "Transportation": {
+                  "<not_run>": 2,
+                  "Transportation": 2
+                },
+                "Utilities": {
+                  "<not_run>": 2,
+                  "Utilities": 2
+                }
+              },
+              "correct_n": 17,
+              "coverage": 1.0,
+              "excluded_by_status": {
+                "ambiguous": {
+                  "false_accepts": 5,
+                  "n": 8
+                },
+                "insufficient": {
+                  "false_accepts": 4,
+                  "n": 8
+                }
+              },
+              "excluded_false_accept_rate": 0.5625,
+              "excluded_false_accepts": 9,
+              "excluded_n": 16,
+              "in_scope_n": 32,
+              "invalid_rate": 0.5,
+              "invalid_taxonomy_outputs": 24,
+              "macro_f1": 0.6547619047619048,
+              "micro_f1_including_invalid_output_labels": 0.53125,
+              "n": 48,
+              "per_category": {
+                "Education": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 4
+                },
+                "Entertainment": {
+                  "f1": 0.8571428571428571,
+                  "precision": 1.0,
+                  "recall": 0.75,
+                  "support": 4
+                },
+                "Food and dining": {
+                  "f1": 0.8571428571428571,
+                  "precision": 1.0,
+                  "recall": 0.75,
+                  "support": 4
+                },
+                "Groceries": {
+                  "f1": 0.6666666666666666,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "support": 4
+                },
+                "Healthcare": {
+                  "f1": 0.8571428571428571,
+                  "precision": 1.0,
+                  "recall": 0.75,
+                  "support": 4
+                },
+                "Shopping": {
+                  "f1": 0.6666666666666666,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "support": 4
+                },
+                "Transportation": {
+                  "f1": 0.6666666666666666,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "support": 4
+                },
+                "Utilities": {
+                  "f1": 0.6666666666666666,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "support": 4
+                }
+              }
+            },
+            "invalid_outputs": 24,
+            "n": 48,
+            "non_null_rate_all_rows": 0.8541666666666666,
+            "valid_label_coverage": 0.53125,
+            "valid_label_rate_all_rows": 0.3541666666666667
+          },
+          "p50_seconds": 0.6641293000429869,
+          "p95_seconds": 0.7232840150245465,
+          "reasonable_abstentions": 7,
+          "semantic_proxy_supported_quotes": 17,
+          "unsupported_suggestions": 0,
+          "valid_suggestion_quotes_n": 17,
+          "wrong_categories": 0
+        },
+        "clear": {
+          "excluded_false_accepts": 0,
+          "gate_passes": false,
+          "inference_rows_per_second": 1.4748142830603015,
+          "jointly_supported_suggestions": 8,
+          "literal_failures": 0,
+          "metrics": {
+            "accuracy_among_valid_predictions": 1.0,
+            "all_accepted_accuracy": 1.0,
+            "all_valid_accepted_n": 8,
+            "classifiable_n": 16,
+            "counts": {
+              "correct_valid": 8,
+              "invalid_excluded": 0,
+              "invalid_in_scope": 8,
+              "null_excluded": 0,
+              "null_in_scope": 0,
+              "valid_excluded": 0,
+              "valid_in_scope": 8
+            },
+            "excluded_by_status": {},
+            "excluded_n": 0,
+            "excluded_null_abstention_rate": null,
+            "excluded_valid_false_accept_rate": null,
+            "full_set_accuracy": 0.5,
+            "full_set_macro_f1": 0.5833333333333333,
+            "historical_non_null_metrics": {
+              "accepted_accuracy": 0.5,
+              "accepted_n": 16,
+              "accuracy": 0.5,
+              "confusion": {
+                "Education": {
+                  "<not_run>": 2
+                },
+                "Entertainment": {
+                  "Entertainment": 2
+                },
+                "Food and dining": {
+                  "Food and dining": 2
+                },
+                "Groceries": {
+                  "<not_run>": 1,
+                  "Groceries": 1
+                },
+                "Healthcare": {
+                  "<not_run>": 1,
+                  "Healthcare": 1
+                },
+                "Shopping": {
+                  "<not_run>": 1,
+                  "Shopping": 1
+                },
+                "Transportation": {
+                  "<not_run>": 1,
+                  "Transportation": 1
+                },
+                "Utilities": {
+                  "<not_run>": 2
+                }
+              },
+              "correct_n": 8,
+              "coverage": 1.0,
+              "excluded_by_status": {},
+              "excluded_false_accept_rate": null,
+              "excluded_false_accepts": 0,
+              "excluded_n": 0,
+              "in_scope_n": 16,
+              "invalid_rate": 0.5,
+              "invalid_taxonomy_outputs": 8,
+              "macro_f1": 0.5833333333333333,
+              "micro_f1_including_invalid_output_labels": 0.5,
+              "n": 16,
+              "per_category": {
+                "Education": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Entertainment": {
+                  "f1": 1.0,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "support": 2
+                },
+                "Food and dining": {
+                  "f1": 1.0,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "support": 2
+                },
+                "Groceries": {
+                  "f1": 0.6666666666666666,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "support": 2
+                },
+                "Healthcare": {
+                  "f1": 0.6666666666666666,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "support": 2
+                },
+                "Shopping": {
+                  "f1": 0.6666666666666666,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "support": 2
+                },
+                "Transportation": {
+                  "f1": 0.6666666666666666,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "support": 2
+                },
+                "Utilities": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                }
+              }
+            },
+            "invalid_outputs": 8,
+            "n": 16,
+            "non_null_rate_all_rows": 1.0,
+            "valid_label_coverage": 0.5,
+            "valid_label_rate_all_rows": 0.5
+          },
+          "p50_seconds": 0.6797540000407025,
+          "p95_seconds": 0.7220694050251041,
+          "reasonable_abstentions": 0,
+          "semantic_proxy_supported_quotes": 8,
+          "unsupported_suggestions": 0,
+          "valid_suggestion_quotes_n": 8,
+          "wrong_categories": 0
+        },
+        "mixed": {
+          "excluded_false_accepts": 0,
+          "gate_passes": false,
+          "inference_rows_per_second": 1.6282345421564965,
+          "jointly_supported_suggestions": 0,
+          "literal_failures": 0,
+          "metrics": {
+            "accuracy_among_valid_predictions": null,
+            "all_accepted_accuracy": null,
+            "all_valid_accepted_n": 0,
+            "classifiable_n": 0,
+            "counts": {
+              "correct_valid": 0,
+              "invalid_excluded": 5,
+              "invalid_in_scope": 0,
+              "null_excluded": 3,
+              "null_in_scope": 0,
+              "valid_excluded": 0,
+              "valid_in_scope": 0
+            },
+            "excluded_by_status": {
+              "ambiguous": {
+                "n": 8,
+                "non_null_false_accepts": 5,
+                "null_abstentions": 3,
+                "valid_false_accepts": 0
+              }
+            },
+            "excluded_n": 8,
+            "excluded_null_abstention_rate": 0.375,
+            "excluded_valid_false_accept_rate": 0.0,
+            "full_set_accuracy": null,
+            "full_set_macro_f1": null,
+            "historical_non_null_metrics": {
+              "accepted_accuracy": null,
+              "accepted_n": 0,
+              "accuracy": null,
+              "confusion": {
+                "Education": {},
+                "Entertainment": {},
+                "Food and dining": {},
+                "Groceries": {},
+                "Healthcare": {},
+                "Shopping": {},
+                "Transportation": {},
+                "Utilities": {}
+              },
+              "correct_n": 0,
+              "coverage": null,
+              "excluded_by_status": {
+                "ambiguous": {
+                  "false_accepts": 5,
+                  "n": 8
+                }
+              },
+              "excluded_false_accept_rate": 0.625,
+              "excluded_false_accepts": 5,
+              "excluded_n": 8,
+              "in_scope_n": 0,
+              "invalid_rate": 0.625,
+              "invalid_taxonomy_outputs": 5,
+              "macro_f1": 0.0,
+              "micro_f1_including_invalid_output_labels": null,
+              "n": 8,
+              "per_category": {
+                "Education": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Entertainment": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Food and dining": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Groceries": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Healthcare": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Shopping": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Transportation": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Utilities": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                }
+              }
+            },
+            "invalid_outputs": 5,
+            "n": 8,
+            "non_null_rate_all_rows": 0.625,
+            "valid_label_coverage": null,
+            "valid_label_rate_all_rows": 0.0
+          },
+          "p50_seconds": 0.6102226000512019,
+          "p95_seconds": 0.6299675199436023,
+          "reasonable_abstentions": 3,
+          "semantic_proxy_supported_quotes": 0,
+          "unsupported_suggestions": 0,
+          "valid_suggestion_quotes_n": 0,
+          "wrong_categories": 0
+        },
+        "unfamiliar": {
+          "excluded_false_accepts": 0,
+          "gate_passes": false,
+          "inference_rows_per_second": 1.4588180762466245,
+          "jointly_supported_suggestions": 9,
+          "literal_failures": 0,
+          "metrics": {
+            "accuracy_among_valid_predictions": 1.0,
+            "all_accepted_accuracy": 1.0,
+            "all_valid_accepted_n": 9,
+            "classifiable_n": 16,
+            "counts": {
+              "correct_valid": 9,
+              "invalid_excluded": 0,
+              "invalid_in_scope": 7,
+              "null_excluded": 0,
+              "null_in_scope": 0,
+              "valid_excluded": 0,
+              "valid_in_scope": 9
+            },
+            "excluded_by_status": {},
+            "excluded_n": 0,
+            "excluded_null_abstention_rate": null,
+            "excluded_valid_false_accept_rate": null,
+            "full_set_accuracy": 0.5625,
+            "full_set_macro_f1": 0.6666666666666666,
+            "historical_non_null_metrics": {
+              "accepted_accuracy": 0.5625,
+              "accepted_n": 16,
+              "accuracy": 0.5625,
+              "confusion": {
+                "Education": {
+                  "<not_run>": 2
+                },
+                "Entertainment": {
+                  "<not_run>": 1,
+                  "Entertainment": 1
+                },
+                "Food and dining": {
+                  "<not_run>": 1,
+                  "Food and dining": 1
+                },
+                "Groceries": {
+                  "<not_run>": 1,
+                  "Groceries": 1
+                },
+                "Healthcare": {
+                  "Healthcare": 2
+                },
+                "Shopping": {
+                  "<not_run>": 1,
+                  "Shopping": 1
+                },
+                "Transportation": {
+                  "<not_run>": 1,
+                  "Transportation": 1
+                },
+                "Utilities": {
+                  "Utilities": 2
+                }
+              },
+              "correct_n": 9,
+              "coverage": 1.0,
+              "excluded_by_status": {},
+              "excluded_false_accept_rate": null,
+              "excluded_false_accepts": 0,
+              "excluded_n": 0,
+              "in_scope_n": 16,
+              "invalid_rate": 0.4375,
+              "invalid_taxonomy_outputs": 7,
+              "macro_f1": 0.6666666666666666,
+              "micro_f1_including_invalid_output_labels": 0.5625,
+              "n": 16,
+              "per_category": {
+                "Education": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Entertainment": {
+                  "f1": 0.6666666666666666,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "support": 2
+                },
+                "Food and dining": {
+                  "f1": 0.6666666666666666,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "support": 2
+                },
+                "Groceries": {
+                  "f1": 0.6666666666666666,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "support": 2
+                },
+                "Healthcare": {
+                  "f1": 1.0,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "support": 2
+                },
+                "Shopping": {
+                  "f1": 0.6666666666666666,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "support": 2
+                },
+                "Transportation": {
+                  "f1": 0.6666666666666666,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "support": 2
+                },
+                "Utilities": {
+                  "f1": 1.0,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "support": 2
+                }
+              }
+            },
+            "invalid_outputs": 7,
+            "n": 16,
+            "non_null_rate_all_rows": 1.0,
+            "valid_label_coverage": 0.5625,
+            "valid_label_rate_all_rows": 0.5625
+          },
+          "p50_seconds": 0.6872062000911683,
+          "p95_seconds": 0.7185020400211215,
+          "reasonable_abstentions": 0,
+          "semantic_proxy_supported_quotes": 9,
+          "unsupported_suggestions": 0,
+          "valid_suggestion_quotes_n": 9,
+          "wrong_categories": 0
+        }
+      },
+      "original": {
+        "abbreviation": {
+          "excluded_false_accepts": 2,
+          "gate_passes": false,
+          "inference_rows_per_second": 2.1974149938869543,
+          "jointly_supported_suggestions": null,
+          "literal_failures": 0,
+          "metrics": {
+            "accuracy_among_valid_predictions": null,
+            "all_accepted_accuracy": 0.0,
+            "all_valid_accepted_n": 2,
+            "classifiable_n": 0,
+            "counts": {
+              "correct_valid": 0,
+              "invalid_excluded": 4,
+              "invalid_in_scope": 0,
+              "null_excluded": 2,
+              "null_in_scope": 0,
+              "valid_excluded": 2,
+              "valid_in_scope": 0
+            },
+            "excluded_by_status": {
+              "insufficient": {
+                "n": 8,
+                "non_null_false_accepts": 6,
+                "null_abstentions": 2,
+                "valid_false_accepts": 2
+              }
+            },
+            "excluded_n": 8,
+            "excluded_null_abstention_rate": 0.25,
+            "excluded_valid_false_accept_rate": 0.25,
+            "full_set_accuracy": null,
+            "full_set_macro_f1": null,
+            "historical_non_null_metrics": {
+              "accepted_accuracy": null,
+              "accepted_n": 0,
+              "accuracy": null,
+              "confusion": {
+                "Education": {},
+                "Entertainment": {},
+                "Food and dining": {},
+                "Groceries": {},
+                "Healthcare": {},
+                "Shopping": {},
+                "Transportation": {},
+                "Utilities": {}
+              },
+              "correct_n": 0,
+              "coverage": null,
+              "excluded_by_status": {
+                "insufficient": {
+                  "false_accepts": 6,
+                  "n": 8
+                }
+              },
+              "excluded_false_accept_rate": 0.75,
+              "excluded_false_accepts": 6,
+              "excluded_n": 8,
+              "in_scope_n": 0,
+              "invalid_rate": 0.5,
+              "invalid_taxonomy_outputs": 4,
+              "macro_f1": 0.0,
+              "micro_f1_including_invalid_output_labels": null,
+              "n": 8,
+              "per_category": {
+                "Education": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Entertainment": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Food and dining": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Groceries": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Healthcare": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Shopping": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Transportation": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Utilities": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                }
+              }
+            },
+            "invalid_outputs": 4,
+            "n": 8,
+            "non_null_rate_all_rows": 0.75,
+            "valid_label_coverage": null,
+            "valid_label_rate_all_rows": 0.25
+          },
+          "p50_seconds": 0.4604039500118233,
+          "p95_seconds": 0.4615282749990001,
+          "reasonable_abstentions": 2,
+          "semantic_proxy_supported_quotes": null,
+          "unsupported_suggestions": 2,
+          "valid_suggestion_quotes_n": null,
+          "wrong_categories": 0
+        },
+        "all": {
+          "excluded_false_accepts": 2,
+          "gate_passes": false,
+          "inference_rows_per_second": 2.252016082240808,
+          "jointly_supported_suggestions": null,
+          "literal_failures": 0,
+          "metrics": {
+            "accuracy_among_valid_predictions": 1.0,
+            "all_accepted_accuracy": 0.8947368421052632,
+            "all_valid_accepted_n": 19,
+            "classifiable_n": 32,
+            "counts": {
+              "correct_valid": 17,
+              "invalid_excluded": 9,
+              "invalid_in_scope": 15,
+              "null_excluded": 5,
+              "null_in_scope": 0,
+              "valid_excluded": 2,
+              "valid_in_scope": 17
+            },
+            "excluded_by_status": {
+              "ambiguous": {
+                "n": 8,
+                "non_null_false_accepts": 5,
+                "null_abstentions": 3,
+                "valid_false_accepts": 0
+              },
+              "insufficient": {
+                "n": 8,
+                "non_null_false_accepts": 6,
+                "null_abstentions": 2,
+                "valid_false_accepts": 2
+              }
+            },
+            "excluded_n": 16,
+            "excluded_null_abstention_rate": 0.3125,
+            "excluded_valid_false_accept_rate": 0.125,
+            "full_set_accuracy": 0.53125,
+            "full_set_macro_f1": 0.6547619047619048,
+            "historical_non_null_metrics": {
+              "accepted_accuracy": 0.53125,
+              "accepted_n": 32,
+              "accuracy": 0.53125,
+              "confusion": {
+                "Education": {
+                  "<not_run>": 4
+                },
+                "Entertainment": {
+                  "<not_run>": 1,
+                  "Entertainment": 3
+                },
+                "Food and dining": {
+                  "<not_run>": 1,
+                  "Food and dining": 3
+                },
+                "Groceries": {
+                  "<not_run>": 2,
+                  "Groceries": 2
+                },
+                "Healthcare": {
+                  "<not_run>": 1,
+                  "Healthcare": 3
+                },
+                "Shopping": {
+                  "<not_run>": 2,
+                  "Shopping": 2
+                },
+                "Transportation": {
+                  "<not_run>": 2,
+                  "Transportation": 2
+                },
+                "Utilities": {
+                  "<not_run>": 2,
+                  "Utilities": 2
+                }
+              },
+              "correct_n": 17,
+              "coverage": 1.0,
+              "excluded_by_status": {
+                "ambiguous": {
+                  "false_accepts": 5,
+                  "n": 8
+                },
+                "insufficient": {
+                  "false_accepts": 6,
+                  "n": 8
+                }
+              },
+              "excluded_false_accept_rate": 0.6875,
+              "excluded_false_accepts": 11,
+              "excluded_n": 16,
+              "in_scope_n": 32,
+              "invalid_rate": 0.5,
+              "invalid_taxonomy_outputs": 24,
+              "macro_f1": 0.6547619047619048,
+              "micro_f1_including_invalid_output_labels": 0.53125,
+              "n": 48,
+              "per_category": {
+                "Education": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 4
+                },
+                "Entertainment": {
+                  "f1": 0.8571428571428571,
+                  "precision": 1.0,
+                  "recall": 0.75,
+                  "support": 4
+                },
+                "Food and dining": {
+                  "f1": 0.8571428571428571,
+                  "precision": 1.0,
+                  "recall": 0.75,
+                  "support": 4
+                },
+                "Groceries": {
+                  "f1": 0.6666666666666666,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "support": 4
+                },
+                "Healthcare": {
+                  "f1": 0.8571428571428571,
+                  "precision": 1.0,
+                  "recall": 0.75,
+                  "support": 4
+                },
+                "Shopping": {
+                  "f1": 0.6666666666666666,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "support": 4
+                },
+                "Transportation": {
+                  "f1": 0.6666666666666666,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "support": 4
+                },
+                "Utilities": {
+                  "f1": 0.6666666666666666,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "support": 4
+                }
+              }
+            },
+            "invalid_outputs": 24,
+            "n": 48,
+            "non_null_rate_all_rows": 0.8958333333333334,
+            "valid_label_coverage": 0.53125,
+            "valid_label_rate_all_rows": 0.3958333333333333
+          },
+          "p50_seconds": 0.4375808500335552,
+          "p95_seconds": 0.4805346949957311,
+          "reasonable_abstentions": 5,
+          "semantic_proxy_supported_quotes": null,
+          "unsupported_suggestions": 2,
+          "valid_suggestion_quotes_n": null,
+          "wrong_categories": 0
+        },
+        "clear": {
+          "excluded_false_accepts": 0,
+          "gate_passes": false,
+          "inference_rows_per_second": 2.2728750097386134,
+          "jointly_supported_suggestions": null,
+          "literal_failures": 0,
+          "metrics": {
+            "accuracy_among_valid_predictions": 1.0,
+            "all_accepted_accuracy": 1.0,
+            "all_valid_accepted_n": 8,
+            "classifiable_n": 16,
+            "counts": {
+              "correct_valid": 8,
+              "invalid_excluded": 0,
+              "invalid_in_scope": 8,
+              "null_excluded": 0,
+              "null_in_scope": 0,
+              "valid_excluded": 0,
+              "valid_in_scope": 8
+            },
+            "excluded_by_status": {},
+            "excluded_n": 0,
+            "excluded_null_abstention_rate": null,
+            "excluded_valid_false_accept_rate": null,
+            "full_set_accuracy": 0.5,
+            "full_set_macro_f1": 0.5833333333333333,
+            "historical_non_null_metrics": {
+              "accepted_accuracy": 0.5,
+              "accepted_n": 16,
+              "accuracy": 0.5,
+              "confusion": {
+                "Education": {
+                  "<not_run>": 2
+                },
+                "Entertainment": {
+                  "Entertainment": 2
+                },
+                "Food and dining": {
+                  "Food and dining": 2
+                },
+                "Groceries": {
+                  "<not_run>": 1,
+                  "Groceries": 1
+                },
+                "Healthcare": {
+                  "<not_run>": 1,
+                  "Healthcare": 1
+                },
+                "Shopping": {
+                  "<not_run>": 1,
+                  "Shopping": 1
+                },
+                "Transportation": {
+                  "<not_run>": 1,
+                  "Transportation": 1
+                },
+                "Utilities": {
+                  "<not_run>": 2
+                }
+              },
+              "correct_n": 8,
+              "coverage": 1.0,
+              "excluded_by_status": {},
+              "excluded_false_accept_rate": null,
+              "excluded_false_accepts": 0,
+              "excluded_n": 0,
+              "in_scope_n": 16,
+              "invalid_rate": 0.5,
+              "invalid_taxonomy_outputs": 8,
+              "macro_f1": 0.5833333333333333,
+              "micro_f1_including_invalid_output_labels": 0.5,
+              "n": 16,
+              "per_category": {
+                "Education": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Entertainment": {
+                  "f1": 1.0,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "support": 2
+                },
+                "Food and dining": {
+                  "f1": 1.0,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "support": 2
+                },
+                "Groceries": {
+                  "f1": 0.6666666666666666,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "support": 2
+                },
+                "Healthcare": {
+                  "f1": 0.6666666666666666,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "support": 2
+                },
+                "Shopping": {
+                  "f1": 0.6666666666666666,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "support": 2
+                },
+                "Transportation": {
+                  "f1": 0.6666666666666666,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "support": 2
+                },
+                "Utilities": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                }
+              }
+            },
+            "invalid_outputs": 8,
+            "n": 16,
+            "non_null_rate_all_rows": 1.0,
+            "valid_label_coverage": 0.5,
+            "valid_label_rate_all_rows": 0.5
+          },
+          "p50_seconds": 0.43148279993329197,
+          "p95_seconds": 0.4722591699974146,
+          "reasonable_abstentions": 0,
+          "semantic_proxy_supported_quotes": null,
+          "unsupported_suggestions": 0,
+          "valid_suggestion_quotes_n": null,
+          "wrong_categories": 0
+        },
+        "mixed": {
+          "excluded_false_accepts": 0,
+          "gate_passes": false,
+          "inference_rows_per_second": 2.2281194769919312,
+          "jointly_supported_suggestions": null,
+          "literal_failures": 0,
+          "metrics": {
+            "accuracy_among_valid_predictions": null,
+            "all_accepted_accuracy": null,
+            "all_valid_accepted_n": 0,
+            "classifiable_n": 0,
+            "counts": {
+              "correct_valid": 0,
+              "invalid_excluded": 5,
+              "invalid_in_scope": 0,
+              "null_excluded": 3,
+              "null_in_scope": 0,
+              "valid_excluded": 0,
+              "valid_in_scope": 0
+            },
+            "excluded_by_status": {
+              "ambiguous": {
+                "n": 8,
+                "non_null_false_accepts": 5,
+                "null_abstentions": 3,
+                "valid_false_accepts": 0
+              }
+            },
+            "excluded_n": 8,
+            "excluded_null_abstention_rate": 0.375,
+            "excluded_valid_false_accept_rate": 0.0,
+            "full_set_accuracy": null,
+            "full_set_macro_f1": null,
+            "historical_non_null_metrics": {
+              "accepted_accuracy": null,
+              "accepted_n": 0,
+              "accuracy": null,
+              "confusion": {
+                "Education": {},
+                "Entertainment": {},
+                "Food and dining": {},
+                "Groceries": {},
+                "Healthcare": {},
+                "Shopping": {},
+                "Transportation": {},
+                "Utilities": {}
+              },
+              "correct_n": 0,
+              "coverage": null,
+              "excluded_by_status": {
+                "ambiguous": {
+                  "false_accepts": 5,
+                  "n": 8
+                }
+              },
+              "excluded_false_accept_rate": 0.625,
+              "excluded_false_accepts": 5,
+              "excluded_n": 8,
+              "in_scope_n": 0,
+              "invalid_rate": 0.625,
+              "invalid_taxonomy_outputs": 5,
+              "macro_f1": 0.0,
+              "micro_f1_including_invalid_output_labels": null,
+              "n": 8,
+              "per_category": {
+                "Education": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Entertainment": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Food and dining": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Groceries": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Healthcare": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Shopping": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Transportation": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                },
+                "Utilities": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0,
+                  "support": 0
+                }
+              }
+            },
+            "invalid_outputs": 5,
+            "n": 8,
+            "non_null_rate_all_rows": 0.625,
+            "valid_label_coverage": null,
+            "valid_label_rate_all_rows": 0.0
+          },
+          "p50_seconds": 0.44372869993094355,
+          "p95_seconds": 0.4637460500118323,
+          "reasonable_abstentions": 3,
+          "semantic_proxy_supported_quotes": null,
+          "unsupported_suggestions": 0,
+          "valid_suggestion_quotes_n": null,
+          "wrong_categories": 0
+        },
+        "unfamiliar": {
+          "excluded_false_accepts": 0,
+          "gate_passes": false,
+          "inference_rows_per_second": 2.26666069269536,
+          "jointly_supported_suggestions": null,
+          "literal_failures": 0,
+          "metrics": {
+            "accuracy_among_valid_predictions": 1.0,
+            "all_accepted_accuracy": 1.0,
+            "all_valid_accepted_n": 9,
+            "classifiable_n": 16,
+            "counts": {
+              "correct_valid": 9,
+              "invalid_excluded": 0,
+              "invalid_in_scope": 7,
+              "null_excluded": 0,
+              "null_in_scope": 0,
+              "valid_excluded": 0,
+              "valid_in_scope": 9
+            },
+            "excluded_by_status": {},
+            "excluded_n": 0,
+            "excluded_null_abstention_rate": null,
+            "excluded_valid_false_accept_rate": null,
+            "full_set_accuracy": 0.5625,
+            "full_set_macro_f1": 0.6666666666666666,
+            "historical_non_null_metrics": {
+              "accepted_accuracy": 0.5625,
+              "accepted_n": 16,
+              "accuracy": 0.5625,
+              "confusion": {
+                "Education": {
+                  "<not_run>": 2
+                },
+                "Entertainment": {
+                  "<not_run>": 1,
+                  "Entertainment": 1
+                },
+                "Food and dining": {
+                  "<not_run>": 1,
+                  "Food and dining": 1
+                },
+                "Groceries": {
+                  "<not_run>": 1,
+                  "Groceries": 1
+                },
+                "Healthcare": {
+                  "Healthcare": 2
+                },
+                "Shopping": {
+                  "<not_run>": 1,
+                  "Shopping": 1
+                },
+                "Transportation": {
+                  "<not_run>": 1,
+                  "Transportation": 1
+                },
+                "Utilities": {
+                  "Utilities": 2
+                }
+              },
+              "correct_n": 9,
+              "coverage": 1.0,
+              "excluded_by_status": {},
+              "excluded_false_accept_rate": null,
+              "excluded_false_accepts": 0,
+              "excluded_n": 0,
+              "in_scope_n": 16,
+              "invalid_rate": 0.4375,
+              "invalid_taxonomy_outputs": 7,
+              "macro_f1": 0.6666666666666666,
+              "micro_f1_including_invalid_output_labels": 0.5625,
+              "n": 16,
+              "per_category": {
+                "Education": {
+                  "f1": 0,
+                  "precision": 0,
+                  "recall": 0.0,
+                  "support": 2
+                },
+                "Entertainment": {
+                  "f1": 0.6666666666666666,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "support": 2
+                },
+                "Food and dining": {
+                  "f1": 0.6666666666666666,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "support": 2
+                },
+                "Groceries": {
+                  "f1": 0.6666666666666666,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "support": 2
+                },
+                "Healthcare": {
+                  "f1": 1.0,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "support": 2
+                },
+                "Shopping": {
+                  "f1": 0.6666666666666666,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "support": 2
+                },
+                "Transportation": {
+                  "f1": 0.6666666666666666,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "support": 2
+                },
+                "Utilities": {
+                  "f1": 1.0,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "support": 2
+                }
+              }
+            },
+            "invalid_outputs": 7,
+            "n": 16,
+            "non_null_rate_all_rows": 1.0,
+            "valid_label_coverage": 0.5625,
+            "valid_label_rate_all_rows": 0.5625
+          },
+          "p50_seconds": 0.4315161000704393,
+          "p95_seconds": 0.4977124400204047,
+          "reasonable_abstentions": 0,
+          "semantic_proxy_supported_quotes": null,
+          "unsupported_suggestions": 0,
+          "valid_suggestion_quotes_n": null,
+          "wrong_categories": 0
+        }
+      }
+    },
+    "complete": false,
+    "paired": {
+      "abbreviation": {
+        "counts": {
+          "both_correct": 0,
+          "evidence_only_correct": 0,
+          "excluded_both_suggest": 0,
+          "excluded_evidence_only_suggest": 0,
+          "excluded_neither_suggest": 6,
+          "excluded_original_only_suggest": 2,
+          "neither_correct": 0,
+          "original_correct_lost_to_invalid": 0,
+          "original_correct_lost_to_review": 0,
+          "original_correct_lost_to_wrong": 0,
+          "original_only_correct": 0
+        },
+        "disagreements": [
+          {
+            "description": "CARD PURCHASE | Dorvalith CLIN... | REF 8033",
+            "evidence": null,
+            "id": "p15-calibration-16-1",
+            "original": "Healthcare",
+            "proposed_category": null,
+            "quote": ""
+          },
+          {
+            "description": "SQ *Krevuseni TRANS... #2688 CA",
+            "evidence": null,
+            "id": "p15-calibration-18-0",
+            "original": "Transportation",
+            "proposed_category": null,
+            "quote": ""
+          }
+        ]
+      },
+      "all": {
+        "counts": {
+          "both_correct": 17,
+          "evidence_only_correct": 0,
+          "excluded_both_suggest": 0,
+          "excluded_evidence_only_suggest": 0,
+          "excluded_neither_suggest": 14,
+          "excluded_original_only_suggest": 2,
+          "neither_correct": 15,
+          "original_correct_lost_to_invalid": 0,
+          "original_correct_lost_to_review": 0,
+          "original_correct_lost_to_wrong": 0,
+          "original_only_correct": 0
+        },
+        "disagreements": [
+          {
+            "description": "CARD PURCHASE | Dorvalith CLIN... | REF 8033",
+            "evidence": null,
+            "id": "p15-calibration-16-1",
+            "original": "Healthcare",
+            "proposed_category": null,
+            "quote": ""
+          },
+          {
+            "description": "SQ *Krevuseni TRANS... #2688 CA",
+            "evidence": null,
+            "id": "p15-calibration-18-0",
+            "original": "Transportation",
+            "proposed_category": null,
+            "quote": ""
+          }
+        ]
+      },
+      "clear": {
+        "counts": {
+          "both_correct": 8,
+          "evidence_only_correct": 0,
+          "excluded_both_suggest": 0,
+          "excluded_evidence_only_suggest": 0,
+          "excluded_neither_suggest": 0,
+          "excluded_original_only_suggest": 0,
+          "neither_correct": 8,
+          "original_correct_lost_to_invalid": 0,
+          "original_correct_lost_to_review": 0,
+          "original_correct_lost_to_wrong": 0,
+          "original_only_correct": 0
+        },
+        "disagreements": []
+      },
+      "mixed": {
+        "counts": {
+          "both_correct": 0,
+          "evidence_only_correct": 0,
+          "excluded_both_suggest": 0,
+          "excluded_evidence_only_suggest": 0,
+          "excluded_neither_suggest": 8,
+          "excluded_original_only_suggest": 0,
+          "neither_correct": 0,
+          "original_correct_lost_to_invalid": 0,
+          "original_correct_lost_to_review": 0,
+          "original_correct_lost_to_wrong": 0,
+          "original_only_correct": 0
+        },
+        "disagreements": []
+      },
+      "unfamiliar": {
+        "counts": {
+          "both_correct": 9,
+          "evidence_only_correct": 0,
+          "excluded_both_suggest": 0,
+          "excluded_evidence_only_suggest": 0,
+          "excluded_neither_suggest": 0,
+          "excluded_original_only_suggest": 0,
+          "neither_correct": 7,
+          "original_correct_lost_to_invalid": 0,
+          "original_correct_lost_to_review": 0,
+          "original_correct_lost_to_wrong": 0,
+          "original_only_correct": 0
+        },
+        "disagreements": []
+      }
+    },
+    "rows": 48
+  },
+  "source_sha256": {
+    "docs/research/PHASE1-5-PLAN.md": "482865922673e856e5676b16f923a853524389a33ae43c3973957032d1b05cc8",
+    "docs/research/PHASE1-5-RTX3060-POLICY.md": "94bc8de94ebe28d6662147dbc6168c36642c0da6424880bee414dda730ebfe96",
+    "docs/research/results/phase1-5/calibration.json": "d2f0f828dd378883a67947815ade70b4536687bd507b89c1e620801883874368",
+    "docs/research/results/phase1-5/comparison.json": "f7f25ec738c91b0592f961722f05dfe0af9d8474b843c42f59465628b2467d25",
+    "docs/research/results/phase1-5/manifest.json": "57c0cdb2020348e385b5ce94af5bde9dad16ad1edc16a81e2391b1d6b7df6262",
+    "research/phase12/encoder_pilot/evidence_data.py": "ccd489e615c3934e1f592c31c31c07bead9663fab701ef6f72ad97a8a0cdb3f3",
+    "research/phase12/encoder_pilot/evidence_eval.py": "89727cda49eb9ad0d02b7d5069c6b129af7e5f29ec2bbf00f184d056d9a117bf",
+    "research/phase12/encoder_pilot/evidence_pilot.py": "d3f07589cb313a6705057970afd37ae64e57f89e88f174e468b2c10a6cfafb2e",
+    "research/phase12/encoder_pilot/windows_evidence.py": "3f459bc8460a23f48fa75aedd83b098473d95ad9fa81d23d61afcbb3298ed9b1",
+    "research/phase13/prompt.json": "b51ba9abdb5639d1ac3b4b0474cd21810b9949bdc3f564e4eea00f43214303d4",
+    "research/phase15/prompt.json": "836ded5a39daed419a0ffd3a353e4765f46bc3022e556b248f88a64b4f2f7a36"
+  },
+  "stop": {
+    "reason": "host commit headroom below 4 GiB",
+    "stage": "evaluation"
+  },
+  "warmup": [
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 9,
+      "eval_duration": 178953000,
+      "literal_valid": null,
+      "load_duration": 3685411800,
+      "prediction": "Food and dining",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 359,
+      "prompt_eval_duration": 296767000,
+      "quote": null,
+      "response": "{\"decision\": \"Food and dining\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 4.166014599963091
+    },
+    {
+      "arm": "evidence",
+      "claimed_decision": "Food and dining",
+      "done_reason": "stop",
+      "eval_count": 17,
+      "eval_duration": 303745000,
+      "literal_valid": true,
+      "load_duration": 2503100,
+      "prediction": "Food and dining",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 504,
+      "prompt_eval_duration": 326861000,
+      "quote": "CAFE",
+      "response": "{\"decision\": \"Food and dining\", \"evidence\": \"CAFE\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.6761917000403628
+    },
+    {
+      "arm": "original",
+      "done_reason": "stop",
+      "eval_count": 7,
+      "eval_duration": 134858000,
+      "literal_valid": null,
+      "load_duration": 1500200,
+      "prediction": "Education",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 358,
+      "prompt_eval_duration": 256428999,
+      "quote": null,
+      "response": "{\"decision\": \"Education\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.44886769994627684
+    },
+    {
+      "arm": "evidence",
+      "claimed_decision": "Education",
+      "done_reason": "stop",
+      "eval_count": 14,
+      "eval_duration": 246277000,
+      "literal_valid": true,
+      "load_duration": 1999900,
+      "prediction": "Education",
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 503,
+      "prompt_eval_duration": 329064000,
+      "quote": "Course",
+      "response": "{\"decision\": \"Education\", \"evidence\": \"Course\"}",
+      "schema_valid": true,
+      "thinking_emitted": false,
+      "valid": true,
+      "wall_seconds": 0.6101357999723405
+    }
+  ]
+}
