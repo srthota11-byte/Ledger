@@ -1,0 +1,874 @@
+[
+  {
+    "category": null,
+    "category_status": "ambiguous",
+    "condition": "mixed",
+    "description": "SQ *Frovivaro home electric bill and cinema tickets #1548 CA",
+    "evidence_options": {
+      "Entertainment": [
+        "cinema"
+      ],
+      "Utilities": [
+        "electric bill",
+        "home electric"
+      ]
+    },
+    "format_family_id": "format-0",
+    "id": "p15-calibration-23-0",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-frovivaro",
+    "merchant_name": "Frovivaro",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": null,
+    "category_status": "insufficient",
+    "condition": "abbreviation",
+    "description": "CARD PURCHASE | Dorvalith CLIN... | REF 8033",
+    "evidence_options": {},
+    "format_family_id": "format-4",
+    "id": "p15-calibration-16-1",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-dorvalith",
+    "merchant_name": "Dorvalith",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": null,
+    "category_status": "ambiguous",
+    "condition": "mixed",
+    "description": "CARD PURCHASE | Dorvivaro clothing retailer and tutoring lesson | REF 6704",
+    "evidence_options": {
+      "Education": [
+        "tutoring"
+      ],
+      "Shopping": [
+        "clothing retailer",
+        "clothing"
+      ]
+    },
+    "format_family_id": "format-4",
+    "id": "p15-calibration-21-1",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-dorvivaro",
+    "merchant_name": "Dorvivaro",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Transportation",
+    "category_status": "in_scope",
+    "condition": "unfamiliar",
+    "description": "CARD PURCHASE | Glimerune passenger conveyance fare | REF 4185",
+    "evidence_options": {
+      "Transportation": [
+        "passenger conveyance"
+      ]
+    },
+    "format_family_id": "format-4",
+    "id": "p15-calibration-11-1",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-glimerune",
+    "merchant_name": "Glimerune",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Utilities",
+    "category_status": "in_scope",
+    "condition": "unfamiliar",
+    "description": "CARD PURCHASE | Nolvivaro residential wastewater supply | REF 1094",
+    "evidence_options": {
+      "Utilities": [
+        "residential wastewater",
+        "wastewater supply"
+      ]
+    },
+    "format_family_id": "format-4",
+    "id": "p15-calibration-10-1",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-nolvivaro",
+    "merchant_name": "Nolvivaro",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Utilities",
+    "category_status": "in_scope",
+    "condition": "unfamiliar",
+    "description": "SQ *Nolvivaro residential wastewater supply #3129 CA",
+    "evidence_options": {
+      "Utilities": [
+        "residential wastewater",
+        "wastewater supply"
+      ]
+    },
+    "format_family_id": "format-0",
+    "id": "p15-calibration-10-0",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-nolvivaro",
+    "merchant_name": "Nolvivaro",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Food and dining",
+    "category_status": "in_scope",
+    "condition": "clear",
+    "description": "CARD PURCHASE | Frovuseni cafe counter | REF 3898",
+    "evidence_options": {
+      "Food and dining": [
+        "cafe"
+      ]
+    },
+    "format_family_id": "format-4",
+    "id": "p15-calibration-00-1",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-frovuseni",
+    "merchant_name": "Frovuseni",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": null,
+    "category_status": "insufficient",
+    "condition": "abbreviation",
+    "description": "SQ *Krevuseni TRANS... #2688 CA",
+    "evidence_options": {},
+    "format_family_id": "format-0",
+    "id": "p15-calibration-18-0",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-krevuseni",
+    "merchant_name": "Krevuseni",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Entertainment",
+    "category_status": "in_scope",
+    "condition": "clear",
+    "description": "SQ *Henvuseni cinema tickets #5240 CA",
+    "evidence_options": {
+      "Entertainment": [
+        "cinema"
+      ]
+    },
+    "format_family_id": "format-0",
+    "id": "p15-calibration-05-0",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-henvuseni",
+    "merchant_name": "Henvuseni",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": null,
+    "category_status": "insufficient",
+    "condition": "abbreviation",
+    "description": "CARD PURCHASE | Brumivaro ACAD... | REF 1246",
+    "evidence_options": {},
+    "format_family_id": "format-4",
+    "id": "p15-calibration-17-1",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-brumivaro",
+    "merchant_name": "Brumivaro",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Healthcare",
+    "category_status": "in_scope",
+    "condition": "unfamiliar",
+    "description": "CARD PURCHASE | Glimyrelo outpatient therapeutic consultation | REF 5154",
+    "evidence_options": {
+      "Healthcare": [
+        "outpatient",
+        "therapeutic consultation"
+      ]
+    },
+    "format_family_id": "format-4",
+    "id": "p15-calibration-14-1",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-glimyrelo",
+    "merchant_name": "Glimyrelo",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": null,
+    "category_status": "ambiguous",
+    "condition": "mixed",
+    "description": "SQ *Calvalith pharmacy purchase and taxi fare #3616 CA",
+    "evidence_options": {
+      "Healthcare": [
+        "pharmacy"
+      ],
+      "Transportation": [
+        "taxi"
+      ]
+    },
+    "format_family_id": "format-0",
+    "id": "p15-calibration-22-0",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-calvalith",
+    "merchant_name": "Calvalith",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Shopping",
+    "category_status": "in_scope",
+    "condition": "unfamiliar",
+    "description": "SQ *Dorvovelle wearable garment outlet #6875 CA",
+    "evidence_options": {
+      "Shopping": [
+        "garment outlet",
+        "wearable garment"
+      ]
+    },
+    "format_family_id": "format-0",
+    "id": "p15-calibration-12-0",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-dorvovelle",
+    "merchant_name": "Dorvovelle",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": null,
+    "category_status": "insufficient",
+    "condition": "abbreviation",
+    "description": "SQ *Nolvovelle PROV... #6682 CA",
+    "evidence_options": {},
+    "format_family_id": "format-0",
+    "id": "p15-calibration-19-0",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-nolvovelle",
+    "merchant_name": "Nolvovelle",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Entertainment",
+    "category_status": "in_scope",
+    "condition": "clear",
+    "description": "CARD PURCHASE | Henvuseni cinema tickets | REF 5699",
+    "evidence_options": {
+      "Entertainment": [
+        "cinema"
+      ]
+    },
+    "format_family_id": "format-4",
+    "id": "p15-calibration-05-1",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-henvuseni",
+    "merchant_name": "Henvuseni",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Healthcare",
+    "category_status": "in_scope",
+    "condition": "unfamiliar",
+    "description": "SQ *Glimyrelo outpatient therapeutic consultation #5384 CA",
+    "evidence_options": {
+      "Healthcare": [
+        "outpatient",
+        "therapeutic consultation"
+      ]
+    },
+    "format_family_id": "format-0",
+    "id": "p15-calibration-14-0",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-glimyrelo",
+    "merchant_name": "Glimyrelo",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Food and dining",
+    "category_status": "in_scope",
+    "condition": "clear",
+    "description": "SQ *Frovuseni cafe counter #8182 CA",
+    "evidence_options": {
+      "Food and dining": [
+        "cafe"
+      ]
+    },
+    "format_family_id": "format-0",
+    "id": "p15-calibration-00-0",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-frovuseni",
+    "merchant_name": "Frovuseni",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Food and dining",
+    "category_status": "in_scope",
+    "condition": "unfamiliar",
+    "description": "SQ *Glimalith ready-served luncheon #2329 CA",
+    "evidence_options": {
+      "Food and dining": [
+        "ready-served luncheon"
+      ]
+    },
+    "format_family_id": "format-0",
+    "id": "p15-calibration-08-0",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-glimalith",
+    "merchant_name": "Glimalith",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Transportation",
+    "category_status": "in_scope",
+    "condition": "clear",
+    "description": "CARD PURCHASE | Calverune taxi fare | REF 8634",
+    "evidence_options": {
+      "Transportation": [
+        "taxi"
+      ]
+    },
+    "format_family_id": "format-4",
+    "id": "p15-calibration-03-1",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-calverune",
+    "merchant_name": "Calverune",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Healthcare",
+    "category_status": "in_scope",
+    "condition": "clear",
+    "description": "SQ *Glimovelle pharmacy purchase #5314 CA",
+    "evidence_options": {
+      "Healthcare": [
+        "pharmacy"
+      ]
+    },
+    "format_family_id": "format-0",
+    "id": "p15-calibration-06-0",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-glimovelle",
+    "merchant_name": "Glimovelle",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Groceries",
+    "category_status": "in_scope",
+    "condition": "unfamiliar",
+    "description": "CARD PURCHASE | Esvyrelo uncooked produce provisions | REF 3961",
+    "evidence_options": {
+      "Groceries": [
+        "uncooked produce"
+      ]
+    },
+    "format_family_id": "format-4",
+    "id": "p15-calibration-09-1",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-esvyrelo",
+    "merchant_name": "Esvyrelo",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Entertainment",
+    "category_status": "in_scope",
+    "condition": "unfamiliar",
+    "description": "CARD PURCHASE | Dorvyrelo dramatic performance entry | REF 6666",
+    "evidence_options": {
+      "Entertainment": [
+        "dramatic performance"
+      ]
+    },
+    "format_family_id": "format-4",
+    "id": "p15-calibration-13-1",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-dorvyrelo",
+    "merchant_name": "Dorvyrelo",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Shopping",
+    "category_status": "in_scope",
+    "condition": "clear",
+    "description": "SQ *Henvalith clothing retailer #2573 CA",
+    "evidence_options": {
+      "Shopping": [
+        "clothing retailer",
+        "clothing"
+      ]
+    },
+    "format_family_id": "format-0",
+    "id": "p15-calibration-04-0",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-henvalith",
+    "merchant_name": "Henvalith",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Groceries",
+    "category_status": "in_scope",
+    "condition": "clear",
+    "description": "CARD PURCHASE | Lorvalith produce shop | REF 7591",
+    "evidence_options": {
+      "Groceries": [
+        "produce shop"
+      ]
+    },
+    "format_family_id": "format-4",
+    "id": "p15-calibration-01-1",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-lorvalith",
+    "merchant_name": "Lorvalith",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Food and dining",
+    "category_status": "in_scope",
+    "condition": "unfamiliar",
+    "description": "CARD PURCHASE | Glimalith ready-served luncheon | REF 8405",
+    "evidence_options": {
+      "Food and dining": [
+        "ready-served luncheon"
+      ]
+    },
+    "format_family_id": "format-4",
+    "id": "p15-calibration-08-1",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-glimalith",
+    "merchant_name": "Glimalith",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": null,
+    "category_status": "insufficient",
+    "condition": "abbreviation",
+    "description": "CARD PURCHASE | Nolvovelle PROV... | REF 1341",
+    "evidence_options": {},
+    "format_family_id": "format-4",
+    "id": "p15-calibration-19-1",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-nolvovelle",
+    "merchant_name": "Nolvovelle",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Education",
+    "category_status": "in_scope",
+    "condition": "unfamiliar",
+    "description": "CARD PURCHASE | Lorverune instructor-led skills session | REF 5465",
+    "evidence_options": {
+      "Education": [
+        "instructor-led",
+        "instructor-led skills"
+      ]
+    },
+    "format_family_id": "format-4",
+    "id": "p15-calibration-15-1",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-lorverune",
+    "merchant_name": "Lorverune",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": null,
+    "category_status": "insufficient",
+    "condition": "abbreviation",
+    "description": "CARD PURCHASE | Krevuseni TRANS... | REF 6796",
+    "evidence_options": {},
+    "format_family_id": "format-4",
+    "id": "p15-calibration-18-1",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-krevuseni",
+    "merchant_name": "Krevuseni",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Utilities",
+    "category_status": "in_scope",
+    "condition": "clear",
+    "description": "CARD PURCHASE | Esvovelle home electric bill | REF 2294",
+    "evidence_options": {
+      "Utilities": [
+        "electric bill",
+        "home electric"
+      ]
+    },
+    "format_family_id": "format-4",
+    "id": "p15-calibration-02-1",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-esvovelle",
+    "merchant_name": "Esvovelle",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Transportation",
+    "category_status": "in_scope",
+    "condition": "unfamiliar",
+    "description": "SQ *Glimerune passenger conveyance fare #3395 CA",
+    "evidence_options": {
+      "Transportation": [
+        "passenger conveyance"
+      ]
+    },
+    "format_family_id": "format-0",
+    "id": "p15-calibration-11-0",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-glimerune",
+    "merchant_name": "Glimerune",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": null,
+    "category_status": "ambiguous",
+    "condition": "mixed",
+    "description": "CARD PURCHASE | Calvalith pharmacy purchase and taxi fare | REF 6118",
+    "evidence_options": {
+      "Healthcare": [
+        "pharmacy"
+      ],
+      "Transportation": [
+        "taxi"
+      ]
+    },
+    "format_family_id": "format-4",
+    "id": "p15-calibration-22-1",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-calvalith",
+    "merchant_name": "Calvalith",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": null,
+    "category_status": "ambiguous",
+    "condition": "mixed",
+    "description": "CARD PURCHASE | Nolverune cafe counter and produce shop | REF 3362",
+    "evidence_options": {
+      "Food and dining": [
+        "cafe"
+      ],
+      "Groceries": [
+        "produce shop"
+      ]
+    },
+    "format_family_id": "format-4",
+    "id": "p15-calibration-20-1",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-nolverune",
+    "merchant_name": "Nolverune",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Groceries",
+    "category_status": "in_scope",
+    "condition": "unfamiliar",
+    "description": "SQ *Esvyrelo uncooked produce provisions #6851 CA",
+    "evidence_options": {
+      "Groceries": [
+        "uncooked produce"
+      ]
+    },
+    "format_family_id": "format-0",
+    "id": "p15-calibration-09-0",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-esvyrelo",
+    "merchant_name": "Esvyrelo",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": null,
+    "category_status": "insufficient",
+    "condition": "abbreviation",
+    "description": "SQ *Dorvalith CLIN... #1226 CA",
+    "evidence_options": {},
+    "format_family_id": "format-0",
+    "id": "p15-calibration-16-0",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-dorvalith",
+    "merchant_name": "Dorvalith",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Education",
+    "category_status": "in_scope",
+    "condition": "unfamiliar",
+    "description": "SQ *Lorverune instructor-led skills session #8610 CA",
+    "evidence_options": {
+      "Education": [
+        "instructor-led",
+        "instructor-led skills"
+      ]
+    },
+    "format_family_id": "format-0",
+    "id": "p15-calibration-15-0",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-lorverune",
+    "merchant_name": "Lorverune",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": null,
+    "category_status": "ambiguous",
+    "condition": "mixed",
+    "description": "SQ *Dorvivaro clothing retailer and tutoring lesson #4370 CA",
+    "evidence_options": {
+      "Education": [
+        "tutoring"
+      ],
+      "Shopping": [
+        "clothing retailer",
+        "clothing"
+      ]
+    },
+    "format_family_id": "format-0",
+    "id": "p15-calibration-21-0",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-dorvivaro",
+    "merchant_name": "Dorvivaro",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Transportation",
+    "category_status": "in_scope",
+    "condition": "clear",
+    "description": "SQ *Calverune taxi fare #5283 CA",
+    "evidence_options": {
+      "Transportation": [
+        "taxi"
+      ]
+    },
+    "format_family_id": "format-0",
+    "id": "p15-calibration-03-0",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-calverune",
+    "merchant_name": "Calverune",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Groceries",
+    "category_status": "in_scope",
+    "condition": "clear",
+    "description": "SQ *Lorvalith produce shop #4718 CA",
+    "evidence_options": {
+      "Groceries": [
+        "produce shop"
+      ]
+    },
+    "format_family_id": "format-0",
+    "id": "p15-calibration-01-0",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-lorvalith",
+    "merchant_name": "Lorvalith",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Healthcare",
+    "category_status": "in_scope",
+    "condition": "clear",
+    "description": "CARD PURCHASE | Glimovelle pharmacy purchase | REF 6047",
+    "evidence_options": {
+      "Healthcare": [
+        "pharmacy"
+      ]
+    },
+    "format_family_id": "format-4",
+    "id": "p15-calibration-06-1",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-glimovelle",
+    "merchant_name": "Glimovelle",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": null,
+    "category_status": "insufficient",
+    "condition": "abbreviation",
+    "description": "SQ *Brumivaro ACAD... #4318 CA",
+    "evidence_options": {},
+    "format_family_id": "format-0",
+    "id": "p15-calibration-17-0",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-brumivaro",
+    "merchant_name": "Brumivaro",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Education",
+    "category_status": "in_scope",
+    "condition": "clear",
+    "description": "CARD PURCHASE | Brumalith tutoring lesson | REF 6903",
+    "evidence_options": {
+      "Education": [
+        "tutoring"
+      ]
+    },
+    "format_family_id": "format-4",
+    "id": "p15-calibration-07-1",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-brumalith",
+    "merchant_name": "Brumalith",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Shopping",
+    "category_status": "in_scope",
+    "condition": "clear",
+    "description": "CARD PURCHASE | Henvalith clothing retailer | REF 4914",
+    "evidence_options": {
+      "Shopping": [
+        "clothing retailer",
+        "clothing"
+      ]
+    },
+    "format_family_id": "format-4",
+    "id": "p15-calibration-04-1",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-henvalith",
+    "merchant_name": "Henvalith",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Entertainment",
+    "category_status": "in_scope",
+    "condition": "unfamiliar",
+    "description": "SQ *Dorvyrelo dramatic performance entry #5940 CA",
+    "evidence_options": {
+      "Entertainment": [
+        "dramatic performance"
+      ]
+    },
+    "format_family_id": "format-0",
+    "id": "p15-calibration-13-0",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-dorvyrelo",
+    "merchant_name": "Dorvyrelo",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Shopping",
+    "category_status": "in_scope",
+    "condition": "unfamiliar",
+    "description": "CARD PURCHASE | Dorvovelle wearable garment outlet | REF 9462",
+    "evidence_options": {
+      "Shopping": [
+        "garment outlet",
+        "wearable garment"
+      ]
+    },
+    "format_family_id": "format-4",
+    "id": "p15-calibration-12-1",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-dorvovelle",
+    "merchant_name": "Dorvovelle",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": null,
+    "category_status": "ambiguous",
+    "condition": "mixed",
+    "description": "CARD PURCHASE | Frovivaro home electric bill and cinema tickets | REF 9605",
+    "evidence_options": {
+      "Entertainment": [
+        "cinema"
+      ],
+      "Utilities": [
+        "electric bill",
+        "home electric"
+      ]
+    },
+    "format_family_id": "format-4",
+    "id": "p15-calibration-23-1",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-frovivaro",
+    "merchant_name": "Frovivaro",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Utilities",
+    "category_status": "in_scope",
+    "condition": "clear",
+    "description": "SQ *Esvovelle home electric bill #9990 CA",
+    "evidence_options": {
+      "Utilities": [
+        "electric bill",
+        "home electric"
+      ]
+    },
+    "format_family_id": "format-0",
+    "id": "p15-calibration-02-0",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-esvovelle",
+    "merchant_name": "Esvovelle",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": "Education",
+    "category_status": "in_scope",
+    "condition": "clear",
+    "description": "SQ *Brumalith tutoring lesson #7464 CA",
+    "evidence_options": {
+      "Education": [
+        "tutoring"
+      ]
+    },
+    "format_family_id": "format-0",
+    "id": "p15-calibration-07-0",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-brumalith",
+    "merchant_name": "Brumalith",
+    "seed": 1501,
+    "split": "calibration"
+  },
+  {
+    "category": null,
+    "category_status": "ambiguous",
+    "condition": "mixed",
+    "description": "SQ *Nolverune cafe counter and produce shop #3596 CA",
+    "evidence_options": {
+      "Food and dining": [
+        "cafe"
+      ],
+      "Groceries": [
+        "produce shop"
+      ]
+    },
+    "format_family_id": "format-0",
+    "id": "p15-calibration-20-0",
+    "label_provenance": "agent-authored visible-text rubric; independent review pending",
+    "merchant_id": "p15-nolverune",
+    "merchant_name": "Nolverune",
+    "seed": 1501,
+    "split": "calibration"
+  }
+]

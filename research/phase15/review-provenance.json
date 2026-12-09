@@ -1,0 +1,12 @@
+{
+  "provenance": "User reports AI-assisted; motivation only, not blind or independent gold",
+  "review_date": null,
+  "exposure_attestation": "Not independently provided; not eligible as blind evidence",
+  "rows": 48,
+  "use": "No labels scored, no rows in calibration or comparison; exclude entire48-row packet",
+  "completed_submission_available": false,
+  "user_statement": "Completed48-row CSV was AI-assisted; motivation only",
+  "available_file": "Only an unfilled packet template was found; privately preserved separately",
+  "template_sha256": "2f289078d4ecc477f24c6b21a48a729b2be680d319d85a99ffc98752716fa656",
+  "completed_decisions_in_available_file": 0
+}

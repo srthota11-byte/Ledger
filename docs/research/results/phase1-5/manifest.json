@@ -1,0 +1,76 @@
+{
+  "format_reuse": "original format-0 and format-4 reused equally in all conditions",
+  "labels": "agent-authored before inference; no independent human review",
+  "overlap": {
+    "all_vs_48_review_rows": {
+      "merchant_group_overlap": [],
+      "merchant_name_token_overlap": [],
+      "near_pairs_ge_085": 0,
+      "normalized_exact_overlap": 0
+    },
+    "calibration_vs_comparison": {
+      "merchant_group_overlap": [],
+      "merchant_name_token_overlap": [],
+      "near_pairs_ge_085": 0,
+      "normalized_exact_overlap": 0
+    },
+    "calibration_vs_prior": {
+      "merchant_group_overlap": [],
+      "merchant_name_token_overlap": [],
+      "near_pairs_ge_085": 0,
+      "normalized_exact_overlap": 0
+    },
+    "comparison_vs_prior": {
+      "merchant_group_overlap": [],
+      "merchant_name_token_overlap": [],
+      "near_pairs_ge_085": 0,
+      "normalized_exact_overlap": 0
+    }
+  },
+  "seed": 1501,
+  "splits": {
+    "calibration": {
+      "class_support": {
+        "Education": 4,
+        "Entertainment": 4,
+        "Food and dining": 4,
+        "Groceries": 4,
+        "Healthcare": 4,
+        "Shopping": 4,
+        "Transportation": 4,
+        "Utilities": 4
+      },
+      "conditions": {
+        "abbreviation": 8,
+        "clear": 16,
+        "mixed": 8,
+        "unfamiliar": 16
+      },
+      "groups": 24,
+      "rows": 48,
+      "sha256": "d2f0f828dd378883a67947815ade70b4536687bd507b89c1e620801883874368"
+    },
+    "comparison": {
+      "class_support": {
+        "Education": 4,
+        "Entertainment": 4,
+        "Food and dining": 4,
+        "Groceries": 4,
+        "Healthcare": 4,
+        "Shopping": 4,
+        "Transportation": 4,
+        "Utilities": 4
+      },
+      "conditions": {
+        "abbreviation": 8,
+        "clear": 16,
+        "mixed": 8,
+        "unfamiliar": 16
+      },
+      "groups": 24,
+      "rows": 48,
+      "sha256": "f7f25ec738c91b0592f961722f05dfe0af9d8474b843c42f59465628b2467d25"
+    }
+  },
+  "version": "ledger-evidence-15-v1"
+}
