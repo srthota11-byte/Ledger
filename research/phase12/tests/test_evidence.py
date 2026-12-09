@@ -134,7 +134,9 @@ def test_runtime_sends_only_description_and_checks_quote(monkeypatch):
     assert payload["options"] == cfg["options"]
 
 
-@pytest.mark.parametrize("name", ["preflight-load-failure", "preflight-retry-failure"])
+@pytest.mark.parametrize(
+    "name", ["preflight-load-failure", "preflight-retry-failure", "preflight-user-memory-failure"]
+)
 def test_failed_preflight_artifacts_do_not_invent_evaluation(name):
     from encoder_pilot.evidence_pilot import verify
 

@@ -1,0 +1,14 @@
+{
+  "status": "blocked_resource_preflight",
+  "comparison_complete": false,
+  "calibration_evaluation_calls": 0,
+  "comparison_evaluation_calls": 0,
+  "precision": null,
+  "coverage": null,
+  "paired_quality_counts": null,
+  "correct_suggestions_lost": null,
+  "example_classification_failures": null,
+  "evaluation_latency_p50_p95": null,
+  "gate_evaluated": false,
+  "reason": "Three warmup stops under frozen memory limits, including after user reported freeing memory. No quality results invented."
+}

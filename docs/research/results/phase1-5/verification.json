@@ -1,0 +1,57 @@
+{
+  "base": "32e1b368d28b70d80b0cda66576f363d02b73722",
+  "status": "comparison blocked, not a quality-gate failure",
+  "checks": {
+    "research": "61 weight-free tests passed; Ruff; raw artifacts revalidated and metrics recomputed",
+    "backend": "86 passed on Python3.12.14; Ruff",
+    "frontend": "35 passed; lint/build; npm ci0 vulnerabilities; Node22.23.5; no focus flake",
+    "original_research": "35 passed; Ruff; no new experimental model fitting",
+    "exclusions": "zero group/name, normalized exact and near overlap; all48 review descriptions excluded",
+    "resource": "three stopped attempts; no evaluation rows; model unloaded verified API ps empty; no fabricated metrics"
+  },
+  "protected_paths_unchanged": [
+    "backend",
+    "frontend",
+    "sample-data",
+    "research/phase1",
+    "docs/research/results/local-llm",
+    "docs/research/results/phase1",
+    "docs/research/results/phase1-1",
+    "docs/research/results/phase1-2",
+    "docs/research/results/phase1-3",
+    "docs/research/results/phase1-4",
+    "research/phase13",
+    "docs/research/PHASE1-4.md"
+  ],
+  "model": "existing cached pinned Qwen3.5 9B Q4_K_M; all blob hashes checked; no downloads",
+  "artifact_hashes": [
+    {
+      "path": "calibration.json",
+      "sha256": "d2f0f828dd378883a67947815ade70b4536687bd507b89c1e620801883874368"
+    },
+    {
+      "path": "comparison.json",
+      "sha256": "f7f25ec738c91b0592f961722f05dfe0af9d8474b843c42f59465628b2467d25"
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "57c0cdb2020348e385b5ce94af5bde9dad16ad1edc16a81e2391b1d6b7df6262"
+    },
+    {
+      "path": "preflight-load-failure.json",
+      "sha256": "2914fee7fb4ce8c3585fa3a85407e62d353d375f7540340973e59d1691942d0f"
+    },
+    {
+      "path": "preflight-retry-failure.json",
+      "sha256": "4aa85d47cacea82633b0ce12952b9d0f93780e6bad66b5a1c60ad3fceb6ace41"
+    },
+    {
+      "path": "preflight-user-memory-failure.json",
+      "sha256": "b0d105649ef7a4c00bd99c70504067332b19f8fdaf56b2d32d1dbcf92c06d450"
+    },
+    {
+      "path": "status.json",
+      "sha256": "698ec9dc6fcbfe6f44883a628c4d42fb0ff89704a406eea231279d7f27574d22"
+    }
+  ]
+}
