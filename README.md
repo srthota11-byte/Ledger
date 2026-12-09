@@ -83,6 +83,10 @@ Settings → **Export all transactions** downloads every stored transaction, ind
 
 For spreadsheet safety, Ledger prefixes a risky description, category, account, or notes cell with the visible text `Text: `. Detection looks past leading whitespace and invisible controls and recognizes formula starters such as `=`, `+`, `-`, `@`, and their full-width forms. Ordinary text is unchanged, and numeric amount cells remain numeric. Re-importing an exported CSV preserves that visible prefix; this export is intended for viewing and analysis rather than a byte-for-byte restore. A complete Ledger restore would also need custom categories, merchant rules, import history, and saved review decisions, which are not included.
 
+Settings → **Download backup** saves a versioned JSON snapshot of the local ledger. It includes exact signed cents, stored credit classifications, categories, merchant rules, import history, and saved reviews. Keep the file somewhere private. It contains financial data in plain text.
+
+On a fresh Ledger database, open Settings → **Restore backup** and select the JSON file. Ledger validates the file and shows a count for each record type before enabling **Confirm restore**. Restore requires an empty database, including empty import history and review tables, and saves the backup in a single transaction. A successful restore refreshes the app and retains identical-file import protection.
+
 ## Test and verify
 
 ```bash

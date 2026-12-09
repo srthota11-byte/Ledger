@@ -1,6 +1,7 @@
 import hashlib
 import json
 import math
+import sqlite3
 from datetime import date, timedelta
 
 from fastapi import (
@@ -15,8 +16,16 @@ from fastapi import (
     status,
 )
 from sqlalchemy import delete, func, or_, select
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from app.backup import (
+    BackupValidationError,
+    RestoreConflict,
+    read_backup,
+    restore_backup,
+    snapshot,
+)
 from app.categorization import categorize_with_rules, infer_kind, normalize_merchant
 from app.database import Database
 from app.export import build_transaction_csv
@@ -814,6 +823,64 @@ def build_router(database: Database) -> APIRouter:
             )
         session.commit()
         return {"created": len(demo), "fictional": True}
+
+    @router.get("/settings/backup")
+    def download_backup(session: Session = Depends(session_dependency)):
+        backup = snapshot(session)
+        filename = f"ledger-backup-{date.today().isoformat()}.json"
+        return Response(
+            content=backup.model_dump_json(indent=2),
+            media_type="application/json",
+            headers={
+                "Content-Disposition": f'attachment; filename="{filename}"',
+                "Cache-Control": "no-store",
+            },
+        )
+
+    def validate_backup_file(content: bytes):
+        try:
+            return read_backup(content, DEFAULT_CATEGORIES)
+        except BackupValidationError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    @router.post("/settings/restore/preview")
+    def preview_backup(response: Response, file: UploadFile = File(...)):
+        content = file.file.read()
+        backup = validate_backup_file(content)
+        response.headers["Cache-Control"] = "no-store"
+        return {
+            "version": backup.version,
+            "counts": backup.counts(),
+            "sha256": hashlib.sha256(content).hexdigest(),
+        }
+
+    @router.post("/settings/restore", status_code=204)
+    def commit_backup_restore(
+        file: UploadFile = File(...),
+        sha256: str = Form(...),
+        session: Session = Depends(session_dependency),
+    ):
+        content = file.file.read()
+        if hashlib.sha256(content).hexdigest() != sha256:
+            raise HTTPException(
+                status_code=409, detail="The backup changed. Choose and review the file again."
+            )
+        backup = validate_backup_file(content)
+        try:
+            restore_backup(session, backup)
+        except RestoreConflict as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+        except SQLAlchemyError as exc:
+            code = getattr(getattr(exc, "orig", None), "sqlite_errorcode", 0)
+            if code & 0xFF in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+                raise HTTPException(
+                    status_code=409,
+                    detail="The Ledger database is busy. Wait for other changes and try again.",
+                ) from exc
+            raise HTTPException(
+                status_code=500,
+                detail="The backup could not be saved. Check local storage and retry the restore.",
+            ) from exc
 
     @router.delete("/settings/data", status_code=204)
     def delete_all_data(session: Session = Depends(session_dependency)):

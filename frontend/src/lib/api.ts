@@ -1,4 +1,5 @@
 import type {
+  BackupPreview,
   Dashboard,
   Duplicate,
   DuplicateComparison,
@@ -53,6 +54,20 @@ async function apiError(response: Response) {
   return new ApiError(message, rowErrors)
 }
 
+async function downloadAttachment(path: string, fallbackName: string) {
+  const response = await fetch(`${API_URL}${path}`, undefined)
+  if (!response.ok) throw await apiError(response)
+  const disposition = response.headers.get('Content-Disposition') ?? ''
+  const filename = disposition.match(/filename="?([^";]+)"?/i)?.[1] ?? fallbackName
+  return { blob: await response.blob(), filename }
+}
+
+function backupForm(file: File) {
+  const body = new FormData()
+  body.append('file', file)
+  return body
+}
+
 export const api = {
   dashboard: (query = '') => request<Dashboard>(`/dashboard${query ? `?${query}` : ''}`),
   transactions: (query = '') => request<TransactionPage>(`/transactions${query ? `?${query}` : ''}`),
@@ -91,13 +106,15 @@ export const api = {
   updateTransaction: (id: number, data: Record<string, unknown>) => request<Transaction>(`/transactions/${id}`, {
     method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data),
   }),
-  exportTransactions: async () => {
-    const response = await fetch(`${API_URL}/transactions/export`, undefined)
-    if (!response.ok) throw await apiError(response)
-    const disposition = response.headers.get('Content-Disposition') ?? ''
-    const filename = disposition.match(/filename="?([^";]+)"?/i)?.[1]
-      ?? 'ledger-transactions.csv'
-    return { blob: await response.blob(), filename }
+  exportTransactions: () => downloadAttachment('/transactions/export', 'ledger-transactions.csv'),
+  downloadBackup: () => downloadAttachment('/settings/backup', 'ledger-backup.json'),
+  previewBackup: (file: File) => request<BackupPreview>('/settings/restore/preview', {
+    method: 'POST', body: backupForm(file),
+  }),
+  restoreBackup: (file: File, sha256: string) => {
+    const body = backupForm(file)
+    body.append('sha256', sha256)
+    return request<void>('/settings/restore', { method: 'POST', body })
   },
   previewImport: (data: FormData) => request<ImportPreview>('/imports/preview', { method: 'POST', body: data }),
   commitImport: (data: FormData) => request<{

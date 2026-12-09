@@ -1,6 +1,9 @@
 import { FormEvent, useState } from 'react'
 import { AlertTriangle, Download, Pencil, Plus, ShieldCheck, Tags, Trash2 } from 'lucide-react'
 
+import { downloadBlob } from '../lib/download'
+import { BackupSettings } from './BackupSettings'
+
 import type { MerchantRule } from '../types'
 
 type RuleInput = { merchant: string; category: string }
@@ -15,6 +18,7 @@ export function SettingsPage({
   onReviewOther,
   onExport,
   onDeleteAll,
+  onBackupRestored,
 }: {
   categories: string[]
   rules: MerchantRule[]
@@ -25,6 +29,7 @@ export function SettingsPage({
   onReviewOther: () => void
   onExport: () => Promise<{ blob: Blob; filename: string }>
   onDeleteAll: () => Promise<void>
+  onBackupRestored: () => void
 }) {
   const [categoryName, setCategoryName] = useState('')
   const [merchant, setMerchant] = useState('')
@@ -82,19 +87,7 @@ export function SettingsPage({
     if (exporting) return
     setExporting(true); setExportError(''); setExportComplete(false)
     try {
-      const { blob, filename } = await onExport()
-      const url = URL.createObjectURL(blob)
-      try {
-        const link = document.createElement('a')
-        link.href = url
-        link.download = filename
-        link.style.display = 'none'
-        document.body.appendChild(link)
-        link.click()
-        link.remove()
-      } finally {
-        URL.revokeObjectURL(url)
-      }
+      downloadBlob(await onExport())
       setExportComplete(true)
     } catch (cause) {
       setExportError(cause instanceof Error ? cause.message : 'Could not export transactions.')
@@ -130,6 +123,7 @@ export function SettingsPage({
     <section className="settings-grid">
       <article className="panel setting-card"><div className="setting-icon"><ShieldCheck size={22}/></div><h3>Privacy boundary</h3><p>Ledger sends no transaction data to outside services. The API listens on your computer only.</p><span className="status-pill"><i/> Local storage active</span></article>
       <article className="panel setting-card"><div className="setting-icon"><Download size={22}/></div><h3>Data ownership</h3><p>Download every transaction as a spreadsheet-safe CSV for viewing and analysis.</p><button className="button secondary" disabled={exporting} onClick={() => void exportTransactions()}><Download size={16}/>{exporting ? 'Exporting…' : exportError ? 'Try export again' : 'Export all transactions'}</button>{exportError && <span className="export-message error" role="alert">{exportError}</span>}{exportComplete && <span className="export-message" role="status">Download started.</span>}</article>
+      <BackupSettings onBackupRestored={onBackupRestored}/>
       <article className="panel setting-card danger"><div className="setting-icon"><Trash2 size={22}/></div><h3>Delete all local data</h3><p>Remove transactions, import history, custom categories, and merchant rules. Built-in categories remain available.</p><button className="button danger-button" onClick={() => void onDeleteAll()}><Trash2 size={16}/> Delete all data</button></article>
     </section>
     <div className="hosting-warning"><AlertTriangle size={18}/><p><strong>Not configured for public hosting.</strong> This MVP has no user authentication or at-rest encryption. Keep the service bound to localhost.</p></div>

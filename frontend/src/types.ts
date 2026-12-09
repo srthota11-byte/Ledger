@@ -84,3 +84,17 @@ export type ImportPreview = {
   errors: ImportRowError[]
   columns: string[]
 }
+
+
+export type BackupPreview = {
+  version: number
+  sha256: string
+  counts: {
+    transactions: number
+    custom_categories: number
+    merchant_rules: number
+    import_batches: number
+    recurring_reviews: number
+    duplicate_reviews: number
+  }
+}
