@@ -3,7 +3,7 @@ from unittest.mock import Mock
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import text
+from sqlalchemy import event, text
 
 from app.database import create_database
 from app.main import create_app
@@ -168,8 +168,6 @@ def test_invalid_model_output_is_safe_and_presets_still_work(ledger, output):
 
 
 def test_education_does_not_read_ledger_or_use_model_prose(ledger):
-    from sqlalchemy import event
-
     client, adapter, db = ledger
     adapter.route.return_value = '{"operation":"education","topic":"compound_interest"}'
 
@@ -247,3 +245,145 @@ def test_wire_totals_survive_javascript_integer_limits(ledger):
     result = preset(client).json()["periods"][0]
     assert result["expenses_cents"] == "9007199254740993"
     assert result["net_spending_cents"] == "9007199254740991"
+
+
+@pytest.mark.parametrize(
+    ("operation", "question"),
+    [
+        (
+            "category",
+            "Linden fictional ledger: Category report: start could be 2031-06-01 or "
+            "2031-06-04; no closing date was given.",
+        ),
+        (
+            "category",
+            "Yarrow fictional ledger: Category report: start could be 2032-06-02 or "
+            "2032-06-05; no closing date was given.",
+        ),
+        (
+            "category",
+            "Show expenses from 2026-11-01. The statement was printed 2026-11-30.",
+        ),
+        (
+            "category",
+            "Is the range 2026-11-01 through 2026-11-30 or last month?",
+        ),
+        (
+            "category",
+            "Show spending: choose either 2026-11-01 to 2026-11-30 or 2026-12-01.",
+        ),
+        (
+            "category",
+            "Show spending from 2026-11-01 to 2026-11-30, or from 2026-12-01 to 2026-12-07.",
+        ),
+        (
+            "category",
+            "Show category spending since 2026-11-01 and before 2026-11-30.",
+        ),
+        (
+            "category",
+            "Maybe from 2026-11-01 to 2026-11-30 for category spending.",
+        ),
+        (
+            "category",
+            "Show spending from 2026-11-01 to 2026-11-30 but excluding the final day.",
+        ),
+        (
+            "category",
+            "Show spending. Missing the end date. Start dates are 2026-11-01 to 2026-11-30.",
+        ),
+        (
+            "compare",
+            "Compare either from 2026-11-01 to 2026-11-30 or 2026-12-01 to 2026-12-07.",
+        ),
+        (
+            "compare",
+            "Compare a period from 2026-11-01 to 2026-11-30; the next start might be "
+            "2026-12-01 or 2026-12-07.",
+        ),
+        (
+            "compare",
+            "Here are 2026-11-01 to 2026-11-30. Also 2026-12-01 to 2026-12-07.",
+        ),
+        (
+            "compare",
+            "Compare 2026-11-01 to 2026-11-30 with 2026-12-01 to 2026-12-07, "
+            "unless we should use last week.",
+        ),
+    ],
+)
+def test_ambiguous_or_incomplete_endpoints_never_read_ledger(ledger, operation, question):
+    client, adapter, db = ledger
+    adapter.route.return_value = json.dumps({"operation": operation, "topic": None})
+    statements = []
+
+    def capture_sql(connection, cursor, statement, parameters, context, executemany):
+        statements.append(statement)
+
+    event.listen(db.engine, "before_cursor_execute", capture_sql)
+    try:
+        response = ask(client, question)
+    finally:
+        event.remove(db.engine, "before_cursor_execute", capture_sql)
+
+    assert response.status_code == 200, response.text
+    assert statements == []
+    assert response.json()["kind"] == "clarification"
+    assert "preset" in response.json()["message"].lower()
+    assert "periods" not in response.json()
+    adapter.route.assert_called_once_with(question)
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Show spending by category from 2026-11-01 to 2026-11-30",
+        "Break down spending between 2026-11-01 and 2026-11-30.",
+        "Show spending from 2026-11-01 through 2026-11-30, inclusive.",
+        "Show spending with start date: 2026-11-01, end date: 2026-11-30.",
+        "Show spending with start date: 2026-11-01. End date: 2026-11-30.",
+        "Show spending from 2026-11-01 to 2026-11-30 (inclusive) by category.",
+    ],
+)
+def test_supported_explicit_single_ranges_include_both_dates(ledger, question):
+    client, _, _ = ledger
+    for day, cents in [
+        ("2026-10-31", 1000),
+        ("2026-11-01", 100),
+        ("2026-11-30", 289),
+        ("2026-12-01", 1000),
+    ]:
+        add(client, day, -cents, "expense")
+
+    period = ask(client, question).json()["periods"][0]
+
+    assert period["range"] == FIRST
+    assert period["expenses_cents"] == "389"
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Compare spending from 2026-12-01 to 2026-12-07 with 2026-11-01 to 2026-11-30",
+        "Compare between 2026-12-01 and 2026-12-07 versus from 2026-11-01 through 2026-11-30.",
+        "Compare start=2026-12-01, end=2026-12-07 with start=2026-11-01, end=2026-11-30.",
+    ],
+)
+def test_comparisons_preserve_requested_period_order_and_inclusive_bounds(ledger, question):
+    client, adapter, _ = ledger
+    adapter.route.return_value = '{"operation":"compare","topic":null}'
+    for day, cents in [
+        ("2026-10-31", 1000),
+        ("2026-11-01", 100),
+        ("2026-11-30", 289),
+        ("2026-12-01", 43),
+        ("2026-12-07", 39),
+        ("2026-12-08", 1000),
+    ]:
+        add(client, day, -cents, "expense")
+
+    body = ask(client, question).json()
+
+    assert [period["range"] for period in body["periods"]] == [SECOND, FIRST]
+    assert [period["expenses_cents"] for period in body["periods"]] == ["82", "389"]
+    assert body["change"]["net_spending_cents"] == "307"

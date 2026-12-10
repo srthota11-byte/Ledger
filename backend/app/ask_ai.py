@@ -17,7 +17,32 @@ from app.models import Transaction
 MODEL = "qwen2.5:1.5b-instruct-q4_K_M"
 MODEL_DIGEST = "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b"
 DATE_TEXT = r"[0-9]{4}-[0-9]{2}-[0-9]{2}"
-DATES = re.compile(rf"(?<![\w-]){DATE_TEXT}(?![\w-])")
+DATE_TOKEN = rf"(?<![\w/-]){DATE_TEXT}(?![\w/-]|[.:][0-9])"
+EXPLICIT_RANGE = re.compile(
+    rf"(?:\bfrom\s+)?({DATE_TOKEN})\s+(?:to|through|[-–—])\s+({DATE_TOKEN})"
+    rf"|\bbetween\s+({DATE_TOKEN})\s+and\s+({DATE_TOKEN})"
+    rf"|\bstart(?:\s+date)?(?:\s*[:=]\s*|\s+)({DATE_TOKEN})\s*[.,;]?\s*"
+    rf"(?:and\s+)?\bend(?:\s+date)?(?:\s*[:=]\s*|\s+)({DATE_TOKEN})",
+    re.IGNORECASE,
+)
+INCLUSIVE = r"(?:,?\s*inclusive\b|\s*\(\s*inclusive\s*\))?"
+COMPARISON_LINK = re.compile(
+    rf"\s*{INCLUSIVE}\s*[,;]?\s*(?:with|and|against|versus|vs\.?)\s*",
+    re.IGNORECASE,
+)
+RANGE_END = re.compile(
+    rf"\s*{INCLUSIVE}\s*(?:by category\b)?\s*(?:in (?:my|the) ledger\b)?"
+    r"\s*(?:,?\s*please\b)?\s*[.?!]*",
+    re.IGNORECASE,
+)
+AMBIGUOUS_RANGE = re.compile(
+    r"\b(?:or|either|alternatively|instead|rather\s+than|maybe|perhaps|possibly|"
+    r"(?:could|might|may)\s+be|if|unless|depending\s+on|not\s+sure|"
+    r"(?:no|without|missing)\s+(?:(?:a|an|the)\s+)?(?:start|end|opening|closing)\s+date|"
+    r"(?:possible|candidate|tentative)\s+(?:start|end|opening|closing)\s+dates?|"
+    r"excluding|except)\b",
+    re.IGNORECASE,
+)
 
 Operation = Literal["category", "compare", "education", "clarify"]
 Topic = Literal[
@@ -231,6 +256,32 @@ class Question(StrictModel):
         return value.strip() if isinstance(value, str) else value
 
 
+def explicit_periods(question: str, compare: bool) -> list[DateRange] | None:
+    ranges = list(EXPLICIT_RANGE.finditer(question))
+    if len(ranges) != (2 if compare else 1) or AMBIGUOUS_RANGE.search(question):
+        return None
+    # Any ISO-looking date outside an explicit pair could be another endpoint.
+    if any(
+        not any(pair.start() <= token.start() < pair.end() for pair in ranges)
+        for token in re.finditer(DATE_TEXT, question)
+    ):
+        return None
+    if compare and not COMPARISON_LINK.fullmatch(question[ranges[0].end() : ranges[1].start()]):
+        return None
+    # A trailing date qualifier may change the bounds or add a competing period.
+    if not RANGE_END.fullmatch(question[ranges[-1].end() :]):
+        return None
+
+    periods = []
+    try:
+        for pair in ranges:
+            start, end = (endpoint for endpoint in pair.groups() if endpoint is not None)
+            periods.append(DateRange(start_date=start, end_date=end))
+    except ValidationError:
+        return None
+    return periods
+
+
 def plan_question(route: ModelRoute, question: str) -> Preset | dict:
     if route.topic is not None:
         title, message = EDUCATION[route.topic]
@@ -242,18 +293,18 @@ def plan_question(route: ModelRoute, question: str) -> Preset | dict:
             "general concept such as cash flow or compound interest.",
         }
     compare = route.operation == "compare"
-    dates = DATES.findall(question)
-    if len(dates) == (4 if compare else 2):
-        try:
-            first = DateRange(start_date=dates[0], end_date=dates[1])
-            second = DateRange(start_date=dates[2], end_date=dates[3]) if compare else None
-            return Preset(operation=route.operation, first=first, second=second)
-        except ValidationError:
-            pass
-    periods = "two start and end date pairs" if compare else "a start and end date"
+    ranges = explicit_periods(question, compare)
+    if ranges:
+        return Preset(
+            operation=route.operation, first=ranges[0], second=ranges[1] if compare else None
+        )
+    example = "from YYYY-MM-DD to YYYY-MM-DD"
+    if compare:
+        example += " with YYYY-MM-DD to YYYY-MM-DD"
     return {
         "kind": "clarification",
-        "message": f"Enter {periods} in YYYY-MM-DD order, or choose dates in a preset below.",
+        "message": f"Use {example} with one start and one end for each period, "
+        "or choose dates in a spending preset below.",
     }
 
 
