@@ -1,0 +1,12 @@
+# Verified historical false positives. Each entry covers only one specific finding.
+# Public tokenizer file SHA-256 checksums in the benchmark
+74a17eee478862af52a88befc747498528fb8faf:backend/benchmarks/router_lora.py:generic-api-key:42
+74a17eee478862af52a88befc747498528fb8faf:backend/benchmarks/router_lora.py:generic-api-key:43
+
+# Matching public tokenizer revision and SHA-256 checksums in the benchmark report
+66499b7c98221fa1b5c93ef440c17953e4bb2729:docs/ask-ai/router-lora-pilot.json:generic-api-key:4
+66499b7c98221fa1b5c93ef440c17953e4bb2729:docs/ask-ai/router-lora-pilot.json:generic-api-key:19
+66499b7c98221fa1b5c93ef440c17953e4bb2729:docs/ask-ai/router-lora-pilot.json:generic-api-key:20
+
+# Synthetic request idempotency key in an import validation test
+b248fb6504fb8a5504b8e6b0566509a9b22b6591:backend/tests/test_import_validation_responses.py:generic-api-key:44
