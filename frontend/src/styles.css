@@ -258,3 +258,25 @@ input[type="radio"] { width: 16px; min-height: 16px; accent-color: var(--green);
   .modal-actions { flex-wrap: wrap; }
   .review-form .modal-actions { display: grid; }
 }
+
+
+.ask-page { max-width: 920px; }
+.ask-panel { border-top: 1px solid var(--line); padding: var(--space-xl) 0; }
+.ask-panel h2, .ask-period h3 { margin: 0 0 var(--space-xs); }
+.ask-panel p { color: var(--muted); line-height: 1.55; }
+.ask-form { display: grid; justify-items: start; gap: var(--space-sm); }
+.ask-form textarea { width: 100%; resize: vertical; }
+.ask-form label, .ask-range legend { color: var(--muted); font-size: 14px; }
+.ask-form label { display: grid; gap: var(--space-xs); }
+.ask-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.ask-range { display: flex; flex-wrap: wrap; gap: var(--space-md); border: 0; margin: 0; padding: 0; }
+.ask-range legend { margin-bottom: var(--space-xs); }
+.ask-period { margin-top: var(--space-lg); }
+.ask-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(139px, 1fr)); gap: var(--space-md); margin: var(--space-md) 0; }
+.ask-figures dt { color: var(--muted); font-size: 14px; }
+.ask-figures dd { margin: var(--space-xs) 0 0; font-size: 18px; font-variant-numeric: tabular-nums; }
+.ask-table { overflow-x: auto; margin: var(--space-md) 0; }
+.ask-table table { width: 100%; border-collapse: collapse; }
+.ask-table caption { text-align: left; font-weight: 600; }
+.ask-table th, .ask-table td { padding: var(--space-xs) var(--space-sm); text-align: right; border-bottom: 1px solid var(--line); }
+.ask-table th:first-child { text-align: left; }

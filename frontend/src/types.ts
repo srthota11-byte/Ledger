@@ -84,3 +84,31 @@ export type ImportPreview = {
   errors: ImportRowError[]
   columns: string[]
 }
+
+
+export type SpendingOperation = 'category' | 'compare'
+export type SpendingRange = { start_date: string; end_date: string }
+
+type SpendingCents = {
+  expenses_cents: string
+  refunds_cents: string
+  refund_reversals_cents: string
+  net_spending_cents: string
+}
+
+export type SpendingPeriod = SpendingCents & {
+  range: SpendingRange
+  categories: Array<SpendingCents & { category: string }>
+  transfers_in_cents: string
+  transfers_out_cents: string
+  unresolved_credit_cents: string
+  unresolved_credit_count: number
+  excluded_activity_count: number
+}
+
+export type AskResult =
+  | { kind: 'ledger'; operation: SpendingOperation; periods: SpendingPeriod[];
+    change?: Pick<SpendingCents, 'expenses_cents' | 'net_spending_cents'> }
+  | { kind: 'education'; title: string; topic: string; message: string }
+  | { kind: 'clarification'; message: string }
+  | { kind: 'unavailable'; reason: 'runtime' | 'invalid_output'; message: string }
