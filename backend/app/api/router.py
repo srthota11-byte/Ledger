@@ -809,6 +809,7 @@ def build_router(database: Database) -> APIRouter:
                     amount_cents=cents,
                     category=category,
                     kind=kind,
+                    kind_confirmed=True,
                     account="Demo checking",
                 )
             )

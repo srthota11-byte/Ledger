@@ -2,7 +2,9 @@ import { useRef, useState } from 'react'
 import { Send } from 'lucide-react'
 
 import { api } from '../lib/api'
+import { formatExactCents as money } from '../lib/money'
 import type { AskResult, SpendingOperation, SpendingPeriod, SpendingRange } from '../types'
+import { BudgetDraft } from './BudgetDraft'
 
 const EMPTY_RANGE = { start_date: '', end_date: '' }
 const STARTERS = [
@@ -10,12 +12,6 @@ const STARTERS = [
   ['Compare two periods', 'Compare spending from YYYY-MM-DD to YYYY-MM-DD with YYYY-MM-DD to YYYY-MM-DD'],
   ['What is compound interest?', 'What is compound interest?'],
 ] as const
-
-function money(cents: string) {
-  const exact = BigInt(cents)
-  const absolute = exact < 0n ? -exact : exact
-  return `${exact < 0n ? '-' : ''}$${(absolute / 100n).toLocaleString('en-US')}.${String(absolute % 100n).padStart(2, '0')}`
-}
 
 function RangeFields({ label, range, change, prefix = '' }: {
   label: string
@@ -150,5 +146,6 @@ export function AskAIPage() {
         <button type="submit" className="button secondary" disabled={busy !== null}>Run preset query</button>
       </form>
     </section>
+    <BudgetDraft/>
   </div>
 }

@@ -1,4 +1,5 @@
 import json
+from datetime import date
 from unittest.mock import Mock
 
 import pytest
@@ -53,6 +54,112 @@ def preset(client, operation="category", first=FIRST, second=None):
             "second": second,
         },
     )
+
+
+def test_budget_baseline_filters_confirmed_expenses_and_preserves_activity(ledger):
+    client, adapter, db = ledger
+    add(client, "2024-01-31", -999, "expense")
+    add(client, "2024-02-01", -1234, "expense")
+    add(client, "2024-02-29", -67, "expense")
+    add(client, "2024-03-01", -999, "expense")
+    unconfirmed = add(client, "2024-02-08", -600, "expense")
+    with db.engine.begin() as conn:
+        conn.execute(
+            text("UPDATE transactions SET kind_confirmed=0 WHERE id=:id"),
+            {"id": unconfirmed},
+        )
+    for kind, cents in [
+        ("refund", 250), ("refund", -11), ("transfer", 370), ("transfer", -311),
+        ("needs_review", 900), ("income", 200000),
+    ]:
+        add(client, "2024-02-10", cents, kind)
+
+    response = client.post("/api/ask-ai/budget/baseline", json={"month": "2024-02"})
+    assert response.status_code == 200
+    assert response.headers["Cache-Control"] == "no-store"
+    assert "Fictional private" not in response.text
+    result = response.json()
+    assert result["range"] == {"start_date": "2024-02-01", "end_date": "2024-02-29"}
+    assert result["categories"] == [{
+        "category": "Fictional food", "expenses_cents": "1301", "refunds_cents": "250",
+        "refund_reversals_cents": "11", "net_spending_cents": "1062",
+    }]
+    assert result["unconfirmed_expenses_cents"] == "600"
+    assert result["unconfirmed_expense_count"] == 1
+    assert result["unresolved_credit_cents"] == "900"
+    assert result["unresolved_credit_count"] == 1
+    assert result["transfers_in_cents"] == "370"
+    assert result["transfers_out_cents"] == "311"
+
+    empty = client.post("/api/ask-ai/budget/baseline", json={"month": "2024-04"}).json()
+    assert empty["categories"] == []
+    assert empty["expenses_cents"] == "0"
+
+    def reject_sql(*args):
+        pytest.fail("Invalid baseline month must be rejected before SQL")
+
+    event.listen(db.engine, "before_cursor_execute", reject_sql)
+    try:
+        for month in ("2024-2", "2024-13", "0000-02", date.today().isoformat()[:7], "9999-12"):
+            invalid = client.post("/api/ask-ai/budget/baseline", json={"month": month})
+            assert invalid.status_code == 422
+    finally:
+        event.remove(db.engine, "before_cursor_execute", reject_sql)
+    adapter.route.assert_not_called()
+
+
+def test_budget_calculation_is_exact_and_moves_dining_to_savings_without_sql(ledger):
+    client, adapter, db = ledger
+    payload = {
+        "income_cents": "900719925474099302",
+        "target_savings_cents": "900719925474099201",
+        "limits": [{"category": "Dining", "limit_cents": "108"}],
+        "scenario": {"category": "Dining", "move_cents": "19"},
+    }
+
+    def reject_sql(*args):
+        pytest.fail("Budget calculation must never access the database")
+
+    event.listen(db.engine, "before_cursor_execute", reject_sql)
+    try:
+        response = client.post("/api/ask-ai/budget/calculate", json=payload)
+        assert response.status_code == 200, response.text
+        assert response.headers["Cache-Control"] == "no-store"
+        base, scenario = (response.json()[key] for key in ("base", "scenario"))
+        assert base["spending_cents"] == "108"
+        assert scenario["spending_cents"] == "89"
+        assert scenario["limits"] == [{"category": "Dining", "limit_cents": "89"}]
+        assert scenario["savings_cents"] == "900719925474099220"
+        assert base["allocated_cents"] == scenario["allocated_cents"] == "900719925474099309"
+        assert base["remaining_cents"] == scenario["remaining_cents"] == "-7"
+
+        empty = client.post("/api/ask-ai/budget/calculate", json={
+            **payload, "limits": [], "scenario": None,
+        }).json()
+        assert empty["base"]["remaining_cents"] == "101"
+        assert empty["scenario"] is None
+        for override in (
+            {"target_savings_cents": "-1"},
+            {"income_cents": 100},
+            {"scenario": {"category": "Dining", "move_cents": "109"}},
+            {"scenario": {"category": "Other", "move_cents": "19"}},
+            {"limits": [*payload["limits"], {"category": "dining", "limit_cents": "19"}]},
+        ):
+            response = client.post("/api/ask-ai/budget/calculate", json={**payload, **override})
+            assert response.status_code == 422
+    finally:
+        event.remove(db.engine, "before_cursor_execute", reject_sql)
+    adapter.route.assert_not_called()
+
+
+def test_fictional_demo_expenses_are_available_for_a_budget_baseline(ledger):
+    client, adapter, _ = ledger
+    assert client.post("/api/demo").status_code == 201
+    response = client.post("/api/ask-ai/budget/baseline", json={"month": "2026-11"})
+    assert response.status_code == 200
+    assert response.json()["unconfirmed_expense_count"] == 0
+    assert response.json()["expenses_cents"] == "23805"
+    adapter.route.assert_not_called()
 
 
 def test_category_totals_reconcile_across_refund_only_category_and_date_boundaries(ledger):

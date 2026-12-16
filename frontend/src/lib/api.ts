@@ -1,5 +1,8 @@
 import type {
   AskResult,
+  BudgetBaseline,
+  BudgetComparison,
+  BudgetInput,
   SpendingOperation,
   SpendingRange,
   Dashboard,
@@ -57,6 +60,12 @@ async function apiError(response: Response) {
 }
 
 export const api = {
+  budgetBaseline: (month: string) => request<BudgetBaseline>('/ask-ai/budget/baseline', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ month }),
+  }),
+  calculateBudget: (draft: BudgetInput) => request<BudgetComparison>('/ask-ai/budget/calculate', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(draft),
+  }),
   askQuestion: (question: string) => request<AskResult>('/ask-ai/question', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question }),
   }),

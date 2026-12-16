@@ -106,6 +106,31 @@ export type SpendingPeriod = SpendingCents & {
   excluded_activity_count: number
 }
 
+export type BudgetBaseline = SpendingPeriod & {
+  unconfirmed_expenses_cents: string
+  unconfirmed_expense_count: number
+}
+
+type BudgetLimit = { category: string; limit_cents: string }
+
+export type BudgetInput = {
+  income_cents: string
+  target_savings_cents: string
+  limits: BudgetLimit[]
+  scenario: { category: string; move_cents: string } | null
+}
+
+type BudgetTotals = {
+  income_cents: string
+  spending_cents: string
+  savings_cents: string
+  allocated_cents: string
+  remaining_cents: string
+  limits: BudgetLimit[]
+}
+
+export type BudgetComparison = { base: BudgetTotals; scenario: BudgetTotals | null }
+
 export type AskResult =
   | { kind: 'ledger'; operation: SpendingOperation; periods: SpendingPeriod[];
     change?: Pick<SpendingCents, 'expenses_cents' | 'net_spending_cents'> }

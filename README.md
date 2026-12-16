@@ -91,6 +91,14 @@ For free-text questions, run Ollama locally with cloud features disabled and pul
 
 Ask AI reports expenses, refunds, refund reversals, transfers, and unresolved credits separately. Net spending is expenses minus refunds plus refund reversals, including when a period or category has a negative net amount. See the [Phase 1 evaluation results](docs/ASK-AI-PHASE1-RESULTS.md) for the measured routing limitations.
 
+### Monthly budget draft
+
+In **Ask AI**, load a completed calendar month under **Monthly budget draft**. Suggested limits use explicitly confirmed expenses before refunds. The baseline shows refunds, refund reversals, transfers, unresolved credits, and unconfirmed expenses separately. If the baseline has no confirmed expenses, add categories to start from scratch.
+
+Enter monthly take-home income and target savings, edit the category limits, and select **Calculate budget**. To compare a scenario, choose a category and an amount to move from its limit to savings, then calculate again. Both columns show income, spending, savings, total allocated, and the amount unallocated or over budget. Moving money to savings leaves total allocated and the budget balance unchanged.
+
+The draft works without Ollama. Ledger calculates in integer cents and keeps edits in memory while the Ask AI page is open.
+
 ## Test and verify
 
 ```bash

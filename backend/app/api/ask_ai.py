@@ -10,6 +10,7 @@ from app.ask_ai import (
     plan_question,
     run_preset,
 )
+from app.budget import BaselineMonth, BudgetDraft, calculate_draft, read_baseline
 from app.database import Database
 
 
@@ -44,5 +45,16 @@ def build_ask_router(database: Database, adapter: AskAdapter) -> APIRouter:
         response.headers["Cache-Control"] = "no-store"
         with database.session_factory() as session:
             return run_preset(session, payload)
+
+    @router.post("/budget/baseline")
+    def budget_baseline(payload: BaselineMonth, response: Response):
+        response.headers["Cache-Control"] = "no-store"
+        with database.session_factory() as session:
+            return read_baseline(session, payload)
+
+    @router.post("/budget/calculate")
+    def budget_calculate(payload: BudgetDraft, response: Response):
+        response.headers["Cache-Control"] = "no-store"
+        return calculate_draft(payload)
 
     return router

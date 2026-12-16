@@ -280,3 +280,10 @@ input[type="radio"] { width: 16px; min-height: 16px; accent-color: var(--green);
 .ask-table caption { text-align: left; font-weight: 600; }
 .ask-table th, .ask-table td { padding: var(--space-xs) var(--space-sm); text-align: right; border-bottom: 1px solid var(--line); }
 .ask-table th:first-child { text-align: left; }
+.budget-editor { margin-top: var(--space-lg); }
+.budget-limits { display: grid; gap: var(--space-sm); }
+.budget-limits p { margin: 0; }
+.budget-limit { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-xs) var(--space-sm); }
+.budget-limit span { color: var(--muted); padding-bottom: var(--space-xs); font-size: 14px; }
+.budget-limit input { max-width: 100%; }
+.budget-comparison td { font-variant-numeric: tabular-nums; }
