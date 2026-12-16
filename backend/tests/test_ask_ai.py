@@ -288,6 +288,25 @@ def test_wire_totals_survive_javascript_integer_limits(ledger):
             "category",
             "Show spending from 2026-11-01 to 2026-11-30 but excluding the final day.",
         ),
+        ("category", "Exclude the period from 2026-11-01 to 2026-11-30"),
+        ("category", "Don’t show spending from 2026-11-01 to 2026-11-30"),
+        ("category", "Show spending outside the period from 2026-11-01 to 2026-11-30."),
+        ("category", "Leave out spending between 2026-11-01 and 2026-11-30."),
+        (
+            "category",
+            "Provided the import is complete, show spending from 2026-11-01 to 2026-11-30.",
+        ),
+        ("category", "The statement spans from 2026-11-01 to 2026-11-30."),
+        ("category", "How much did I spend on condition that 2026-11-01 to 2026-11-30?"),
+        ("category", "Show appointment availability from 2026-11-01 to 2026-11-30."),
+        (
+            "compare",
+            "Compare spending outside 2026-11-01 to 2026-11-30 with 2026-12-01 to 2026-12-07.",
+        ),
+        (
+            "compare",
+            "Do not compare spending from 2026-11-01 to 2026-11-30 with 2026-12-01 to 2026-12-07.",
+        ),
         (
             "category",
             "Show spending. Missing the end date. Start dates are 2026-11-01 to 2026-11-30.",
@@ -343,6 +362,9 @@ def test_ambiguous_or_incomplete_endpoints_never_read_ledger(ledger, operation, 
         "Show spending with start date: 2026-11-01, end date: 2026-11-30.",
         "Show spending with start date: 2026-11-01. End date: 2026-11-30.",
         "Show spending from 2026-11-01 to 2026-11-30 (inclusive) by category.",
+        "Can you show me my spending within the period from 2026-11-01 to 2026-11-30?",
+        "How much did I spend on Fictional Supplies from 2026-11-01 to 2026-11-30?",
+        "Break down my expenses and refunds during 2026-11-01 through 2026-11-30.",
     ],
 )
 def test_supported_explicit_single_ranges_include_both_dates(ledger, question):
@@ -367,6 +389,7 @@ def test_supported_explicit_single_ranges_include_both_dates(ledger, question):
         "Compare spending from 2026-12-01 to 2026-12-07 with 2026-11-01 to 2026-11-30",
         "Compare between 2026-12-01 and 2026-12-07 versus from 2026-11-01 through 2026-11-30.",
         "Compare start=2026-12-01, end=2026-12-07 with start=2026-11-01, end=2026-11-30.",
+        "What changed between 2026-12-01 to 2026-12-07 and 2026-11-01 to 2026-11-30 in the ledger?",
     ],
 )
 def test_comparisons_preserve_requested_period_order_and_inclusive_bounds(ledger, question):

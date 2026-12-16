@@ -85,7 +85,7 @@ For spreadsheet safety, Ledger prefixes a risky description, category, account, 
 
 ## Ask AI
 
-Open **Ask AI** to see spending by category, compare two periods, or ask about one of the supported general concepts. Use `from YYYY-MM-DD to YYYY-MM-DD` for one inclusive period and join two ranges with `with` for a comparison. Use **Spending presets** to select dates when a question has alternatives or a missing endpoint. Presets query the local database directly and work without a model.
+Open **Ask AI** to see spending by category, compare two periods, or ask about one of the supported general concepts. Use `from YYYY-MM-DD to YYYY-MM-DD` for one inclusive period and join two ranges with `with` for a comparison. Ask directly for spending within those dates. Use **Spending presets** for wording that excludes dates, makes them conditional, gives alternatives, or leaves an endpoint open. Presets query the local database directly and work without a model.
 
 For free-text questions, run Ollama locally with cloud features disabled and pull `qwen2.5:1.5b-instruct-q4_K_M`. Ledger connects to `127.0.0.1:11434` by default and checks the exact model manifest. Set `LEDGER_OLLAMA_PORT` before starting the backend to use a different local port. Ledger sends the question, routing instructions, and schema to Ollama. It calculates answers from SQLite and never sends ledger rows or balances to the model.
 

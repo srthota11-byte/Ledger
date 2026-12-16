@@ -35,12 +35,32 @@ RANGE_END = re.compile(
     r"\s*(?:,?\s*please\b)?\s*[.?!]*",
     re.IGNORECASE,
 )
+SPENDING_SUBJECT = (
+    r"(?:my\s+)?(?:(?:net|total|category)\s+)?"
+    r"(?:spending|expenses(?:\s+and\s+refunds)?|purchases)(?:\s+by\s+category)?"
+)
+POLITE_REQUEST = r"\s*(?:(?:can|could|would)\s+you\s+)?(?:please\s+)?"
+RANGE_INTRO = r"(?:\s+(?:for|during|in|within|over|with)(?:\s+the\s+period)?)?\s*:?\s*"
+CATEGORY_REQUEST = re.compile(
+    rf"{POLITE_REQUEST}(?:"
+    rf"(?:(?:show(?:\s+me)?|list|summarize|break\s+down|give\s+me)\s+)?{SPENDING_SUBJECT}"
+    r"|(?:how much did I spend|what did I spend)"
+    r"(?:\s+by\s+category|\s+on\s+[a-z]+(?:[ -][a-z]+){0,3})?"
+    rf"){RANGE_INTRO}",
+    re.IGNORECASE,
+)
+COMPARISON_REQUEST = re.compile(
+    rf"{POLITE_REQUEST}(?:(?:compare|contrast)(?:\s+{SPENDING_SUBJECT})?"
+    rf"|what\s+changed(?:\s+between)?){RANGE_INTRO}",
+    re.IGNORECASE,
+)
 AMBIGUOUS_RANGE = re.compile(
     r"\b(?:or|either|alternatively|instead|rather\s+than|maybe|perhaps|possibly|"
     r"(?:could|might|may)\s+be|if|unless|depending\s+on|not\s+sure|"
     r"(?:no|without|missing)\s+(?:(?:a|an|the)\s+)?(?:start|end|opening|closing)\s+date|"
     r"(?:possible|candidate|tentative)\s+(?:start|end|opening|closing)\s+dates?|"
-    r"excluding|except)\b",
+    r"exclude|excluding|except|omit|outside|before|after|not|without|provided|assuming|"
+    r"subject\s+to|in\s+case|on\s+condition|contingent|only\s+when)\b",
     re.IGNORECASE,
 )
 
@@ -260,6 +280,10 @@ def explicit_periods(question: str, compare: bool) -> list[DateRange] | None:
     ranges = list(EXPLICIT_RANGE.finditer(question))
     if len(ranges) != (2 if compare else 1) or AMBIGUOUS_RANGE.search(question):
         return None
+    # A spending route from the model is insufficient. The question must request the ranges.
+    request_pattern = COMPARISON_REQUEST if compare else CATEGORY_REQUEST
+    if not request_pattern.fullmatch(question[: ranges[0].start()]):
+        return None
     # Any ISO-looking date outside an explicit pair could be another endpoint.
     if any(
         not any(pair.start() <= token.start() < pair.end() for pair in ranges)
@@ -303,8 +327,7 @@ def plan_question(route: ModelRoute, question: str) -> Preset | dict:
         example += " with YYYY-MM-DD to YYYY-MM-DD"
     return {
         "kind": "clarification",
-        "message": f"Use {example} with one start and one end for each period, "
-        "or choose dates in a spending preset below.",
+        "message": f"Ask to see spending {example}, or choose dates in a spending preset below.",
     }
 
 
