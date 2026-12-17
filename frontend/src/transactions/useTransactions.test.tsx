@@ -11,7 +11,7 @@ afterEach(() => { cleanup(); vi.restoreAllMocks() })
 describe('transaction query results', () => {
   it('keeps all applied fields on paging and refresh, then clamps an out-of-range page', async () => {
     const fetch = vi.spyOn(api, 'transactions').mockResolvedValue(initial)
-    const { result } = renderHook(() => useTransactions(initial, ''))
+    const { result } = renderHook(() => useTransactions(api.transactions, initial, ''))
     await waitFor(() => expect(result.current.pending).toBe(false))
     const query = { ...defaultQuery, search: 'Cafe', category: 'Other', needs_review: 'true', start_date: '2026-01-01', end_date: '2026-12-31', sort: 'amount_asc', page: 2 }
     fetch.mockResolvedValue({ ...initial, page: 2 })
@@ -28,7 +28,7 @@ describe('transaction query results', () => {
 
   it('retains successful results on failure and ignores a late older response', async () => {
     const fetch = vi.spyOn(api, 'transactions').mockResolvedValue(initial)
-    const { result } = renderHook(() => useTransactions(initial, ''))
+    const { result } = renderHook(() => useTransactions(api.transactions, initial, ''))
     await waitFor(() => expect(result.current.pending).toBe(false))
     let finishOld!: (value: TransactionPage) => void
     fetch.mockReturnValueOnce(new Promise(resolve => { finishOld = resolve }))

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { api } from '../lib/api'
 import type { TransactionPage } from '../types'
 
 export type TransactionQuery = {
@@ -17,7 +16,9 @@ export const defaultQuery: TransactionQuery = {
   search: '', category: '', needs_review: '', start_date: '', end_date: '', sort: 'date_desc', page: 1,
 }
 
-export function useTransactions(initialPage: TransactionPage, initialCategory: string, initialFilters: Partial<TransactionQuery> = {}) {
+export type FetchTransactions = (query?: string) => Promise<TransactionPage>
+
+export function useTransactions(fetchTransactions: FetchTransactions, initialPage: TransactionPage, initialCategory: string, initialFilters: Partial<TransactionQuery> = {}) {
   const { needs_review = '', start_date = '', end_date = '' } = initialFilters
   const initialQuery = { ...defaultQuery, category: initialCategory, needs_review, start_date, end_date }
   const [result, setResult] = useState({
@@ -34,7 +35,7 @@ export function useTransactions(initialPage: TransactionPage, initialCategory: s
     requested.current = query
     setPending(true); setError('')
     try {
-      const fetchPage = (active: TransactionQuery) => api.transactions(new URLSearchParams(
+      const fetchPage = (active: TransactionQuery) => fetchTransactions(new URLSearchParams(
         Object.entries(active).filter(([, value]) => value !== '').map(([key, value]) => [key, String(value)]),
       ).toString())
       let data = await fetchPage(query)
@@ -52,7 +53,7 @@ export function useTransactions(initialPage: TransactionPage, initialCategory: s
     } finally {
       if (requestVersion === version.current) setPending(false)
     }
-  }, [])
+  }, [fetchTransactions])
 
   useEffect(() => {
     const generation = version

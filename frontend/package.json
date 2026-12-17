@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:demo": "tsc -b && vite build --mode demo",
     "lint": "eslint .",
     "test": "NODE_OPTIONS=--disable-warning=ExperimentalWarning vitest run"
   },

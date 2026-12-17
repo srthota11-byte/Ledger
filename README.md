@@ -4,7 +4,7 @@ Ledger is a local-first personal finance app for understanding where money went 
 
 The project is designed as both a useful personal tool and a readable full-stack engineering portfolio project. It uses no paid API, bank aggregator, analytics tracker, or cloud service.
 
-**Start here:** [Run locally](#run-locally) · [Five-minute fictional walkthrough](docs/WALKTHROUGH.md) · [Architecture and trade-offs](docs/ARCHITECTURE.md)
+**Start here:** [Browser demo build](#browser-demo-build) · [Run locally](#run-locally) · [Five-minute fictional walkthrough](docs/WALKTHROUGH.md) · [Architecture and trade-offs](docs/ARCHITECTURE.md)
 
 ![Redesigned Ledger Overview with fictional data: visible All time range, $950.00 net cash flow, and a separate $1,200.00 credit awaiting classification.](docs/images/overview-desktop.webp)
 
@@ -90,6 +90,19 @@ Open **Ask AI** to see spending by category, compare two periods, or ask about o
 For free-text questions, run Ollama locally with cloud features disabled and pull `qwen2.5:1.5b-instruct-q4_K_M`. Ledger connects to `127.0.0.1:11434` by default and checks the exact model manifest. Set `LEDGER_OLLAMA_PORT` before starting the backend to use a different local port. Ledger sends the question, routing instructions, and schema to Ollama. It calculates answers from SQLite and never sends ledger rows or balances to the model.
 
 Ask AI reports expenses, refunds, refund reversals, transfers, and unresolved credits separately. Net spending is expenses minus refunds plus refund reversals, including when a period or category has a negative net amount. See the [Phase 1 evaluation results](docs/ASK-AI-PHASE1-RESULTS.md) for the measured routing limitations.
+
+## Browser demo build
+
+The static demo opens on Overview with 34 fictional transactions across October and November 2026. Choose **Inspect transactions** to search, filter, and sort the records. Then choose **Compare periods** and run the prefilled preset to see the change in net spending. The other preset breaks spending down by category within one inclusive date range. **How it works** describes the local app and links to the experimental LoRA evaluation.
+
+```bash
+cd frontend
+npm ci
+npm run build:demo
+npx vite preview
+```
+
+For Vercel, use `frontend` as the Root Directory. Its [project configuration](frontend/vercel.json) builds with `npm run build:demo` and serves `dist`. The demo reads its bundled fixture and computes presets in the browser. The regular local build remains `npm run build`.
 
 ## Test and verify
 

@@ -26,7 +26,7 @@ it('shows backend dates and separate totals when Ollama is unavailable and a pre
       }],
     }],
   })
-  render(<AskAIPage/>)
+  render(<AskAIPage askQuestion={api.askQuestion} askPreset={api.askPreset}/>)
   fireEvent.click(screen.getByRole('button', { name: 'Spending by category' }))
   expect((screen.getByLabelText('Question') as HTMLTextAreaElement).value).toContain('YYYY-MM-DD')
   fireEvent.click(screen.getByRole('button', { name: 'Ask local AI' }))
@@ -52,7 +52,7 @@ it('labels general education separately and offers a comparison starter', async 
     kind: 'education', topic: 'compound_interest', title: 'Compound interest',
     message: 'Interest can accrue on earlier interest.',
   })
-  render(<AskAIPage/>)
+  render(<AskAIPage askQuestion={api.askQuestion} askPreset={api.askPreset}/>)
   fireEvent.click(screen.getByRole('button', { name: 'Compare two periods' }))
   expect((screen.getByLabelText('Question') as HTMLTextAreaElement).value).toContain('Compare')
   fireEvent.click(screen.getByRole('button', { name: 'What is compound interest?' }))

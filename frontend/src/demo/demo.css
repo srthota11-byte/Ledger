@@ -1,0 +1,20 @@
+.demo-shell .fictional-label {
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: 4px;
+  background: var(--color-soft);
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+}
+.demo-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--line);
+}
+.demo-next p { margin: 0; color: var(--muted); }
+.demo-examples details { padding: var(--space-sm) 0; border-top: 1px solid var(--line); }
+.demo-examples summary { cursor: pointer; font-weight: 600; }

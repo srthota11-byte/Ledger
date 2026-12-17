@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react'
 import { Send } from 'lucide-react'
 
-import { api } from '../lib/api'
 import type { AskResult, SpendingOperation, SpendingPeriod, SpendingRange } from '../types'
 
 const EMPTY_RANGE = { start_date: '', end_date: '' }
@@ -89,18 +88,24 @@ function Answer({ result }: { result: AskResult }) {
   </section>
 }
 
-export function AskAIPage() {
+type AskAIProps = {
+  askQuestion?: (question: string) => Promise<AskResult>
+  askPreset: (operation: SpendingOperation, first: SpendingRange, second?: SpendingRange) => Promise<AskResult>
+  comparison?: [SpendingRange, SpendingRange]
+}
+
+export function AskAIPage({ askQuestion, askPreset, comparison }: AskAIProps) {
   const [question, setQuestion] = useState('')
-  const [operation, setOperation] = useState<SpendingOperation>('category')
-  const [first, setFirst] = useState(EMPTY_RANGE)
-  const [second, setSecond] = useState(EMPTY_RANGE)
+  const [operation, setOperation] = useState<SpendingOperation>(comparison ? 'compare' : 'category')
+  const [first, setFirst] = useState(comparison?.[0] ?? EMPTY_RANGE)
+  const [second, setSecond] = useState(comparison?.[1] ?? EMPTY_RANGE)
   const [busy, setBusy] = useState<'question' | 'preset' | null>(null)
   const [result, setResult] = useState<AskResult | null>(null)
   const [error, setError] = useState('')
   const input = useRef<HTMLTextAreaElement>(null)
 
   const run = async (mode: 'question' | 'preset') => {
-    if (busy) return
+    if (busy || (mode === 'question' && !askQuestion)) return
     setError('')
     setResult(null)
     if (mode === 'preset' && (first.start_date > first.end_date
@@ -110,19 +115,19 @@ export function AskAIPage() {
     }
     setBusy(mode)
     try {
-      setResult(mode === 'question'
-        ? await api.askQuestion(question.trim())
-        : await api.askPreset(operation, first, operation === 'compare' ? second : undefined))
+      setResult(mode === 'question' && askQuestion
+        ? await askQuestion(question.trim())
+        : await askPreset(operation, first, operation === 'compare' ? second : undefined))
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Could not reach the local Ledger API.')
+      setError(cause instanceof Error ? cause.message : askQuestion ? 'Could not reach the local Ledger API.' : 'Could not calculate the preset.')
     } finally {
       setBusy(null)
     }
   }
 
   return <div className="page-stack ask-page">
-    <header className="page-heading"><div><h1>Ask AI</h1><p>Ask about your spending or learn a financial concept. Only your question is sent to the local model.</p></div></header>
-    <section className="panel ask-panel" aria-label="Ask a question">
+    <header className="page-heading"><div><h1>Ask AI</h1><p>{askQuestion ? 'Ask about your spending or learn a financial concept. Only your question is sent to the local model.' : 'Compare spending using the fictional transactions bundled with this demo.'}</p></div></header>
+    {askQuestion && <section className="panel ask-panel" aria-label="Ask a question">
       <form className="ask-form" onSubmit={event => { event.preventDefault(); void run('question') }}>
         <label htmlFor="ask-question">Question</label>
         <textarea id="ask-question" ref={input} value={question} required maxLength={500} rows={3}
@@ -133,13 +138,13 @@ export function AskAIPage() {
           onClick={() => { setQuestion(example); input.current?.focus() }}>{label}</button>)}</div>
         <button className="button primary" disabled={busy !== null || !question.trim()}><Send size={16}/>Ask local AI</button>
       </form>
-    </section>
+    </section>}
     {busy && <p role="status">{busy === 'question' ? 'Checking the question with local AI…' : 'Calculating from Ledger…'}</p>}
     {error && <p className="form-error" role="alert">{error}</p>}
-    {result && <Answer result={result}/>}
+    {askQuestion && result && <Answer result={result}/>}
     <section className="panel ask-panel" aria-labelledby="ask-presets">
       <h2 id="ask-presets">Spending presets</h2>
-      <p>Choose dates to query Ledger directly. Presets work without Ollama.</p>
+      <p>{askQuestion ? 'Choose dates to query Ledger directly. Presets work without Ollama.' : 'Use the two complete months below or choose inclusive dates to run a different query.'}</p>
       <form className="ask-form" onSubmit={event => { event.preventDefault(); void run('preset') }}>
         <label>Query<select value={operation} disabled={busy !== null}
           onChange={event => setOperation(event.target.value === 'compare' ? 'compare' : 'category')}>
@@ -150,5 +155,6 @@ export function AskAIPage() {
         <button type="submit" className="button secondary" disabled={busy !== null}>Run preset query</button>
       </form>
     </section>
+    {!askQuestion && result && <Answer result={result}/>}
   </div>
 }

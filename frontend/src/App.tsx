@@ -1,24 +1,25 @@
-import { FormEvent, type ReactNode, useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   AlertTriangle, BarChart3, CalendarClock,
-  CheckCircle2, ChevronLeft, ChevronRight, CircleDollarSign, LayoutDashboard,
-  Menu, MessageSquareText, Moon, Plus, Search, Settings, ShieldCheck, Sparkles,
+  CheckCircle2, CircleDollarSign, LayoutDashboard,
+  Menu, MessageSquareText, Moon, Settings, ShieldCheck, Sparkles,
   Sun, Upload, WalletCards, X,
 } from 'lucide-react'
-import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 
 import { AskAIPage } from './ask-ai/AskAIPage'
 import { ImportModal as CsvImportModal } from './import/ImportModal'
 import { DashboardControls } from './dashboard/DashboardControls'
+import { Overview } from './dashboard/Overview'
 import { useDashboard } from './dashboard/useDashboard'
 import { InsightsPage } from './insights/InsightsPage'
 import { api } from './lib/api'
 import { formatCents } from './lib/money'
 import { useDialog } from './lib/useDialog'
 import { SettingsPage } from './settings/SettingsPage'
-import { defaultQuery, useTransactions } from './transactions/useTransactions'
+import { TransactionEditor } from './transactions/TransactionEditor'
+import { TransactionsView, type TransactionsPageProps } from './transactions/TransactionsView'
 import type { TransactionQuery } from './transactions/useTransactions'
-import type { Dashboard, Duplicate, MerchantRule, Recurring, Transaction, TransactionPage } from './types'
+import type { Dashboard, Duplicate, MerchantRule, Recurring, TransactionPage } from './types'
 
 type PageName = 'overview' | 'transactions' | 'analytics' | 'recurring' | 'alerts' | 'settings' | 'ask-ai'
 type Notice = { tone: 'success' | 'error'; message: string } | null
@@ -39,22 +40,6 @@ const NAV_ITEMS: Array<{ id: PageName; label: string; icon: typeof LayoutDashboa
   { id: 'settings', label: 'Settings', icon: Settings },
 ]
 
-function monthLabel(value: string) {
-  return new Intl.DateTimeFormat('en-US', { month: 'short' }).format(new Date(`${value}-02T12:00:00`))
-}
-
-function dateLabel(value: string) {
-  return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(`${value}T12:00:00`))
-}
-
-function categoryTone(category: string) {
-  const tones: Record<string, string> = {
-    Groceries: 'sage', Subscriptions: 'gold', Income: 'green', Education: 'blue',
-    Utilities: 'rust', 'Food and dining': 'rose', Shopping: 'violet',
-  }
-  return tones[category] ?? 'slate'
-}
-
 function EmptyLedger({ onDemo, onImport }: { onDemo: () => void; onImport: () => void }) {
   return <section className="empty-ledger">
     <div className="empty-orbit"><WalletCards size={30} /><span /><span /></div>
@@ -68,111 +53,8 @@ function EmptyLedger({ onDemo, onImport }: { onDemo: () => void; onImport: () =>
   </section>
 }
 
-function MetricCard({ label, cents, type, note }: { label: string; cents: number; type: 'income' | 'expense' | 'net'; note: string }) {
-  return <article className={`metric-card ${type}`}>
-    <div className="metric-top"><span>{label}</span></div>
-    <strong>{formatCents(cents)}</strong>
-    <small>{note}</small>
-  </article>
-}
-
-function TransactionRow({ transaction, onEdit }: { transaction: Transaction; onEdit?: (transaction: Transaction) => void }) {
-  return <div className="transaction-row">
-    <div className="transaction-main">
-      <strong>{transaction.description}</strong>
-      <span>{dateLabel(transaction.date)} / {transaction.account || 'No account'}</span>
-      {transaction.needs_review && <span className="review-label">Needs review</span>}
-    </div>
-    <span className={`category-chip ${categoryTone(transaction.category)}`}>{transaction.category}</span>
-    <div className="amount-cell"><strong className={transaction.amount_cents > 0 ? 'money positive' : 'money'}>{formatCents(transaction.amount_cents)}</strong><span>{transaction.kind.replace('_', ' ')}</span></div>
-    {onEdit && <button className="text-button edit-transaction" aria-label={`Edit ${transaction.description}`} onClick={() => onEdit(transaction)}>Edit</button>}
-  </div>
-}
-
-function Overview({ data, onNavigate, children }: { data: Dashboard; onNavigate: (page: PageName) => void; children?: ReactNode }) {
-  const chartData = data.monthly_spending.map(item => ({ ...item, label: monthLabel(item.month), amount: item.amount_cents / 100 }))
-  return <div className="page-stack">
-    <section className="metric-grid">
-      <MetricCard label="Net cash flow" cents={data.net_cash_flow_cents} type="net" note={data.net_cash_flow_cents >= 0 ? 'You kept more than you spent' : 'Expenses exceeded income'} />
-      <MetricCard label="Income" cents={data.income_cents} type="income" note="Money coming in" />
-      <MetricCard label="Expenses" cents={data.expense_cents} type="expense" note="After recorded refunds" />
-    </section>
-    {children}
-    <section className="dashboard-grid">
-      <article className="panel trend-panel">
-        <div className="panel-heading"><div><h3>Monthly spending</h3></div><span className="panel-kicker">{formatCents(data.expense_cents, true)} total</span></div>
-        <div className="chart-wrap"><ResponsiveContainer width="100%" height="100%"><AreaChart data={chartData} margin={{ top: 14, right: 6, left: 0, bottom: 0 }}><CartesianGrid strokeDasharray="3 5" vertical={false} stroke="var(--line)"/><XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: 'var(--muted)', fontSize: 16 }}/><YAxis axisLine={false} tickLine={false} tickFormatter={value => `$${value}`} tick={{ fill: 'var(--muted)', fontSize: 16 }}/><Tooltip formatter={(value) => formatCents(Number(value) * 100)} contentStyle={{ border: '1px solid var(--line)', borderRadius: 12, boxShadow: 'var(--shadow)' }}/><Area type="monotone" dataKey="amount" stroke="var(--green)" strokeWidth={2.5} fill="none" /></AreaChart></ResponsiveContainer></div>
-      </article>
-      <article className="panel category-panel">
-        <div className="panel-heading"><div><h3>By category</h3></div></div>
-        <div className="category-legend" aria-label="Spending by category">{data.spending_by_category.map((item, index) => <div key={item.category}><i style={{ background: COLORS[index % COLORS.length] }} /><span>{item.category}</span><strong>{formatCents(item.amount_cents)}</strong></div>)}</div>
-        <p className="filter-help">{data.spending_by_category.length} groups</p>
-      </article>
-    </section>
-    <section className="panel recent-panel"><div className="panel-heading"><div><h3>Recent transactions</h3></div><button className="text-button" onClick={() => onNavigate('transactions')}>View all</button></div><div>{data.recent_transactions.map(item => <TransactionRow key={item.id} transaction={item} />)}</div></section>
-    <section className="panel recent-panel" aria-label="Largest expenses"><div className="panel-heading"><div><h3>Largest expenses</h3></div><span className="panel-kicker">Up to five expenses in the displayed range</span></div>{data.largest_expenses.length ? data.largest_expenses.map(item => <TransactionRow key={item.id} transaction={item}/>) : <p className="mini-empty">No eligible expenses in this range.</p>}</section>
-  </div>
-}
-
-export function TransactionsPage({ page: initialPage, categories, initialCategory = '', initialFilters = {}, onRefresh }: { page: TransactionPage; categories: string[]; initialCategory?: string; initialFilters?: Partial<TransactionQuery>; onRefresh: () => Promise<void> }) {
-  const { data: page, query, pending, error, load, retry } = useTransactions(initialPage, initialCategory, initialFilters)
-  const [draft, setDraft] = useState({ ...defaultQuery, category: initialCategory, ...initialFilters })
-  const [rangeError, setRangeError] = useState('')
-  const [editing, setEditing] = useState<Transaction | null>(null)
-  const [adding, setAdding] = useState(false)
-  const apply = (event: FormEvent) => {
-    event.preventDefault()
-    if (draft.start_date && draft.end_date && draft.start_date > draft.end_date) {
-      setRangeError('Start date must be on or before end date. Change either date and apply again.')
-      return
-    }
-    setRangeError(''); void load({ ...draft, page: 1 })
-  }
-  const clear = () => { setDraft(defaultQuery); setRangeError(''); void load(defaultQuery) }
-  const saved = () => {
-    setAdding(false); setEditing(null)
-    void load(query)
-    void onRefresh()
-  }
-  return <div className="page-stack">
-    <header className="page-heading compact"><div><h1>Transactions</h1><p>{page.total} matching records / {query.sort === 'date_desc' ? 'Newest first' : query.sort === 'date_asc' ? 'Oldest first' : query.sort === 'amount_desc' ? 'Highest signed amount first' : 'Lowest signed amount first'}</p></div><button className="button primary" onClick={() => setAdding(true)}><Plus size={17}/> Add transaction</button></header>
-    <form className="filter-bar transaction-filters" onSubmit={apply}>
-      <label className="search-field"><span>Search transactions</span><input value={draft.search} onChange={e => setDraft({ ...draft, search: e.target.value })} placeholder="Search merchant or description" aria-label="Search transactions" /></label>
-      <label>Category filter<select value={draft.category} onChange={e => setDraft({ ...draft, category: e.target.value })} aria-label="Filter by category"><option value="">All categories</option>{categories.map(item => <option key={item}>{item}</option>)}</select></label>
-      <label>Credit review<select value={draft.needs_review} onChange={e => setDraft({ ...draft, needs_review: e.target.value })}><option value="">All transactions</option><option value="true">Needs review (positive credits)</option></select></label>
-      <label>Start date<input type="date" value={draft.start_date} onChange={e => setDraft({ ...draft, start_date: e.target.value })}/></label>
-      <label>End date<input type="date" value={draft.end_date} onChange={e => setDraft({ ...draft, end_date: e.target.value })}/></label>
-      <label>Sort transactions<select value={draft.sort} onChange={e => {
-        const sort = e.target.value
-        setDraft({ ...draft, sort }); void load({ ...query, sort, page: 1 })
-      }}><option value="date_desc">Newest first</option><option value="date_asc">Oldest first</option><option value="amount_desc">Highest signed amount first</option><option value="amount_asc">Lowest signed amount first</option></select></label>
-      <button className="button secondary" type="submit">Apply filters</button><button className="button secondary" type="button" onClick={clear}>Clear filters</button>
-      <p className="filter-help">Dates include both endpoints. Signed amounts: positive money in sorts above negative money out.</p>
-    </form>
-    <p className="filter-help" aria-label="Applied transaction filters">Applied: {query.search ? `search “${query.search}”` : 'all merchants'} / {query.category || 'all categories'} / {query.needs_review ? 'Needs review credits' : 'all review states'} / {query.start_date || 'any start date'} through {query.end_date || 'any end date'}</p>
-    {rangeError && <p className="form-error" role="alert">{rangeError}</p>}
-    {error && <div className="form-error" role="alert">{error} <button className="text-button" onClick={() => void retry()}>Retry transactions</button></div>}
-    {pending && <p role="status">Loading transactions… Previous results remain visible until the request succeeds.</p>}
-    <section className="panel transaction-panel" aria-label="Transaction results" aria-busy={pending}><div className="transaction-header"><span>Merchant / account</span><span>Category</span><span>Amount / type</span><span /></div>{page.items.length ? page.items.map(item => <TransactionRow key={item.id} transaction={item} onEdit={pending ? undefined : setEditing} />) : <div className="mini-empty"><Search size={24}/><strong>{query.search || query.category || query.needs_review || query.start_date || query.end_date ? 'No matching transactions' : 'No transactions yet'}</strong><span>{query.search || query.category || query.needs_review || query.start_date || query.end_date ? 'Clear or change your filters to find other records.' : 'Import a CSV or add your first transaction.'}</span></div>}<div className="pagination"><span>Page {page.page} of {page.pages} · {page.total} matching records</span><div><button className="icon-button" aria-label="Previous page" disabled={pending || page.page <= 1} onClick={() => void load({ ...query, page: page.page - 1 })}><ChevronLeft size={17}/></button><button className="icon-button" aria-label="Next page" disabled={pending || page.page >= page.pages} onClick={() => void load({ ...query, page: page.page + 1 })}><ChevronRight size={17}/></button></div></div></section>
-    {(adding || editing) && <TransactionEditor transaction={editing} categories={categories} onClose={() => { setAdding(false); setEditing(null) }} onSaved={saved} />}
-  </div>
-}
-
-function TransactionEditor({ transaction, categories, onClose, onSaved }: { transaction: Transaction | null; categories: string[]; onClose: () => void; onSaved: () => void }) {
-  const [saving, setSaving] = useState(false)
-  const [error, setError] = useState('')
-  const dialog = useDialog(true, onClose, saving)
-  const submit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault(); setSaving(true); setError('')
-    const values = Object.fromEntries(new FormData(event.currentTarget))
-    const { amount, ...fields } = values
-    const payload: Record<string, FormDataEntryValue | number> = { ...fields, amount_cents: Math.round(Number(amount) * 100) }
-    if (!payload.category) delete payload.category
-    if (!payload.kind) delete payload.kind
-    if (transaction && !transaction.needs_review && payload.kind === transaction.kind) delete payload.kind
-    try { if (transaction) await api.updateTransaction(transaction.id, payload); else await api.createTransaction(payload); onSaved() } catch (cause) { setError(cause instanceof Error ? cause.message : 'Could not save') } finally { setSaving(false) }
-  }
-  return <div className="modal-backdrop" role="presentation"><div ref={dialog} className="modal" role="dialog" aria-modal="true" aria-label={transaction ? 'Edit transaction' : 'Add transaction'}><div className="modal-heading"><div><h2>{transaction ? 'Edit transaction' : 'Add transaction'}</h2></div><button className="icon-button" disabled={saving} onClick={onClose} aria-label="Close"><X size={19}/></button></div><form className="form-grid" onSubmit={submit}><label className="full">Description<input name="description" required defaultValue={transaction?.description}/></label><label>Date<input name="date" type="date" required defaultValue={transaction?.date ?? new Date().toISOString().slice(0, 10)}/></label><label>Amount in dollars<input name="amount" type="number" step="0.01" required defaultValue={transaction ? transaction.amount_cents / 100 : ''} placeholder="-24.50"/></label><label>Category<select name="category" defaultValue={transaction?.category ?? ''}>{!transaction && <option value="" aria-label="Automatic — use merchant rules">Automatic: use merchant rules</option>}{categories.map(item => <option key={item}>{item}</option>)}</select></label><label>Type<select name="kind" defaultValue={transaction?.needs_review ? '' : transaction?.kind ?? ''}>{transaction?.needs_review && <option value="" aria-label="Needs review — keep unresolved">Needs review: keep unresolved</option>}{!transaction && <option value="" aria-label="Automatic — infer from description and amount">Automatic: infer from description and amount</option>}<option value="expense">Expense</option><option value="income">Income</option><option value="refund">Refund</option><option value="transfer">Transfer</option></select></label>{transaction?.needs_review && <p className="insight-note full">Positive credit needs review. Choose Income, Refund, or Transfer when known. Saving other fields keeps it unresolved. Older positive expense records are included without changing their stored type.</p>}<label className="full">Account<input name="account" defaultValue={transaction?.account ?? ''} placeholder="Checking"/></label><label className="full">Notes<textarea name="notes" defaultValue={transaction?.notes ?? ''} rows={3}/></label>{error && <p className="form-error full">{error}</p>}<div className="modal-actions full"><button type="button" className="button secondary" disabled={saving} onClick={onClose}>Cancel</button><button className="button primary" disabled={saving}>{saving ? 'Saving…' : 'Save transaction'}</button></div></form></div></div>
+export function TransactionsPage(props: TransactionsPageProps) {
+  return <TransactionsView {...props} fetchTransactions={api.transactions} Editor={TransactionEditor}/>
 }
 
 function AnalyticsPage({ data }: { data: Dashboard }) {
@@ -181,7 +63,7 @@ function AnalyticsPage({ data }: { data: Dashboard }) {
 
 export default function App() {
   const [page, setPage] = useState<PageName>('overview')
-  const dashboardState = useDashboard()
+  const dashboardState = useDashboard(api.dashboard)
   const { data: dashboard, refreshApplied: refreshDashboard } = dashboardState
   const [transactions, setTransactions] = useState<TransactionPage | null>(null)
   const [categories, setCategories] = useState<string[]>([])
@@ -236,6 +118,6 @@ export default function App() {
     <aside ref={mobileDialog} role={mobileOpen ? "dialog" : undefined} aria-modal={mobileOpen || undefined} aria-label={mobileOpen ? "Navigation menu" : undefined} className={`sidebar ${mobileOpen ? 'open' : ''}`}><div className="brand"><div className="brand-mark" aria-hidden="true"><span>L</span></div><div><strong>Ledger</strong><small>Private finance</small></div><button className="icon-button close-mobile" onClick={() => setMobileOpen(false)} aria-label="Close menu"><X size={18}/></button></div><nav aria-label="Primary navigation">{NAV_ITEMS.map(item => <button key={item.id} className={page === item.id ? 'active' : ''} onClick={() => navigate(item.id)}><item.icon size={18}/><span>{item.label}</span>{item.id === 'alerts' && duplicates.length > 0 && <b>{duplicates.length}</b>}</button>)}</nav><div className="sidebar-foot"><div className="local-badge"><div><strong>Local mode</strong><small>Data stays here</small></div></div><p>Ledger MVP · v0.1</p></div></aside>{mobileOpen && <button className="mobile-scrim" onClick={() => setMobileOpen(false)} aria-label="Close navigation"/>}
     <main className="main"><header className="topbar"><div className="topbar-left"><button className="icon-button menu-button" onClick={() => setMobileOpen(true)} aria-label="Open menu"><Menu size={20}/></button><div><span>Private workspace</span><strong>{activeLabel}</strong></div></div><div className="topbar-actions"><button className="icon-button theme-toggle" onClick={() => setDark(!dark)} aria-label={dark ? 'Use light theme' : 'Use dark theme'}>{dark ? <Sun size={18}/> : <Moon size={18}/>}</button><button className="button secondary import-button" aria-label="Import CSV" onClick={() => setImporting(true)}><Upload size={16}/><span>Import CSV</span></button><div className="avatar">ST</div></div></header>
       {notice && <div className={`notice ${notice.tone}`}><span>{notice.tone === 'success' ? <CheckCircle2 size={17}/> : <AlertTriangle size={17}/>} {notice.message}</span><button onClick={() => setNotice(null)} aria-label="Dismiss"><X size={15}/></button></div>}
-      <div className="page-content">{page === "ask-ai" ? <AskAIPage/> : loading ? <div className="loading-state"><CircleDollarSign size={28}/><strong>Opening your ledger…</strong><span>Reading local records</span></div> : dashboard && transactions ? (transactions.total === 0 && page === 'overview' && !dashboardState.range.start_date && !dashboardState.range.end_date ? <EmptyLedger onDemo={() => void loadDemo()} onImport={() => setImporting(true)}/> : <>{(page === 'overview' || page === 'analytics') && <><DashboardControls dashboard={dashboardState} title={page === 'overview' ? 'Overview' : 'Analytics'}/>{page === 'analytics' && <>{!!dashboard.unresolved_credit_count && <section className="insight-note credit-review-notice" aria-label="Credits needing review"><div><strong>{dashboard.unresolved_credit_count} positive credit{dashboard.unresolved_credit_count === 1 ? '' : 's'} / {formatCents(dashboard.unresolved_credit_cents ?? 0)} needs review</strong><p>Separate from classified income, expenses, and net cash flow in the displayed range. Choose Income, Refund, or Transfer to classify each credit.</p></div><button className="button secondary" onClick={reviewCredits}>Review credits</button></section>}{!dashboard.recent_transactions.length && <p className="insight-note">No transactions in the displayed range. Clear the range to see your full ledger.</p>}</>}</>} {page === 'overview' && <Overview data={dashboard} onNavigate={navigate}>{!!dashboard.unresolved_credit_count && <section className="insight-note credit-review-notice" aria-label="Credits needing review"><div><strong>{dashboard.unresolved_credit_count} positive credit{dashboard.unresolved_credit_count === 1 ? '' : 's'} / {formatCents(dashboard.unresolved_credit_cents ?? 0)} needs review</strong><p>Separate from classified income, expenses, and net cash flow in the displayed range. Choose Income, Refund, or Transfer to classify each credit.</p></div><button className="button secondary" onClick={reviewCredits}>Review credits</button></section>}{!dashboard.recent_transactions.length && <p className="insight-note">No transactions in the displayed range. Clear the range to see your full ledger.</p>}</Overview>} {page === 'transactions' && <TransactionsPage key={transactionCategory + JSON.stringify(transactionFilters)} page={transactions} categories={categories} initialCategory={transactionCategory} initialFilters={transactionFilters} onRefresh={refreshTransactionSummary}/>} {page === 'analytics' && <AnalyticsPage data={dashboard}/>} {page === 'recurring' && <InsightsPage title="Recurring payments" eyebrow="Patterns worth noticing" description="Likely repeating charges based on timing, merchant, and amount similarity." recurring={recurring} onChanged={refreshInsights}/>} {page === 'alerts' && <InsightsPage title="Potential duplicates" eyebrow="A second look" description="Highly similar charges close together in time, ready for your review." duplicates={duplicates} onChanged={refreshInsights}/>} {page === 'settings' && <SettingsPage categories={categories} rules={merchantRules} onCreateCategory={createCategory} onCreateRule={createMerchantRule} onUpdateRule={updateMerchantRule} onDeleteRule={deleteMerchantRule} onReviewOther={reviewOther} onExport={api.exportTransactions} onDeleteAll={deleteAll}/>}</>) : <div className="loading-state error"><AlertTriangle size={28}/><strong>Ledger couldn’t open</strong><span>Start the FastAPI service at 127.0.0.1:8000, then try again.</span><button className="button secondary" onClick={() => void refresh()}>Try again</button></div>}</div>
+      <div className="page-content">{page === "ask-ai" ? <AskAIPage askQuestion={api.askQuestion} askPreset={api.askPreset}/> : loading ? <div className="loading-state"><CircleDollarSign size={28}/><strong>Opening your ledger…</strong><span>Reading local records</span></div> : dashboard && transactions ? (transactions.total === 0 && page === 'overview' && !dashboardState.range.start_date && !dashboardState.range.end_date ? <EmptyLedger onDemo={() => void loadDemo()} onImport={() => setImporting(true)}/> : <>{(page === 'overview' || page === 'analytics') && <><DashboardControls dashboard={dashboardState} title={page === 'overview' ? 'Overview' : 'Analytics'}/>{page === 'analytics' && <>{!!dashboard.unresolved_credit_count && <section className="insight-note credit-review-notice" aria-label="Credits needing review"><div><strong>{dashboard.unresolved_credit_count} positive credit{dashboard.unresolved_credit_count === 1 ? '' : 's'} / {formatCents(dashboard.unresolved_credit_cents ?? 0)} needs review</strong><p>Separate from classified income, expenses, and net cash flow in the displayed range. Choose Income, Refund, or Transfer to classify each credit.</p></div><button className="button secondary" onClick={reviewCredits}>Review credits</button></section>}{!dashboard.recent_transactions.length && <p className="insight-note">No transactions in the displayed range. Clear the range to see your full ledger.</p>}</>}</>} {page === 'overview' && <Overview data={dashboard} onViewTransactions={() => navigate('transactions')}>{!!dashboard.unresolved_credit_count && <section className="insight-note credit-review-notice" aria-label="Credits needing review"><div><strong>{dashboard.unresolved_credit_count} positive credit{dashboard.unresolved_credit_count === 1 ? '' : 's'} / {formatCents(dashboard.unresolved_credit_cents ?? 0)} needs review</strong><p>Separate from classified income, expenses, and net cash flow in the displayed range. Choose Income, Refund, or Transfer to classify each credit.</p></div><button className="button secondary" onClick={reviewCredits}>Review credits</button></section>}{!dashboard.recent_transactions.length && <p className="insight-note">No transactions in the displayed range. Clear the range to see your full ledger.</p>}</Overview>} {page === 'transactions' && <TransactionsPage key={transactionCategory + JSON.stringify(transactionFilters)} page={transactions} categories={categories} initialCategory={transactionCategory} initialFilters={transactionFilters} onRefresh={refreshTransactionSummary}/>} {page === 'analytics' && <AnalyticsPage data={dashboard}/>} {page === 'recurring' && <InsightsPage title="Recurring payments" eyebrow="Patterns worth noticing" description="Likely repeating charges based on timing, merchant, and amount similarity." recurring={recurring} onChanged={refreshInsights}/>} {page === 'alerts' && <InsightsPage title="Potential duplicates" eyebrow="A second look" description="Highly similar charges close together in time, ready for your review." duplicates={duplicates} onChanged={refreshInsights}/>} {page === 'settings' && <SettingsPage categories={categories} rules={merchantRules} onCreateCategory={createCategory} onCreateRule={createMerchantRule} onUpdateRule={updateMerchantRule} onDeleteRule={deleteMerchantRule} onReviewOther={reviewOther} onExport={api.exportTransactions} onDeleteAll={deleteAll}/>}</>) : <div className="loading-state error"><AlertTriangle size={28}/><strong>Ledger couldn’t open</strong><span>Start the FastAPI service at 127.0.0.1:8000, then try again.</span><button className="button secondary" onClick={() => void refresh()}>Try again</button></div>}</div>
     </main>{importing && <CsvImportModal onClose={() => setImporting(false)} onImported={result => { setImporting(false); setNotice({ tone: 'success', message: result.already_processed ? `This file was already imported; Ledger added no duplicate rows.` : `${result.imported_count} ${result.imported_count === 1 ? 'transaction' : 'transactions'} imported into your local ledger.` }); void refresh() }}/>}</div>
 }
